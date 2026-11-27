@@ -352,24 +352,79 @@ def build_blog():
     title = "Mouse Buying Guides and Tips | MouseClickTest Blog"
     desc = "Read practical mouse guides on the best wireless gaming mice, double clicking, pointer lag and polling rate. Clear advice backed by real measurements."
     crumbs = [("Home", "/"), ("Blog", None)]
-    cards = "".join(f'''<article class="post-card">
-<div class="post-thumb">{p['glyph']}</div>
-<div class="post-body">
-<div class="post-meta"><span class="cat">{html.escape(p['cat'])}</span><span>{p['date']}</span></div>
-<h3><a href="/blog/{p['slug']}/">{html.escape(p['title'])}</a></h3>
+
+    # Categories drive the client side filter pills.
+    def cat_key(cat):
+        return {"Buying Guide": "buying", "Troubleshooting": "fixing",
+                "Mouse Basics": "basics"}.get(cat, "other")
+
+    # Featured block: one large card and two compact side cards.
+    feat, *rest = BLOG_POSTS
+    feat_card = f'''<a class="feat-card" href="/blog/{feat['slug']}/">
+<span class="fc-media"><span class="fc-thumb">{feat['glyph']}</span></span>
+<span class="fc-body">
+<span class="post-tag">{html.escape(feat['cat'])}</span>
+<h3>{html.escape(feat['title'])}</h3>
+<p>{html.escape(feat['excerpt'])}</p>
+<span class="post-meta"><span>{feat['date']}</span><span aria-hidden="true">&#183;</span><span>Guide</span></span>
+</span>
+</a>'''
+    side_cards = "".join(f'''<a class="mini-card" href="/blog/{p['slug']}/">
+<span class="post-tag">{html.escape(p['cat'])}</span>
+<h3>{html.escape(p['title'])}</h3>
 <p>{html.escape(p['excerpt'])}</p>
-<span class="more">Read article &rarr;</span>
-</div>
-</article>''' for p in BLOG_POSTS)
+<span class="post-meta"><span>{p['date']}</span><span aria-hidden="true">&#183;</span><span>Guide</span></span>
+</a>''' for p in rest[:2])
+
+    # Filterable grid below. Every card carries a data-cat for the filter.
+    cards = "".join(f'''<a class="bcard" href="/blog/{p['slug']}/" data-cat="{cat_key(p['cat'])}" data-title="{html.escape(p['title'].lower())}">
+<span class="bc-media"><span class="bc-thumb">{p['glyph']}</span></span>
+<span class="bc-body">
+<span class="post-tag">{html.escape(p['cat'])}</span>
+<h3>{html.escape(p['title'])}</h3>
+<p>{html.escape(p['excerpt'])}</p>
+<span class="post-meta"><span>{p['date']}</span><span aria-hidden="true">&#183;</span><span>Guide</span></span>
+</span>
+</a>''' for p in BLOG_POSTS)
+
+    pills = '''<button class="bf-pill is-active" data-cat="all" type="button">All Guides</button>
+<button class="bf-pill" data-cat="buying" type="button">Buying</button>
+<button class="bf-pill" data-cat="fixing" type="button">Troubleshooting</button>
+<button class="bf-pill" data-cat="basics" type="button">Mouse Basics</button>'''
+
     body = f'''<main>
-<div class="page-head wrap">
-<span class="kicker">The blog</span>
+<section class="page-hero"><div class="wrap">
+<span class="kicker"><i aria-hidden="true">&#9733;</i> The MouseClickTest blog</span>
 <h1>Guides for a better mouse setup</h1>
 <p class="sub">Buying advice, troubleshooting steps and plain language explanations of the settings that affect how your mouse feels. Every guide is written to be used, not just read.</p>
+<div class="hero-pills">
+<span class="pill">{len(BLOG_POSTS)} guides</span>
+<span class="pill">Free to read</span>
+<span class="pill">No sign up</span>
 </div>
-<section class="section" style="border-top:0;padding-top:1rem"><div class="wrap">
-<div class="grid-3">{cards}</div>
 </div></section>
+
+<section class="section"><div class="wrap">
+<h2 class="section-title">Top picks</h2>
+<div class="must-reads">
+{feat_card}
+<div class="mr-side">{side_cards}</div>
+</div>
+</div></section>
+
+<section class="section section-soft" id="latest-guides"><div class="wrap">
+<h2 class="section-title">Latest guides</h2>
+<div class="blog-filter">
+<label class="bf-search">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+<input id="blog-search" type="search" placeholder="Search guides" aria-label="Search guides">
+</label>
+<div class="bf-pills" role="group" aria-label="Filter by topic">{pills}</div>
+</div>
+<div class="blog-grid" id="blog-grid">{cards}</div>
+<p class="blog-empty" id="blog-empty" hidden>No guides match your search. Try a different word.</p>
+</div></section>
+
 <section class="cta-band"><div class="wrap inner">
 <div><h2>Want to measure instead of read?</h2><p>Our browser tools give you a reading in seconds.</p></div>
 <a class="btn btn-primary" href="/tool/">Browse tools</a>
@@ -384,26 +439,33 @@ def build_blog():
     ld_blocks = (ld(breadcrumb_ld([("Home", "/"), ("Blog", "/blog/")]))
                  + ld(web_page_ld("Mouse Buying Guides and Tips", desc, "/blog/"))
                  + ld(itemlist))
-    return page(title, desc, "/blog/", "blog", crumbs, body, ld_blocks)
+    return page(title, desc, "/blog/", "blog", crumbs, body, ld_blocks,
+                body_scripts='<script src="/assets/js/listing.js"></script>')
 
 def build_tool():
     title = "Free Mouse Test Tools Online | MouseClickTest"
     desc = "A free set of mouse tests you can run in the browser. Check DPI, polling rate, click speed, double clicking, scroll wheels and sensitivity with no install."
     crumbs = [("Home", "/"), ("Tools", None)]
-    cards = "".join(f'''<article class="tool-card">
-<div class="glyph">{g}</div>
-<h3><a href="/tool/{s}/">{html.escape(n)}</a></h3>
+    cards = "".join(f'''<a class="tool-card" href="/tool/{s}/">
+<span class="glyph">{g}</span>
+<h3>{html.escape(n)}</h3>
 <p>{html.escape(d)}</p>
-<span class="go">Open tool &rarr;</span>
-</article>''' for s, n, d, g in TOOLS)
+<span class="go">Open tool <span aria-hidden="true">&rarr;</span></span>
+</a>''' for s, n, d, g in TOOLS)
     body = f'''<main>
-<div class="page-head wrap">
-<span class="kicker">Tool library</span>
+<section class="page-hero"><div class="wrap">
+<span class="kicker"><i aria-hidden="true">&#9733;</i> Free browser tools</span>
 <h1>Test every part of your mouse</h1>
 <p class="sub">Pick a tool below to measure a specific behaviour. Every test runs locally in your browser, needs no download and keeps your input on your device.</p>
+<div class="hero-pills">
+<span class="pill">{len(TOOLS)} tools</span>
+<span class="pill">No sign up</span>
+<span class="pill">Browser only</span>
 </div>
-<section class="section" style="border-top:0;padding-top:1rem"><div class="wrap">
-<div class="grid-3">{cards}</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="tool-grid">{cards}</div>
 </div></section>
 <section class="cta-band"><div class="wrap inner">
 <div><h2>Not sure where to start?</h2><p>Read a guide to learn what each measurement means.</p></div>
