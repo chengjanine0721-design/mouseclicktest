@@ -27,6 +27,21 @@ FIRST_PUBLISHED = {
     "/privacy/":     "2026-11-27",
     "/terms/":       "2026-11-27",
     "/contact-us/":  "2026-11-27",
+    "/faq/":         "2026-11-27",
+    "/blog/best-wireless-gaming-mouse/":     "2026-11-27",
+    "/blog/why-is-my-mouse-lagging/":        "2026-11-29",
+    "/blog/what-is-polling-rate-on-a-mouse/":"2026-12-01",
+    "/blog/how-to-fix-mouse-double-clicking/":"2026-12-06",
+    "/tool/mouse-latency-test/":       "2026-11-29",
+    "/tool/mouse-polling-rate-checker/":"2026-12-01",
+    "/tool/mouse-dpi-checker/":        "2026-12-04",
+    "/tool/psa-method-calculator/":    "2026-12-06",
+    "/tool/double-click-test/":        "2026-12-06",
+    "/tool/edpi-calculator/":          "2026-12-07",
+    "/tool/mouse-wheel-tester/":       "2026-12-08",
+    "/tool/clicks-per-minute-test/":   "2026-12-09",
+    "/tool/right-click-cps-test/":     "2026-12-10",
+    "/tool/mouse-accuracy-test/":      "2026-12-11",
 }
 
 PRIORITY = {
@@ -37,6 +52,7 @@ PRIORITY = {
     "/privacy/": 0.4,
     "/terms/": 0.4,
     "/contact-us/": 0.4,
+    "/faq/": 0.4,
 }
 
 # ---------------------------------------------------------------------------
@@ -96,7 +112,7 @@ TOOLS = [
 def favicon():
     return '<link rel="icon" type="image/png" href="/assets/img/favicon.png">'
 
-def head(title, desc, path, extra=""):
+def head(title, desc, path, extra="", body_attr=""):
     url = DOMAIN + path
     og_type = "website"
     return f'''<!DOCTYPE html>
@@ -120,7 +136,7 @@ def head(title, desc, path, extra=""):
 <link rel="stylesheet" href="/assets/css/style.css">
 {extra}
 </head>
-<body>'''
+<body{body_attr}>'''
 
 def logo():
     return f'''<a class="brand" href="/" aria-label="MouseClickTest home">
@@ -164,7 +180,7 @@ def breadcrumb(items):
 {"".join(li)}
 </ol></div></div>'''
 
-def footer():
+def footer(body_scripts=""):
     return f'''<footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
@@ -178,6 +194,7 @@ def footer():
 <li><a href="/">Home</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/tool/">Tools</a></li>
+<li><a href="/faq/">FAQ</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -197,6 +214,7 @@ def footer():
 </div>
 </footer>
 <script src="/assets/js/main.js"></script>
+{body_scripts}
 </body>
 </html>'''
 
@@ -215,9 +233,8 @@ def web_page_ld(name, desc, path):
             "description": desc, "url": DOMAIN + path,
             "publisher": {"@type": "Organization", "name": "MouseClickTest"}}
 
-def page(title, desc, path, active, crumbs, body, extra_head=""):
-    ld_blocks = extra_head
-    return head(title, desc, path) + header(active) + breadcrumb(crumbs) + body + footer()
+def page(title, desc, path, active, crumbs, body, extra_head="", body_attr="", body_scripts=""):
+    return head(title, desc, path, extra=extra_head, body_attr=body_attr) + header(active) + breadcrumb(crumbs) + body + footer(body_scripts)
 
 # ---------------------------------------------------------------------------
 # Sitemap generator
@@ -227,7 +244,7 @@ def build_sitemap():
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, date in FIRST_PUBLISHED.items():
         loc = DOMAIN + path
-        pr = PRIORITY[path]
+        pr = PRIORITY.get(path, 0.6)
         lines.append("  <url>")
         lines.append(f"    <loc>{loc}</loc>")
         lines.append(f"    <lastmod>{date}</lastmod>")
@@ -373,11 +390,11 @@ def build_tool():
     title = "Free Mouse Test Tools Online | MouseClickTest"
     desc = "A free set of mouse tests you can run in the browser. Check DPI, polling rate, click speed, double clicking, scroll wheels and sensitivity with no install."
     crumbs = [("Home", "/"), ("Tools", None)]
-    cards = "".join(f'''<article class="tool-card soon">
+    cards = "".join(f'''<article class="tool-card">
 <div class="glyph">{g}</div>
-<h3><a href="/tool/{s}/">{html.escape(n)}</a> <span class="tag-soon">soon</span></h3>
+<h3><a href="/tool/{s}/">{html.escape(n)}</a></h3>
 <p>{html.escape(d)}</p>
-<span class="go">Tool page &rarr;</span>
+<span class="go">Open tool &rarr;</span>
 </article>''' for s, n, d, g in TOOLS)
     body = f'''<main>
 <div class="page-head wrap">
@@ -387,7 +404,6 @@ def build_tool():
 </div>
 <section class="section" style="border-top:0;padding-top:1rem"><div class="wrap">
 <div class="grid-3">{cards}</div>
-<div class="note" style="margin-top:1.8rem"><strong>Note.</strong> Individual tool pages are being prepared and will be published shortly. The full list is shown here so you can see what is coming.</div>
 </div></section>
 <section class="cta-band"><div class="wrap inner">
 <div><h2>Not sure where to start?</h2><p>Read a guide to learn what each measurement means.</p></div>
@@ -517,6 +533,295 @@ def build_404():
     return page(title, desc, "/404.html", "", crumbs, body)
 
 # ---------------------------------------------------------------------------
+# Tool detail pages
+# ---------------------------------------------------------------------------
+TOOL_KIND = {
+    "mouse-dpi-checker": "dpi",
+    "mouse-polling-rate-checker": "poll",
+    "mouse-wheel-tester": "wheel",
+    "edpi-calculator": "edpi",
+    "mouse-latency-test": "latency",
+    "double-click-test": "double",
+    "clicks-per-minute-test": "cpm",
+    "mouse-accuracy-test": "accuracy",
+    "right-click-cps-test": "right",
+    "psa-method-calculator": "psa",
+}
+
+TOOL_PANELS = {
+"mouse-dpi-checker": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">DPI measurement</span><span class="verdict warn" id="dpi-state">standby</span></div>
+<div class="test-screen" id="dpi-box" role="button" tabindex="0" aria-label="Move your mouse across this area"><span class="test-hint" id="dpi-hint">Press start then move across a known length such as a bank card.</span></div>
+<div class="field-row">
+<div class="field"><label for="ref-preset">Reference object</label><select id="ref-preset"><option value="85.6">Bank card 85.6 mm</option><option value="297">A4 paper 297 mm</option><option value="0">Custom length</option></select></div>
+<div class="field"><label for="ref-mm">Reference length in mm</label><input id="ref-mm" type="number" value="85.6" min="1"></div>
+</div>
+<div class="btn-row"><button class="btn btn-primary" id="btn-dpi-start">Start measuring</button></div>
+<div class="readouts">
+<div class="readout"><span class="k">Path pixels</span><span class="v" id="r-px">0</span></div>
+<div class="readout"><span class="k">Estimated DPI</span><span class="v" id="r-dpi">--</span></div>
+<div class="readout"><span class="k">Status</span><span class="v" id="r-spread">--</span></div>
+</div></div>''',
+"mouse-polling-rate-checker": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Polling sample</span><span class="verdict warn" id="poll-verdict">ready</span></div>
+<div class="test-screen" id="poll-box" role="button" tabindex="0" aria-label="Move your mouse across this area"><span class="test-hint" id="poll-hint">Press run then keep moving for 3 seconds.</span></div>
+<div class="btn-row"><button class="btn btn-primary" id="btn-poll">Run a 3 second sample</button></div>
+<div class="readouts">
+<div class="readout"><span class="k">Reports per second</span><span class="v" id="r-hz">--</span></div>
+<div class="readout"><span class="k">Events</span><span class="v" id="r-events">0</span></div>
+<div class="readout"><span class="k">Window</span><span class="v" id="r-span">0.0<small> s</small></span></div>
+</div></div>''',
+"mouse-wheel-tester": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Wheel steps</span><span class="live-dot">live</span></div>
+<div class="test-screen" id="wheel-box" tabindex="0" role="button" aria-label="Scroll here"><span class="test-hint">Scroll the wheel in either direction inside this box.</span></div>
+<div class="btn-row"><button class="btn btn-ghost" id="btn-wheel">Reset counters</button></div>
+<div class="readouts">
+<div class="readout"><span class="k">Steps</span><span class="v" id="r-steps">0</span></div>
+<div class="readout"><span class="k">Up</span><span class="v" id="r-up">0</span></div>
+<div class="readout"><span class="k">Down</span><span class="v" id="r-down">0</span></div>
+<div class="readout"><span class="k">Max delta</span><span class="v" id="r-delta">0</span></div>
+</div></div>''',
+"edpi-calculator": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Sensitivity conversion</span><span class="live-dot">instant</span></div>
+<div class="field-row">
+<div class="field"><label for="in-dpi">Mouse DPI</label><input id="in-dpi" type="number" value="800" min="1"></div>
+<div class="field"><label for="in-sens">In game sensitivity</label><input id="in-sens" type="number" value="1.5" min="0.01" step="0.01"></div>
+</div>
+<div class="readouts">
+<div class="readout"><span class="k">eDPI</span><span class="v" id="r-edpi">--</span></div>
+<div class="readout"><span class="k">CM per 360</span><span class="v" id="r-cm">--</span></div>
+</div></div>''',
+"mouse-latency-test": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Click response estimate</span><span class="live-dot">live</span></div>
+<div class="test-screen" id="lat-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint">Click repeatedly and watch the frame response estimate settle.</span></div>
+<div class="btn-row"><button class="btn btn-ghost" id="btn-lat">Clear samples</button></div>
+<div class="readouts">
+<div class="readout"><span class="k">Last frame</span><span class="v" id="r-lat">--</span></div>
+<div class="readout"><span class="k">Average</span><span class="v" id="r-avg">--</span></div>
+<div class="readout"><span class="k">Samples</span><span class="v" id="r-samples">0</span></div>
+</div></div>''',
+"double-click-test": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Click intervals</span><span class="verdict ok" id="dc-verdict">ready</span></div>
+<div class="test-screen" id="dc-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint">Click at a normal pace. Short gaps may point to a worn switch.</span></div>
+<div class="btn-row"><button class="btn btn-ghost" id="btn-dc">Reset</button></div>
+<div class="readouts">
+<div class="readout"><span class="k">Last gap</span><span class="v" id="r-gap">--</span></div>
+<div class="readout"><span class="k">Very short gaps</span><span class="v" id="r-fast">0</span></div>
+<div class="readout"><span class="k">Gaps measured</span><span class="v" id="r-total">0</span></div>
+</div></div>''',
+"clicks-per-minute-test": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Five second round</span><span class="live-dot">ready</span></div>
+<div class="test-screen" id="cpm-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint" id="cpm-hint">Click once to begin a 5 second round with the left button.</span></div>
+<div class="readouts">
+<div class="readout"><span class="k">Speed</span><span class="v" id="cpm-cps">--</span></div>
+<div class="readout"><span class="k">Clicks</span><span class="v" id="cpm-total">0</span></div>
+<div class="readout"><span class="k">Time</span><span class="v" id="cpm-span">0.0<small> s</small></span></div>
+</div></div>''',
+"mouse-accuracy-test": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Pointer accuracy</span><span class="live-dot">live</span></div>
+<div class="test-screen" id="acc-box" role="button" tabindex="0" aria-label="Click the targets"><span class="test-hint">Click each target as precisely as you can.</span></div>
+<div class="btn-row"><button class="btn btn-ghost" id="btn-acc">Start over</button></div>
+<div class="readouts">
+<div class="readout"><span class="k">Shots</span><span class="v" id="r-shots">0</span></div>
+<div class="readout"><span class="k">Hits</span><span class="v" id="r-hits">0</span></div>
+<div class="readout"><span class="k">Average score</span><span class="v" id="r-score">--</span></div>
+</div></div>''',
+"right-click-cps-test": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Right button speed</span><span class="live-dot">ready</span></div>
+<div class="test-screen" id="right-box" role="button" tabindex="0" aria-label="Right click here"><span class="test-hint" id="right-hint">Right click once to begin a 5 second round. The menu is blocked inside this box.</span></div>
+<div class="readouts">
+<div class="readout"><span class="k">Speed</span><span class="v" id="right-cps">--</span></div>
+<div class="readout"><span class="k">Clicks</span><span class="v" id="right-total">0</span></div>
+<div class="readout"><span class="k">Time</span><span class="v" id="right-span">0.0<small> s</small></span></div>
+</div></div>''',
+"psa-method-calculator": '''<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">PSA steps</span><span class="live-dot">instant</span></div>
+<div class="field-row">
+<div class="field"><label for="psa-dpi">Mouse DPI</label><input id="psa-dpi" type="number" value="800" min="1"></div>
+<div class="field"><label for="psa-sens">In game sensitivity</label><input id="psa-sens" type="number" value="1.5" min="0.01" step="0.01"></div>
+</div>
+<div id="psa-out"></div>
+</div>''',
+}
+
+TOOL_GUIDE = {
+"mouse-dpi-checker": (["A browser cannot read DPI from a mouse directly. The only honest way to find it is to move a known physical distance and count how many pixels the pointer covered.",
+"Place the mouse at one edge of a bank card or a sheet of paper, press start, then move in a straight line to the other edge. Enter the length and the tool divides your pixel path by the distance in inches."],
+[("Do I need a ruler?", "No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard."),
+("Why do my results vary?", "Small differences in start and stop points change the path. Run several passes and use the middle value."),
+("Does this change my pointer speed?", "No. This tool only estimates the DPI your mouse is set to.")]),
+"mouse-polling-rate-checker": (["Polling rate is how many times per second a mouse reports its position to the computer. A higher number means more frequent updates, not better accuracy on its own.",
+"This tool counts movement events over a fixed window. Browsers group some events together, so the reading is an estimate of what the page receives rather than a hardware benchmark."],
+[("What rate should I aim for?", "125 Hz suits office work. Many gaming mice run at 500 Hz or 1000 Hz."),
+("Why does the number move around?", "Event grouping and short movement make the sample noisy. Keep moving steadily for the full window."),
+("Can I change the rate here?", "No. Polling rate is set in the mouse software or hardware.")]),
+"mouse-wheel-tester": (["A wheel that skips or misses steps is annoying and hard to confirm by feel alone. This tool counts each wheel event as it arrives.",
+"Scroll in both directions and watch the up and down counters. A healthy wheel produces a steady stream of steps with consistent delta values."],
+[("What is delta?", "It is the distance value the browser reports for each scroll step."),
+("Why do steps feel uneven?", "Operating systems apply their own scroll acceleration which changes the delta between steps."),
+("Can this fix a wheel?", "No. It only shows the behaviour so you can decide whether cleaning or replacement is needed.")]),
+"edpi-calculator": (["eDPI is your mouse DPI multiplied by your in game sensitivity. It describes the aim speed that actually matters and lets you compare setups across different mice.",
+"Enter both numbers and the tool returns eDPI and the physical distance needed for a full turn. Copy those values when you change hardware to keep your aim unchanged."],
+[("Does eDPI work across games?", "Only loosely. Games handle sensitivity differently, so treat eDPI as a guide within one title."),
+("What is a typical eDPI?", "Many players sit between 400 and 3200, but comfort matters more than a target number."),
+("Why include centimetres per turn?", "It describes the physical motion your arm makes and is easier to feel than a raw number.")]),
+"mouse-latency-test": (["Click latency is the delay between a press and a visible response. A browser cannot measure the full hardware path, but it can estimate the time until a frame is produced.",
+"Click repeatedly in the box. Each press records how long the next animation frame takes to arrive. Use the average as a rough indicator and compare under the same conditions."],
+[("Is this a hardware benchmark?", "No. It includes browser and display timing and cannot isolate the mouse switch."),
+("Why does the first click look slow?", "The page is still settling. Ignore the earliest samples."),
+("How can I lower the reading?", "Use a wired connection, close other tabs and reduce background load.")]),
+"double-click-test": (["A worn switch can register two clicks from one press. The gap between clicks is the clearest sign because no finger can produce an extremely short interval.",
+"Click at a normal pace and watch the last gap. Gaps under 150 milliseconds are flagged and very short gaps point to switch bounce rather than deliberate input."],
+[("What gap is too short?", "Anything under about 80 ms is almost certainly a switch fault."),
+("Can software cause this?", "Rarely. A debounce setting that is too low can contribute."),
+("What should I do next?", "Read our guide on fixing a mouse that double clicks for cleaning and replacement steps.")]),
+"clicks-per-minute-test": (["Clicks per second is a simple measure of how fast you can press a button. It is useful for tracking your own progress rather than comparing with other people.",
+"Click once to start the round then keep going for the full five seconds. The tool divides your total by the elapsed time when the round ends."],
+[("Which button should I use?", "The left button by default. Our right click tool covers the other button."),
+("Does switch bounce inflate the score?", "A broken switch can, which is why the double click test is worth running first."),
+("Is a high score better?", "Only for speed based tasks. Precision games reward control more than raw pace.")]),
+"mouse-accuracy-test": (["Accuracy matters more than speed in most aiming situations. This test asks you to click a series of targets as close to the centre as you can.",
+"Each click scores by distance from the target centre and a new target appears immediately. Watch the average score climb as you settle into a rhythm."],
+[("What does the score mean?", "It is a distance based value out of 100, with higher being closer to the centre."),
+("Does it measure reaction time?", "No. It focuses on pointer precision rather than speed of response."),
+("How do I improve?", "Lower your sensitivity, use a steady grip and slow down before each click.")]),
+"right-click-cps-test": (["Right click speed is rarely measured, yet it matters in games that rely on aiming down sights or secondary actions. This tool isolates the right button.",
+"Right click once to begin. The browser menu is suppressed inside the box so every press stays in the test. The round lasts five seconds."],
+[("Why is my right hand slower?", "The right button usually uses a different finger with less practice."),
+("Does this block my normal menu?", "Only inside the test area. The rest of the page works normally."),
+("Can I use a trackpad?", "Yes, though the result describes the trackpad rather than a mouse.")]),
+"psa-method-calculator": (["The PSA method is a way to find a sensitivity that feels right by comparing a series of scaled steps. It is popular in tactical shooter communities.",
+"Enter your current DPI and in game sensitivity. The tool builds a table of eDPI steps with the matching sensitivity and centimetres per turn so you can test each one."],
+[("What does each step mean?", "Each row scales your current eDPI by a factor so you can feel a controlled range."),
+("How long should I test each step?", "Spend a few minutes in the same practice scenario before choosing."),
+("Is there a correct answer?", "No. The method finds what suits your grip and play style.")]),
+}
+
+def build_tool_page(slug):
+    name, desc, glyph = {s: (n, d, g) for s, n, d, g in TOOLS}[slug]
+    title = name + " | Free Mouse Tool | MouseClickTest"
+    how, faqs = TOOL_GUIDE[slug]
+    how_html = "".join("<p>" + html.escape(p) + "</p>" for p in how)
+    faq_html = "".join(
+        "<div class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></div>"
+        for q, a in faqs)
+    crumbs = [("Home", "/"), ("Tools", "/tool/"), (name, None)]
+    body = f'''<main>
+<div class="page-head wrap"><span class="kicker">Tool</span><h1>{html.escape(name)}</h1>
+<p class="sub">{html.escape(desc)}</p></div>
+<section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap">
+{TOOL_PANELS[slug]}
+<div class="note"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
+</div></section>
+<section class="section"><div class="wrap"><div class="prose">
+<span class="kicker">How it works</span><h2>What the numbers mean</h2>
+{how_html}
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2>{faq_html}</div>
+</div></section>
+<section class="cta-band"><div class="wrap inner"><div><h2>Explore more tools</h2><p>Measure another part of your setup.</p></div>
+<a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
+</main>'''
+    ld_blocks = (ld(breadcrumb_ld([("Home", "/"), ("Tools", "/tool/"), (name, "/tool/" + slug + "/")]))
+                 + ld(web_page_ld(name, desc, "/tool/" + slug + "/"))
+                 + ld({"@context": "https://schema.org", "@type": "SoftwareApplication",
+                       "name": name, "applicationCategory": "UtilitiesApplication",
+                       "operatingSystem": "Web browser", "url": DOMAIN + "/tool/" + slug + "/",
+                       "description": desc})
+                 + ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                       {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                       for q, a in faqs]}))
+    return page(title, desc, "/tool/" + slug + "/", "tool", crumbs, body,
+                extra_head=ld_blocks, body_attr=' data-tool="' + TOOL_KIND[slug] + '"',
+                body_scripts='<script src="/assets/js/tools.js"></script>')
+
+# ---------------------------------------------------------------------------
+# Article detail pages
+# ---------------------------------------------------------------------------
+ARTICLE_BODIES = {
+"best-wireless-gaming-mouse": [
+("Why wireless changed", ["Wireless gaming mice are no longer a compromise on response. Modern implementations report at high rates and keep a stable connection, which makes them suitable for competitive play.", "The real differences now sit in weight, sensor consistency, switch feel and battery life. A light mouse reduces fatigue over long sessions while a larger shell suits a palm grip."]),
+("What to look for", ["Start with shape and weight because you feel those every second. Sensor quality matters for tracking accuracy, and clean button presses matter more than a peak DPI figure.", "Check the polling rate and the software controls. Good software makes it easy to set DPI steps, bind buttons and update firmware."]),
+("How to choose", ["Measure your hand length and grip style before you buy. A mouse that fits lets you aim with your wrist and fingers without constant correction.", "Use our DPI checker and polling rate tool on your current mouse first. Knowing what you have makes the upgrade decision much clearer."]),
+],
+"why-is-my-mouse-lagging": [
+("Pointer lag versus stutter", ["Lag is a delay between moving the mouse and seeing the pointer respond. Stutter is uneven movement that freezes and jumps. They have different causes and need different fixes.", "A wireless connection issue usually shows as stutter. A system load problem shows as delay that grows when other programs are busy."]),
+("Checks that solve most cases", ["Replace or charge the batteries, move the receiver closer and remove nearby USB devices that cause interference. Try a different USB port to rule out a faulty controller.", "Turn off pointer acceleration in your operating system and check that mouse software is not applying smoothing or a low polling rate."]),
+("When to look deeper", ["If the problem appears only in one game, check frame rate and in game sensitivity settings. If it follows the mouse across every program, test with a different device to isolate the hardware."]),
+],
+"what-is-polling-rate-on-a-mouse": [
+("The basic idea", ["Polling rate is the number of times each second that a mouse sends its position to the computer. A 125 Hz mouse reports every 8 milliseconds while a 1000 Hz mouse reports every millisecond.", "A higher rate reduces the gap between position updates. It does not make the sensor more accurate and it does not by itself make you aim better."]),
+("What changes in practice", ["Pointer movement looks smoother at higher rates and click timing is recorded with finer resolution. The benefit is most noticeable when the pointer moves quickly across the screen.", "Higher rates use more processing power and battery. On older machines that cost can outweigh the gain."]),
+("How to measure it", ["Use our polling rate tool and keep the mouse moving for the whole sample. Browsers group some events, so treat the number as an estimate of what the page receives."]),
+],
+"how-to-fix-mouse-double-clicking": [
+("Why it happens", ["A double click from one press is usually switch bounce. The contacts inside the microswitch make and break contact for a few milliseconds before settling, and a worn switch makes that worse.", "Dirt or moisture can accelerate the wear. The fault tends to appear on the most used button first."]),
+("Steps to try", ["Clean around the button edge with a dry cotton swab and press the button several times to work debris loose. Avoid liquids near the switch.", "If cleaning fails, the switch usually needs replacement. Many gaming mice use standard microswitches that can be soldered in by a repair shop."]),
+("Confirm the fix", ["Run our double click test and look at the gap between presses. A healthy switch produces gaps that match your deliberate rhythm with no extremely short intervals."]),
+],
+}
+
+def build_article(slug):
+    post = {p["slug"]: p for p in BLOG_POSTS}[slug]
+    sections = ARTICLE_BODIES[slug]
+    toc = "".join("<li><a href=\"#s" + str(i) + "\">" + html.escape(h) + "</a></li>"
+                  for i, (h, _) in enumerate(sections, 1))
+    parts = []
+    for i, (heading, paras) in enumerate(sections, 1):
+        parts.append(f'<section id="s{i}"><h2>{html.escape(heading)}</h2>'
+                     + "".join("<p>" + html.escape(p) + "</p>" for p in paras) + "</section>")
+    crumbs = [("Home", "/"), ("Blog", "/blog/"), (post["title"], None)]
+    body = f'''<main>
+<div class="page-head wrap"><span class="kicker">{html.escape(post["cat"])}</span>
+<h1>{html.escape(post["title"])}</h1>
+<div class="post-meta"><span>{post["date"]}</span><span class="sep">/</span><span>By the MouseClickTest team</span></div>
+<p class="sub" style="margin-top:1rem">{html.escape(post["excerpt"])}</p></div>
+<article class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap"><div class="prose">
+<div class="toc"><strong>In this guide</strong><ol>{toc}</ol></div>
+{"".join(parts)}
+<div class="note"><strong>Measure your own setup.</strong> Our browser tools can check DPI, polling rate and click behaviour in seconds. <a href="/tool/">Open the tool library</a>.</div>
+</div></div></article>
+<section class="cta-band"><div class="wrap inner"><div><h2>Keep reading</h2><p>More guides on mouse setup and buying.</p></div>
+<a class="btn btn-primary" href="/blog/">Visit the blog</a></div></section>
+</main>'''
+    url = "/blog/" + slug + "/"
+    ld_blocks = (ld(breadcrumb_ld([("Home", "/"), ("Blog", "/blog/"), (post["title"], url)]))
+                 + ld({"@context": "https://schema.org", "@type": "Article",
+                       "headline": post["title"], "description": post["excerpt"],
+                       "datePublished": post["date"], "dateModified": post["date"],
+                       "author": {"@type": "Organization", "name": "MouseClickTest"},
+                       "publisher": {"@type": "Organization", "name": "MouseClickTest"},
+                       "mainEntityOfPage": DOMAIN + url}))
+    return page(post["title"], post["excerpt"], url, "blog", crumbs, body, extra_head=ld_blocks)
+
+def build_faq():
+    title = "Frequently Asked Questions | MouseClickTest"
+    desc = "Answers to common questions about mouse DPI, polling rate, click tests and how to use the tools on MouseClickTest."
+    items = [
+        ("Are the tools free to use?", "Yes. Every tool on this site is free and runs in your browser without an account."),
+        ("Do the tools upload my data?", "No. Clicks, movement and results stay on your device. Nothing is stored on a server."),
+        ("How do I find my mouse DPI?", "Use our DPI checker with a bank card or a sheet of paper as a reference. A browser cannot read DPI directly, so it has to be measured."),
+        ("What is a good polling rate?", "125 Hz is fine for daily use. Gaming mice often run at 500 Hz or 1000 Hz, which gives more frequent position updates."),
+        ("Why does my mouse double click?", "A worn microswitch is the usual cause. Our double click test shows the gap between presses and our guide explains the fixes."),
+        ("Can I use these tools on a trackpad?", "Yes for most click and timing tests, though the result describes the trackpad rather than a mouse."),
+        ("Which tool should I start with?", "Start with the click speed test on the home page, then try polling rate and DPI for a fuller picture of your setup."),
+        ("How do I contact you?", "Email contact@mouseclicktest.net with feedback, a correction or a bug report."),
+    ]
+    faq_html = "".join("<div class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></div>" for q, a in items)
+    crumbs = [("Home", "/"), ("FAQ", None)]
+    body = f'''<main>
+<div class="page-head wrap"><span class="kicker">Help</span><h1>Frequently asked questions</h1>
+<p class="sub">Quick answers about the tools, your results and how this site works.</p></div>
+<section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap"><div class="prose">
+{faq_html}
+<div class="note"><strong>Still need help?</strong> Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</div>
+</div></div></section></main>'''
+    ld_blocks = (ld(breadcrumb_ld([("Home", "/"), ("FAQ", "/faq/")]))
+                 + ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                       {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                       for q, a in items]}))
+    return page(title, desc, "/faq/", "more", crumbs, body, extra_head=ld_blocks)
+
+# ---------------------------------------------------------------------------
 # Copy check: no semicolons and no hyphens in visible prose.
 # We scan the generated body text of content pages, ignoring markup and URLs.
 # ---------------------------------------------------------------------------
@@ -561,9 +866,14 @@ def main():
         "terms/index.html": build_terms(),
         "contact-us/index.html": build_contact(),
         "404.html": build_404(),
-        "sitemap.xml": build_sitemap(),
-        "robots.txt": ROBOTS,
     }
+    for s, n, d, g in TOOLS:
+        files["tool/" + s + "/index.html"] = build_tool_page(s)
+    for p in BLOG_POSTS:
+        files["blog/" + p["slug"] + "/index.html"] = build_article(p["slug"])
+    files["faq/index.html"] = build_faq()
+    files["sitemap.xml"] = build_sitemap()
+    files["robots.txt"] = ROBOTS
     for rel, content in files.items():
         write(rel, content)
         print("wrote", rel)

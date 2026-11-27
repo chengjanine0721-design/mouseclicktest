@@ -275,3 +275,34 @@ a:hover { color: #7cc6f2; }
   .info-row { grid-template-columns: 1fr; gap: .2rem; }
   .cta-band .inner { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- tool page controls and readouts ---------- */
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 1.2rem 0; align-items: end; }
+.field { display: flex; flex-direction: column; gap: .35rem; }
+.field label { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.field input, .field select {
+  width: 100%; padding: .7rem .8rem; border: 1px solid var(--rule); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink); font-family: var(--mono); font-size: .95rem;
+}
+.bar { height: 8px; border-radius: 100px; background: var(--surface); overflow: hidden; margin: .8rem 0; }
+.bar > i { display: block; height: 100%; background: var(--brand); transition: width .2s; }
+.verdict { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--mono); font-size: .72rem; padding: .25rem .6rem; border-radius: 100px; border: 1px solid var(--rule); color: var(--muted); }
+.verdict.ok { color: var(--ok); border-color: rgba(70,196,143,.35); background: rgba(70,196,143,.08); }
+.verdict.warn { color: var(--warn); border-color: rgba(224,178,60,.35); background: rgba(224,178,60,.08); }
+.verdict.fail { color: var(--fail); border-color: rgba(239,95,87,.35); background: rgba(239,95,87,.08); }
+.acc-target {
+  position: absolute; width: 42px; height: 42px; border-radius: 50%;
+  border: 2px solid var(--brand); background: var(--brand-wash);
+  box-shadow: 0 0 0 8px rgba(53,167,232,.08), 0 0 22px var(--brand-glow);
+}
+.test-screen { position: relative; }
+table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .9rem; }
+th, td { border: 1px solid var(--rule); padding: .65rem .8rem; text-align: left; }
+th { background: var(--raised); color: var(--ink); font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+td { color: var(--ink-soft); }
+article.prose section { margin-top: 1.6rem; }
+.toc { border: 1px solid var(--rule); background: var(--panel); border-radius: var(--r-md); padding: 1.1rem 1.3rem; margin: 1.4rem 0 1.8rem; }
+.toc strong { display: block; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: .5rem; }
+.toc ol { margin: 0; padding-left: 1.2rem; }
+.toc li { margin: .3rem 0; }
+.post-meta .sep { color: var(--faint); }

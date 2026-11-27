@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polling Rate Test | Free Mouse Tool | MouseClickTest</title>
+<meta name="description" content="See how often your mouse reports movement, measured from real input events.">
+<link rel="canonical" href="https://mouseclicktest.net/tool/mouse-polling-rate-checker/">
+<meta property="og:title" content="Polling Rate Test | Free Mouse Tool | MouseClickTest">
+<meta property="og:description" content="See how often your mouse reports movement, measured from real input events.">
+<meta property="og:url" content="https://mouseclicktest.net/tool/mouse-polling-rate-checker/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<meta name="theme-color" content="#0b0f16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mouseclicktest.net/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mouseclicktest.net/tool/"},{"@type":"ListItem","position":3,"name":"Polling Rate Test","item":"https://mouseclicktest.net/tool/mouse-polling-rate-checker/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Polling Rate Test","description":"See how often your mouse reports movement, measured from real input events.","url":"https://mouseclicktest.net/tool/mouse-polling-rate-checker/","publisher":{"@type":"Organization","name":"MouseClickTest"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Polling Rate Test","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","url":"https://mouseclicktest.net/tool/mouse-polling-rate-checker/","description":"See how often your mouse reports movement, measured from real input events."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What rate should I aim for?","acceptedAnswer":{"@type":"Answer","text":"125 Hz suits office work. Many gaming mice run at 500 Hz or 1000 Hz."}},{"@type":"Question","name":"Why does the number move around?","acceptedAnswer":{"@type":"Answer","text":"Event grouping and short movement make the sample noisy. Keep moving steadily for the full window."}},{"@type":"Question","name":"Can I change the rate here?","acceptedAnswer":{"@type":"Answer","text":"No. Polling rate is set in the mouse software or hardware."}}]}</script>
+</head>
+<body data-tool="poll"><header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="/" aria-label="MouseClickTest home">
+<img src="/assets/img/favicon.png" alt="">
+<span class="brand-name">mouse<b>click</b>test</span>
+</a>
+<button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="nav" id="primary-nav" aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/blog/">Blog</a>
+<a href="/tool/" class="active">Tools</a>
+<div class="nav-more">
+<button type="button" aria-haspopup="true">More <span class="caret" aria-hidden="true"></span></button>
+<div class="dropdown">
+<a href="/about-us/">About Us</a>
+<a href="/privacy/">Privacy Policy</a>
+<a href="/contact-us/">Contact Us</a>
+<a href="/terms/">Terms</a>
+</div>
+</div>
+</nav>
+</div>
+</header><div class="crumbs"><div class="wrap"><ol aria-label="Breadcrumb">
+<li><a href="/">Home</a></li><li><a href="/tool/">Tools</a></li><li><span aria-current="page">Polling Rate Test</span></li>
+</ol></div></div><main>
+<div class="page-head wrap"><span class="kicker">Tool</span><h1>Polling Rate Test</h1>
+<p class="sub">See how often your mouse reports movement, measured from real input events.</p></div>
+<section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap">
+<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">Polling sample</span><span class="verdict warn" id="poll-verdict">ready</span></div>
+<div class="test-screen" id="poll-box" role="button" tabindex="0" aria-label="Move your mouse across this area"><span class="test-hint" id="poll-hint">Press run then keep moving for 3 seconds.</span></div>
+<div class="btn-row"><button class="btn btn-primary" id="btn-poll">Run a 3 second sample</button></div>
+<div class="readouts">
+<div class="readout"><span class="k">Reports per second</span><span class="v" id="r-hz">--</span></div>
+<div class="readout"><span class="k">Events</span><span class="v" id="r-events">0</span></div>
+<div class="readout"><span class="k">Window</span><span class="v" id="r-span">0.0<small> s</small></span></div>
+</div></div>
+<div class="note"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
+</div></section>
+<section class="section"><div class="wrap"><div class="prose">
+<span class="kicker">How it works</span><h2>What the numbers mean</h2>
+<p>Polling rate is how many times per second a mouse reports its position to the computer. A higher number means more frequent updates, not better accuracy on its own.</p><p>This tool counts movement events over a fixed window. Browsers group some events together, so the reading is an estimate of what the page receives rather than a hardware benchmark.</p>
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><div class="faq-item"><summary>What rate should I aim for?</summary><div class="a">125 Hz suits office work. Many gaming mice run at 500 Hz or 1000 Hz.</div></div><div class="faq-item"><summary>Why does the number move around?</summary><div class="a">Event grouping and short movement make the sample noisy. Keep moving steadily for the full window.</div></div><div class="faq-item"><summary>Can I change the rate here?</summary><div class="a">No. Polling rate is set in the mouse software or hardware.</div></div></div>
+</div></section>
+<section class="cta-band"><div class="wrap inner"><div><h2>Explore more tools</h2><p>Measure another part of your setup.</p></div>
+<a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
+</main><footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="brand" href="/" aria-label="MouseClickTest home">
+<img src="/assets/img/favicon.png" alt="">
+<span class="brand-name">mouse<b>click</b>test</span>
+</a>
+<p>A practical mouse test and buying guide site. Measure your setup in the browser and read clear guides on sensitivity, polling rate and choosing a mouse.</p>
+</div>
+<div class="footer-col">
+<h4>Explore</h4>
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/blog/">Blog</a></li>
+<li><a href="/tool/">Tools</a></li>
+<li><a href="/faq/">FAQ</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>More</h4>
+<ul>
+<li><a href="/about-us/">About Us</a></li>
+<li><a href="/privacy/">Privacy Policy</a></li>
+<li><a href="/contact-us/">Contact Us</a></li>
+<li><a href="/terms/">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>&copy; <span id="year">2026</span> MouseClickTest. All rights reserved.</span>
+<span><a href="mailto:contact@mouseclicktest.net">contact@mouseclicktest.net</a></span>
+</div>
+</div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/tools.js"></script>
+</body>
+</html>

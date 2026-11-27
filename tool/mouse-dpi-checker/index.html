@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPI Checker | Free Mouse Tool | MouseClickTest</title>
+<meta name="description" content="Measure your real mouse DPI using a bank card or a sheet of paper as a reference.">
+<link rel="canonical" href="https://mouseclicktest.net/tool/mouse-dpi-checker/">
+<meta property="og:title" content="DPI Checker | Free Mouse Tool | MouseClickTest">
+<meta property="og:description" content="Measure your real mouse DPI using a bank card or a sheet of paper as a reference.">
+<meta property="og:url" content="https://mouseclicktest.net/tool/mouse-dpi-checker/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<meta name="theme-color" content="#0b0f16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mouseclicktest.net/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mouseclicktest.net/tool/"},{"@type":"ListItem","position":3,"name":"DPI Checker","item":"https://mouseclicktest.net/tool/mouse-dpi-checker/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DPI Checker","description":"Measure your real mouse DPI using a bank card or a sheet of paper as a reference.","url":"https://mouseclicktest.net/tool/mouse-dpi-checker/","publisher":{"@type":"Organization","name":"MouseClickTest"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DPI Checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","url":"https://mouseclicktest.net/tool/mouse-dpi-checker/","description":"Measure your real mouse DPI using a bank card or a sheet of paper as a reference."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a ruler?","acceptedAnswer":{"@type":"Answer","text":"No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard."}},{"@type":"Question","name":"Why do my results vary?","acceptedAnswer":{"@type":"Answer","text":"Small differences in start and stop points change the path. Run several passes and use the middle value."}},{"@type":"Question","name":"Does this change my pointer speed?","acceptedAnswer":{"@type":"Answer","text":"No. This tool only estimates the DPI your mouse is set to."}}]}</script>
+</head>
+<body data-tool="dpi"><header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="/" aria-label="MouseClickTest home">
+<img src="/assets/img/favicon.png" alt="">
+<span class="brand-name">mouse<b>click</b>test</span>
+</a>
+<button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="nav" id="primary-nav" aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/blog/">Blog</a>
+<a href="/tool/" class="active">Tools</a>
+<div class="nav-more">
+<button type="button" aria-haspopup="true">More <span class="caret" aria-hidden="true"></span></button>
+<div class="dropdown">
+<a href="/about-us/">About Us</a>
+<a href="/privacy/">Privacy Policy</a>
+<a href="/contact-us/">Contact Us</a>
+<a href="/terms/">Terms</a>
+</div>
+</div>
+</nav>
+</div>
+</header><div class="crumbs"><div class="wrap"><ol aria-label="Breadcrumb">
+<li><a href="/">Home</a></li><li><a href="/tool/">Tools</a></li><li><span aria-current="page">DPI Checker</span></li>
+</ol></div></div><main>
+<div class="page-head wrap"><span class="kicker">Tool</span><h1>DPI Checker</h1>
+<p class="sub">Measure your real mouse DPI using a bank card or a sheet of paper as a reference.</p></div>
+<section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap">
+<div class="instrument">
+<div class="instrument-head"><span class="instrument-title">DPI measurement</span><span class="verdict warn" id="dpi-state">standby</span></div>
+<div class="test-screen" id="dpi-box" role="button" tabindex="0" aria-label="Move your mouse across this area"><span class="test-hint" id="dpi-hint">Press start then move across a known length such as a bank card.</span></div>
+<div class="field-row">
+<div class="field"><label for="ref-preset">Reference object</label><select id="ref-preset"><option value="85.6">Bank card 85.6 mm</option><option value="297">A4 paper 297 mm</option><option value="0">Custom length</option></select></div>
+<div class="field"><label for="ref-mm">Reference length in mm</label><input id="ref-mm" type="number" value="85.6" min="1"></div>
+</div>
+<div class="btn-row"><button class="btn btn-primary" id="btn-dpi-start">Start measuring</button></div>
+<div class="readouts">
+<div class="readout"><span class="k">Path pixels</span><span class="v" id="r-px">0</span></div>
+<div class="readout"><span class="k">Estimated DPI</span><span class="v" id="r-dpi">--</span></div>
+<div class="readout"><span class="k">Status</span><span class="v" id="r-spread">--</span></div>
+</div></div>
+<div class="note"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
+</div></section>
+<section class="section"><div class="wrap"><div class="prose">
+<span class="kicker">How it works</span><h2>What the numbers mean</h2>
+<p>A browser cannot read DPI from a mouse directly. The only honest way to find it is to move a known physical distance and count how many pixels the pointer covered.</p><p>Place the mouse at one edge of a bank card or a sheet of paper, press start, then move in a straight line to the other edge. Enter the length and the tool divides your pixel path by the distance in inches.</p>
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><div class="faq-item"><summary>Do I need a ruler?</summary><div class="a">No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard.</div></div><div class="faq-item"><summary>Why do my results vary?</summary><div class="a">Small differences in start and stop points change the path. Run several passes and use the middle value.</div></div><div class="faq-item"><summary>Does this change my pointer speed?</summary><div class="a">No. This tool only estimates the DPI your mouse is set to.</div></div></div>
+</div></section>
+<section class="cta-band"><div class="wrap inner"><div><h2>Explore more tools</h2><p>Measure another part of your setup.</p></div>
+<a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
+</main><footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="brand" href="/" aria-label="MouseClickTest home">
+<img src="/assets/img/favicon.png" alt="">
+<span class="brand-name">mouse<b>click</b>test</span>
+</a>
+<p>A practical mouse test and buying guide site. Measure your setup in the browser and read clear guides on sensitivity, polling rate and choosing a mouse.</p>
+</div>
+<div class="footer-col">
+<h4>Explore</h4>
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/blog/">Blog</a></li>
+<li><a href="/tool/">Tools</a></li>
+<li><a href="/faq/">FAQ</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>More</h4>
+<ul>
+<li><a href="/about-us/">About Us</a></li>
+<li><a href="/privacy/">Privacy Policy</a></li>
+<li><a href="/contact-us/">Contact Us</a></li>
+<li><a href="/terms/">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>&copy; <span id="year">2026</span> MouseClickTest. All rights reserved.</span>
+<span><a href="mailto:contact@mouseclicktest.net">contact@mouseclicktest.net</a></span>
+</div>
+</div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/tools.js"></script>
+</body>
+</html>
