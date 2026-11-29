@@ -27,9 +27,22 @@
 </a>
 <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav" id="primary-nav" aria-label="Main navigation">
-<a href="/">Home</a>
-<a href="/blog/">Blog</a>
-<a href="/tool/">Tools</a>
+<div class="nav-drop">
+<a href="/blog/">Blog <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-wide">
+<div class="dd-label">Popular guides</div>
+<a class="dd-item" href="/blog/best-wireless-gaming-mouse/">Best Wireless Gaming Mouse in 2026</a><a class="dd-item" href="/blog/how-to-fix-mouse-double-clicking/">How to Fix a Mouse That Double Clicks</a><a class="dd-item" href="/blog/why-is-my-mouse-lagging/">Why Is My Mouse Lagging</a><a class="dd-item" href="/blog/what-is-polling-rate-on-a-mouse/">What Is Polling Rate on a Mouse</a>
+<a class="dd-all" href="/blog/">Read the blog <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
+<div class="nav-drop">
+<a href="/tool/">Tools <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-tools">
+<div class="dd-label">All tools</div>
+<div class="dd-grid"><a class="dd-item" href="/tool/mouse-dpi-checker/">DPI Checker</a><a class="dd-item" href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a><a class="dd-item" href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a><a class="dd-item" href="/tool/edpi-calculator/">eDPI Calculator</a><a class="dd-item" href="/tool/mouse-latency-test/">Latency Test</a><a class="dd-item" href="/tool/double-click-test/">Double Click Test</a><a class="dd-item" href="/tool/clicks-per-minute-test/">Clicks Per Minute</a><a class="dd-item" href="/tool/mouse-accuracy-test/">Accuracy Test</a><a class="dd-item" href="/tool/right-click-cps-test/">Right Click CPS</a><a class="dd-item" href="/tool/psa-method-calculator/">PSA Method Calculator</a></div>
+<a class="dd-all" href="/tool/">See all tools <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
 <div class="nav-more">
 <button type="button" aria-haspopup="true">More <span class="caret" aria-hidden="true"></span></button>
 <div class="dropdown">
@@ -47,7 +60,7 @@
 <div class="page-head wrap"><span class="kicker">Help</span><h1>Frequently asked questions</h1>
 <p class="sub">Quick answers about the tools, your results and how this site works.</p></div>
 <section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap"><div class="prose">
-<div class="faq-item"><summary>Are the tools free to use?</summary><div class="a">Yes. Every tool on this site is free and runs in your browser without an account.</div></div><div class="faq-item"><summary>Do the tools upload my data?</summary><div class="a">No. Clicks, movement and results stay on your device. Nothing is stored on a server.</div></div><div class="faq-item"><summary>How do I find my mouse DPI?</summary><div class="a">Use our DPI checker with a bank card or a sheet of paper as a reference. A browser cannot read DPI directly, so it has to be measured.</div></div><div class="faq-item"><summary>What is a good polling rate?</summary><div class="a">125 Hz is fine for daily use. Gaming mice often run at 500 Hz or 1000 Hz, which gives more frequent position updates.</div></div><div class="faq-item"><summary>Why does my mouse double click?</summary><div class="a">A worn microswitch is the usual cause. Our double click test shows the gap between presses and our guide explains the fixes.</div></div><div class="faq-item"><summary>Can I use these tools on a trackpad?</summary><div class="a">Yes for most click and timing tests, though the result describes the trackpad rather than a mouse.</div></div><div class="faq-item"><summary>Which tool should I start with?</summary><div class="a">Start with the click speed test on the home page, then try polling rate and DPI for a fuller picture of your setup.</div></div><div class="faq-item"><summary>How do I contact you?</summary><div class="a">Email contact@mouseclicktest.net with feedback, a correction or a bug report.</div></div>
+<details class="faq-item"><summary>Are the tools free to use?</summary><div class="a">Yes. Every tool on this site is free and runs in your browser without an account.</div></details><details class="faq-item"><summary>Do the tools upload my data?</summary><div class="a">No. Clicks, movement and results stay on your device. Nothing is stored on a server.</div></details><details class="faq-item"><summary>How do I find my mouse DPI?</summary><div class="a">Use our DPI checker with a bank card or a sheet of paper as a reference. A browser cannot read DPI directly, so it has to be measured.</div></details><details class="faq-item"><summary>What is a good polling rate?</summary><div class="a">125 Hz is fine for daily use. Gaming mice often run at 500 Hz or 1000 Hz, which gives more frequent position updates.</div></details><details class="faq-item"><summary>Why does my mouse double click?</summary><div class="a">A worn microswitch is the usual cause. Our double click test shows the gap between presses and our guide explains the fixes.</div></details><details class="faq-item"><summary>Can I use these tools on a trackpad?</summary><div class="a">Yes for most click and timing tests, though the result describes the trackpad rather than a mouse.</div></details><details class="faq-item"><summary>Which tool should I start with?</summary><div class="a">Start with the click speed test on the home page, then try polling rate and DPI for a fuller picture of your setup.</div></details><details class="faq-item"><summary>How do I contact you?</summary><div class="a">Email contact@mouseclicktest.net with feedback, a correction or a bug report.</div></details>
 <div class="note"><strong>Still need help?</strong> Write to <a href="mailto:contact@mouseclicktest.net">contact@mouseclicktest.net</a>.</div>
 </div></div></section></main><footer class="site-footer">
 <div class="wrap">
@@ -62,11 +75,14 @@
 <div class="footer-col">
 <h4>Explore</h4>
 <ul>
-<li><a href="/">Home</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/tool/">Tools</a></li>
 <li><a href="/faq/">FAQ</a></li>
 </ul>
+</div>
+<div class="footer-col footer-tools">
+<h4>Tools</h4>
+<ul><li><a href="/tool/mouse-dpi-checker/">DPI Checker</a></li><li><a href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a></li><li><a href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a></li><li><a href="/tool/edpi-calculator/">eDPI Calculator</a></li><li><a href="/tool/mouse-latency-test/">Latency Test</a></li><li><a href="/tool/double-click-test/">Double Click Test</a></li><li><a href="/tool/clicks-per-minute-test/">Clicks Per Minute</a></li><li><a href="/tool/mouse-accuracy-test/">Accuracy Test</a></li><li><a href="/tool/right-click-cps-test/">Right Click CPS</a></li><li><a href="/tool/psa-method-calculator/">PSA Method Calculator</a></li></ul>
 </div>
 <div class="footer-col">
 <h4>More</h4>

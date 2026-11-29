@@ -27,9 +27,22 @@
 </a>
 <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav" id="primary-nav" aria-label="Main navigation">
-<a href="/">Home</a>
-<a href="/blog/">Blog</a>
-<a href="/tool/" class="active">Tools</a>
+<div class="nav-drop">
+<a href="/blog/">Blog <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-wide">
+<div class="dd-label">Popular guides</div>
+<a class="dd-item" href="/blog/best-wireless-gaming-mouse/">Best Wireless Gaming Mouse in 2026</a><a class="dd-item" href="/blog/how-to-fix-mouse-double-clicking/">How to Fix a Mouse That Double Clicks</a><a class="dd-item" href="/blog/why-is-my-mouse-lagging/">Why Is My Mouse Lagging</a><a class="dd-item" href="/blog/what-is-polling-rate-on-a-mouse/">What Is Polling Rate on a Mouse</a>
+<a class="dd-all" href="/blog/">Read the blog <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
+<div class="nav-drop">
+<a href="/tool/" class="active">Tools <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-tools">
+<div class="dd-label">All tools</div>
+<div class="dd-grid"><a class="dd-item" href="/tool/mouse-dpi-checker/">DPI Checker</a><a class="dd-item" href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a><a class="dd-item" href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a><a class="dd-item" href="/tool/edpi-calculator/">eDPI Calculator</a><a class="dd-item" href="/tool/mouse-latency-test/">Latency Test</a><a class="dd-item" href="/tool/double-click-test/">Double Click Test</a><a class="dd-item" href="/tool/clicks-per-minute-test/">Clicks Per Minute</a><a class="dd-item" href="/tool/mouse-accuracy-test/">Accuracy Test</a><a class="dd-item" href="/tool/right-click-cps-test/">Right Click CPS</a><a class="dd-item" href="/tool/psa-method-calculator/">PSA Method Calculator</a></div>
+<a class="dd-all" href="/tool/">See all tools <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
 <div class="nav-more">
 <button type="button" aria-haspopup="true">More <span class="caret" aria-hidden="true"></span></button>
 <div class="dropdown">
@@ -50,20 +63,20 @@
 <div class="instrument">
 <div class="instrument-head"><span class="instrument-title">Polling sample</span><span class="verdict warn" id="poll-verdict">ready</span></div>
 <div class="test-screen" id="poll-box" role="button" tabindex="0" aria-label="Move your mouse across this area"><span class="test-hint" id="poll-hint">Press run then keep moving for 3 seconds.</span></div>
-<div class="btn-row"><button class="btn btn-primary" id="btn-poll">Run a 3 second sample</button></div>
+<div class="btn-row btn-center"><button class="btn btn-primary" id="btn-poll">Run a 3 second sample</button></div>
 <div class="readouts">
 <div class="readout"><span class="k">Reports per second</span><span class="v" id="r-hz">--</span></div>
 <div class="readout"><span class="k">Events</span><span class="v" id="r-events">0</span></div>
 <div class="readout"><span class="k">Window</span><span class="v" id="r-span">0.0<small> s</small></span></div>
 </div></div>
-<div class="note"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
+<div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
 <section class="section"><div class="wrap"><div class="prose">
 <span class="kicker">How it works</span><h2>What the numbers mean</h2>
 <p>Polling rate is how many times per second a mouse reports its position to the computer. A higher number means more frequent updates, not better accuracy on its own.</p><p>This tool counts movement events over a fixed window. Browsers group some events together, so the reading is an estimate of what the page receives rather than a hardware benchmark.</p>
-<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><div class="faq-item"><summary>What rate should I aim for?</summary><div class="a">125 Hz suits office work. Many gaming mice run at 500 Hz or 1000 Hz.</div></div><div class="faq-item"><summary>Why does the number move around?</summary><div class="a">Event grouping and short movement make the sample noisy. Keep moving steadily for the full window.</div></div><div class="faq-item"><summary>Can I change the rate here?</summary><div class="a">No. Polling rate is set in the mouse software or hardware.</div></div></div>
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>What rate should I aim for?</summary><div class="a">125 Hz suits office work. Many gaming mice run at 500 Hz or 1000 Hz.</div></details><details class="faq-item"><summary>Why does the number move around?</summary><div class="a">Event grouping and short movement make the sample noisy. Keep moving steadily for the full window.</div></details><details class="faq-item"><summary>Can I change the rate here?</summary><div class="a">No. Polling rate is set in the mouse software or hardware.</div></details></div>
 </div></section>
-<section class="cta-band"><div class="wrap inner"><div><h2>Explore more tools</h2><p>Measure another part of your setup.</p></div>
+<section class="cta-band"><div class="wrap inner"><div class="cta-copy"><div class="cta-title">Explore more tools</div><p>Measure another part of your setup.</p></div>
 <a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
 </main><footer class="site-footer">
 <div class="wrap">
@@ -78,11 +91,14 @@
 <div class="footer-col">
 <h4>Explore</h4>
 <ul>
-<li><a href="/">Home</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/tool/">Tools</a></li>
 <li><a href="/faq/">FAQ</a></li>
 </ul>
+</div>
+<div class="footer-col footer-tools">
+<h4>Tools</h4>
+<ul><li><a href="/tool/mouse-dpi-checker/">DPI Checker</a></li><li><a href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a></li><li><a href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a></li><li><a href="/tool/edpi-calculator/">eDPI Calculator</a></li><li><a href="/tool/mouse-latency-test/">Latency Test</a></li><li><a href="/tool/double-click-test/">Double Click Test</a></li><li><a href="/tool/clicks-per-minute-test/">Clicks Per Minute</a></li><li><a href="/tool/mouse-accuracy-test/">Accuracy Test</a></li><li><a href="/tool/right-click-cps-test/">Right Click CPS</a></li><li><a href="/tool/psa-method-calculator/">PSA Method Calculator</a></li></ul>
 </div>
 <div class="footer-col">
 <h4>More</h4>

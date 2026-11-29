@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clicks Per Minute | Free Mouse Tool | MouseClickTest</title>
-<meta name="description" content="Count how many clicks you can make in a timed round for either mouse button.">
+<meta name="description" content="Count left button clicks in a five second round and see the rate scaled to a full minute.">
 <link rel="canonical" href="https://mouseclicktest.net/tool/clicks-per-minute-test/">
 <meta property="og:title" content="Clicks Per Minute | Free Mouse Tool | MouseClickTest">
-<meta property="og:description" content="Count how many clicks you can make in a timed round for either mouse button.">
+<meta property="og:description" content="Count left button clicks in a five second round and see the rate scaled to a full minute.">
 <meta property="og:url" content="https://mouseclicktest.net/tool/clicks-per-minute-test/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mouseclicktest.net/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mouseclicktest.net/tool/"},{"@type":"ListItem","position":3,"name":"Clicks Per Minute","item":"https://mouseclicktest.net/tool/clicks-per-minute-test/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Clicks Per Minute","description":"Count how many clicks you can make in a timed round for either mouse button.","url":"https://mouseclicktest.net/tool/clicks-per-minute-test/","publisher":{"@type":"Organization","name":"MouseClickTest"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clicks Per Minute","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","url":"https://mouseclicktest.net/tool/clicks-per-minute-test/","description":"Count how many clicks you can make in a timed round for either mouse button."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which button should I use?","acceptedAnswer":{"@type":"Answer","text":"The left button by default. Our right click tool covers the other button."}},{"@type":"Question","name":"Does switch bounce inflate the score?","acceptedAnswer":{"@type":"Answer","text":"A broken switch can, which is why the double click test is worth running first."}},{"@type":"Question","name":"Is a high score better?","acceptedAnswer":{"@type":"Answer","text":"Only for speed based tasks. Precision games reward control more than raw pace."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mouseclicktest.net/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mouseclicktest.net/tool/"},{"@type":"ListItem","position":3,"name":"Clicks Per Minute","item":"https://mouseclicktest.net/tool/clicks-per-minute-test/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Clicks Per Minute","description":"Count left button clicks in a five second round and see the rate scaled to a full minute.","url":"https://mouseclicktest.net/tool/clicks-per-minute-test/","publisher":{"@type":"Organization","name":"MouseClickTest"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clicks Per Minute","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","url":"https://mouseclicktest.net/tool/clicks-per-minute-test/","description":"Count left button clicks in a five second round and see the rate scaled to a full minute."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which button should I use?","acceptedAnswer":{"@type":"Answer","text":"Only the left button is measured here. Our right click tool covers the other button."}},{"@type":"Question","name":"Why is the number so much higher than clicks per second?","acceptedAnswer":{"@type":"Answer","text":"It is the same speed shown over a full minute instead of one second. Divide the result by 60 to get clicks per second."}},{"@type":"Question","name":"Is a high score better?","acceptedAnswer":{"@type":"Answer","text":"Only for speed based tasks. Precision games reward control more than raw pace."}}]}</script>
 </head>
 <body data-tool="cpm"><header class="site-header">
 <div class="wrap header-inner">
@@ -27,9 +27,22 @@
 </a>
 <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav" id="primary-nav" aria-label="Main navigation">
-<a href="/">Home</a>
-<a href="/blog/">Blog</a>
-<a href="/tool/" class="active">Tools</a>
+<div class="nav-drop">
+<a href="/blog/">Blog <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-wide">
+<div class="dd-label">Popular guides</div>
+<a class="dd-item" href="/blog/best-wireless-gaming-mouse/">Best Wireless Gaming Mouse in 2026</a><a class="dd-item" href="/blog/how-to-fix-mouse-double-clicking/">How to Fix a Mouse That Double Clicks</a><a class="dd-item" href="/blog/why-is-my-mouse-lagging/">Why Is My Mouse Lagging</a><a class="dd-item" href="/blog/what-is-polling-rate-on-a-mouse/">What Is Polling Rate on a Mouse</a>
+<a class="dd-all" href="/blog/">Read the blog <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
+<div class="nav-drop">
+<a href="/tool/" class="active">Tools <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-tools">
+<div class="dd-label">All tools</div>
+<div class="dd-grid"><a class="dd-item" href="/tool/mouse-dpi-checker/">DPI Checker</a><a class="dd-item" href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a><a class="dd-item" href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a><a class="dd-item" href="/tool/edpi-calculator/">eDPI Calculator</a><a class="dd-item" href="/tool/mouse-latency-test/">Latency Test</a><a class="dd-item" href="/tool/double-click-test/">Double Click Test</a><a class="dd-item" href="/tool/clicks-per-minute-test/">Clicks Per Minute</a><a class="dd-item" href="/tool/mouse-accuracy-test/">Accuracy Test</a><a class="dd-item" href="/tool/right-click-cps-test/">Right Click CPS</a><a class="dd-item" href="/tool/psa-method-calculator/">PSA Method Calculator</a></div>
+<a class="dd-all" href="/tool/">See all tools <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
 <div class="nav-more">
 <button type="button" aria-haspopup="true">More <span class="caret" aria-hidden="true"></span></button>
 <div class="dropdown">
@@ -45,24 +58,24 @@
 <li><a href="/">Home</a></li><li><a href="/tool/">Tools</a></li><li><span aria-current="page">Clicks Per Minute</span></li>
 </ol></div></div><main>
 <div class="page-head wrap"><span class="kicker">Tool</span><h1>Clicks Per Minute</h1>
-<p class="sub">Count how many clicks you can make in a timed round for either mouse button.</p></div>
+<p class="sub">Count left button clicks in a five second round and see the rate scaled to a full minute.</p></div>
 <section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap">
 <div class="instrument">
 <div class="instrument-head"><span class="instrument-title">Five second round</span><span class="live-dot">ready</span></div>
-<div class="test-screen" id="cpm-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint" id="cpm-hint">Click once to begin a 5 second round with the left button.</span></div>
+<div class="test-screen" id="cpm-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint" id="cpm-hint">Left click once to begin a 5 second round.</span></div>
 <div class="readouts">
-<div class="readout"><span class="k">Speed</span><span class="v" id="cpm-cps">--</span></div>
+<div class="readout"><span class="k">Clicks per minute</span><span class="v" id="cpm-cps">--</span></div>
 <div class="readout"><span class="k">Clicks</span><span class="v" id="cpm-total">0</span></div>
 <div class="readout"><span class="k">Time</span><span class="v" id="cpm-span">0.0<small> s</small></span></div>
 </div></div>
-<div class="note"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
+<div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
 <section class="section"><div class="wrap"><div class="prose">
 <span class="kicker">How it works</span><h2>What the numbers mean</h2>
-<p>Clicks per second is a simple measure of how fast you can press a button. It is useful for tracking your own progress rather than comparing with other people.</p><p>Click once to start the round then keep going for the full five seconds. The tool divides your total by the elapsed time when the round ends.</p>
-<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><div class="faq-item"><summary>Which button should I use?</summary><div class="a">The left button by default. Our right click tool covers the other button.</div></div><div class="faq-item"><summary>Does switch bounce inflate the score?</summary><div class="a">A broken switch can, which is why the double click test is worth running first.</div></div><div class="faq-item"><summary>Is a high score better?</summary><div class="a">Only for speed based tasks. Precision games reward control more than raw pace.</div></div></div>
+<p>Clicks per minute shows how many left button presses you could make in a full minute. It is useful for tracking your own progress rather than comparing with other people.</p><p>Left click once to start the round then keep going for the full five seconds. The tool counts your clicks, works out the rate per second and scales it to a minute so the number is easy to compare.</p>
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>Which button should I use?</summary><div class="a">Only the left button is measured here. Our right click tool covers the other button.</div></details><details class="faq-item"><summary>Why is the number so much higher than clicks per second?</summary><div class="a">It is the same speed shown over a full minute instead of one second. Divide the result by 60 to get clicks per second.</div></details><details class="faq-item"><summary>Is a high score better?</summary><div class="a">Only for speed based tasks. Precision games reward control more than raw pace.</div></details></div>
 </div></section>
-<section class="cta-band"><div class="wrap inner"><div><h2>Explore more tools</h2><p>Measure another part of your setup.</p></div>
+<section class="cta-band"><div class="wrap inner"><div class="cta-copy"><div class="cta-title">Explore more tools</div><p>Measure another part of your setup.</p></div>
 <a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
 </main><footer class="site-footer">
 <div class="wrap">
@@ -77,11 +90,14 @@
 <div class="footer-col">
 <h4>Explore</h4>
 <ul>
-<li><a href="/">Home</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/tool/">Tools</a></li>
 <li><a href="/faq/">FAQ</a></li>
 </ul>
+</div>
+<div class="footer-col footer-tools">
+<h4>Tools</h4>
+<ul><li><a href="/tool/mouse-dpi-checker/">DPI Checker</a></li><li><a href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a></li><li><a href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a></li><li><a href="/tool/edpi-calculator/">eDPI Calculator</a></li><li><a href="/tool/mouse-latency-test/">Latency Test</a></li><li><a href="/tool/double-click-test/">Double Click Test</a></li><li><a href="/tool/clicks-per-minute-test/">Clicks Per Minute</a></li><li><a href="/tool/mouse-accuracy-test/">Accuracy Test</a></li><li><a href="/tool/right-click-cps-test/">Right Click CPS</a></li><li><a href="/tool/psa-method-calculator/">PSA Method Calculator</a></li></ul>
 </div>
 <div class="footer-col">
 <h4>More</h4>

@@ -199,8 +199,11 @@
     });
   }
 
-  /* ---------------- CPM / right click CPS ---------------- */
-  function makeCps(kindName, buttonFilter) {
+  /* ---------------- CPM / right click CPS ----------------
+     Both tools run a five second round. The CPM tool counts left button
+     presses only and reports clicks per minute (rate per second times 60).
+     The right click tool reports raw clicks per second. */
+  function makeCps(kindName, buttonFilter, perMinute) {
     var count = 0, start = 0, running = false, ticker = null;
     var box = $(kindName + "-box");
     var seconds = 5;
@@ -208,13 +211,14 @@
       running = false;
       clearInterval(ticker);
       var secs = (performance.now() - start) / 1000;
-      setText(kindName + "-cps", fmt(count / secs, 2));
+      var rate = count / secs;
+      setText(kindName + "-cps", fmt(perMinute ? rate * 60 : rate, 2));
       setText(kindName + "-total", String(count));
       setText(kindName + "-span", fmt(secs, 1) + " s");
       setText(kindName + "-hint", "Round complete. Click again to run another one.");
     }
     box && box.addEventListener("pointerdown", function (e) {
-      if (buttonFilter && e.button !== buttonFilter) { return; }
+      if (buttonFilter !== null && e.button !== buttonFilter) { return; }
       e.preventDefault();
       if (!running) {
         running = true; count = 1; start = performance.now();
@@ -235,8 +239,8 @@
     });
     box && box.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
-  if (kind === "cpm") { makeCps("cpm", null); }
-  if (kind === "right") { makeCps("right", 2); }
+  if (kind === "cpm") { makeCps("cpm", 0, true); }
+  if (kind === "right") { makeCps("right", 2, false); }
 
   /* ---------------- Accuracy test ---------------- */
   if (kind === "accuracy") {

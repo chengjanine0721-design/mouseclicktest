@@ -27,9 +27,22 @@
 </a>
 <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav" id="primary-nav" aria-label="Main navigation">
-<a href="/">Home</a>
-<a href="/blog/">Blog</a>
-<a href="/tool/" class="active">Tools</a>
+<div class="nav-drop">
+<a href="/blog/">Blog <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-wide">
+<div class="dd-label">Popular guides</div>
+<a class="dd-item" href="/blog/best-wireless-gaming-mouse/">Best Wireless Gaming Mouse in 2026</a><a class="dd-item" href="/blog/how-to-fix-mouse-double-clicking/">How to Fix a Mouse That Double Clicks</a><a class="dd-item" href="/blog/why-is-my-mouse-lagging/">Why Is My Mouse Lagging</a><a class="dd-item" href="/blog/what-is-polling-rate-on-a-mouse/">What Is Polling Rate on a Mouse</a>
+<a class="dd-all" href="/blog/">Read the blog <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
+<div class="nav-drop">
+<a href="/tool/" class="active">Tools <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-tools">
+<div class="dd-label">All tools</div>
+<div class="dd-grid"><a class="dd-item" href="/tool/mouse-dpi-checker/">DPI Checker</a><a class="dd-item" href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a><a class="dd-item" href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a><a class="dd-item" href="/tool/edpi-calculator/">eDPI Calculator</a><a class="dd-item" href="/tool/mouse-latency-test/">Latency Test</a><a class="dd-item" href="/tool/double-click-test/">Double Click Test</a><a class="dd-item" href="/tool/clicks-per-minute-test/">Clicks Per Minute</a><a class="dd-item" href="/tool/mouse-accuracy-test/">Accuracy Test</a><a class="dd-item" href="/tool/right-click-cps-test/">Right Click CPS</a><a class="dd-item" href="/tool/psa-method-calculator/">PSA Method Calculator</a></div>
+<a class="dd-all" href="/tool/">See all tools <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
 <div class="nav-more">
 <button type="button" aria-haspopup="true">More <span class="caret" aria-hidden="true"></span></button>
 <div class="dropdown">
@@ -56,14 +69,14 @@
 <div class="readout"><span class="k">Hits</span><span class="v" id="r-hits">0</span></div>
 <div class="readout"><span class="k">Average score</span><span class="v" id="r-score">--</span></div>
 </div></div>
-<div class="note"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
+<div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
 <section class="section"><div class="wrap"><div class="prose">
 <span class="kicker">How it works</span><h2>What the numbers mean</h2>
 <p>Accuracy matters more than speed in most aiming situations. This test asks you to click a series of targets as close to the centre as you can.</p><p>Each click scores by distance from the target centre and a new target appears immediately. Watch the average score climb as you settle into a rhythm.</p>
-<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><div class="faq-item"><summary>What does the score mean?</summary><div class="a">It is a distance based value out of 100, with higher being closer to the centre.</div></div><div class="faq-item"><summary>Does it measure reaction time?</summary><div class="a">No. It focuses on pointer precision rather than speed of response.</div></div><div class="faq-item"><summary>How do I improve?</summary><div class="a">Lower your sensitivity, use a steady grip and slow down before each click.</div></div></div>
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>What does the score mean?</summary><div class="a">It is a distance based value out of 100, with higher being closer to the centre.</div></details><details class="faq-item"><summary>Does it measure reaction time?</summary><div class="a">No. It focuses on pointer precision rather than speed of response.</div></details><details class="faq-item"><summary>How do I improve?</summary><div class="a">Lower your sensitivity, use a steady grip and slow down before each click.</div></details></div>
 </div></section>
-<section class="cta-band"><div class="wrap inner"><div><h2>Explore more tools</h2><p>Measure another part of your setup.</p></div>
+<section class="cta-band"><div class="wrap inner"><div class="cta-copy"><div class="cta-title">Explore more tools</div><p>Measure another part of your setup.</p></div>
 <a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
 </main><footer class="site-footer">
 <div class="wrap">
@@ -78,11 +91,14 @@
 <div class="footer-col">
 <h4>Explore</h4>
 <ul>
-<li><a href="/">Home</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/tool/">Tools</a></li>
 <li><a href="/faq/">FAQ</a></li>
 </ul>
+</div>
+<div class="footer-col footer-tools">
+<h4>Tools</h4>
+<ul><li><a href="/tool/mouse-dpi-checker/">DPI Checker</a></li><li><a href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a></li><li><a href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a></li><li><a href="/tool/edpi-calculator/">eDPI Calculator</a></li><li><a href="/tool/mouse-latency-test/">Latency Test</a></li><li><a href="/tool/double-click-test/">Double Click Test</a></li><li><a href="/tool/clicks-per-minute-test/">Clicks Per Minute</a></li><li><a href="/tool/mouse-accuracy-test/">Accuracy Test</a></li><li><a href="/tool/right-click-cps-test/">Right Click CPS</a></li><li><a href="/tool/psa-method-calculator/">PSA Method Calculator</a></li></ul>
 </div>
 <div class="footer-col">
 <h4>More</h4>

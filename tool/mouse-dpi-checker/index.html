@@ -27,9 +27,22 @@
 </a>
 <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav" id="primary-nav" aria-label="Main navigation">
-<a href="/">Home</a>
-<a href="/blog/">Blog</a>
-<a href="/tool/" class="active">Tools</a>
+<div class="nav-drop">
+<a href="/blog/">Blog <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-wide">
+<div class="dd-label">Popular guides</div>
+<a class="dd-item" href="/blog/best-wireless-gaming-mouse/">Best Wireless Gaming Mouse in 2026</a><a class="dd-item" href="/blog/how-to-fix-mouse-double-clicking/">How to Fix a Mouse That Double Clicks</a><a class="dd-item" href="/blog/why-is-my-mouse-lagging/">Why Is My Mouse Lagging</a><a class="dd-item" href="/blog/what-is-polling-rate-on-a-mouse/">What Is Polling Rate on a Mouse</a>
+<a class="dd-all" href="/blog/">Read the blog <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
+<div class="nav-drop">
+<a href="/tool/" class="active">Tools <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-tools">
+<div class="dd-label">All tools</div>
+<div class="dd-grid"><a class="dd-item" href="/tool/mouse-dpi-checker/">DPI Checker</a><a class="dd-item" href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a><a class="dd-item" href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a><a class="dd-item" href="/tool/edpi-calculator/">eDPI Calculator</a><a class="dd-item" href="/tool/mouse-latency-test/">Latency Test</a><a class="dd-item" href="/tool/double-click-test/">Double Click Test</a><a class="dd-item" href="/tool/clicks-per-minute-test/">Clicks Per Minute</a><a class="dd-item" href="/tool/mouse-accuracy-test/">Accuracy Test</a><a class="dd-item" href="/tool/right-click-cps-test/">Right Click CPS</a><a class="dd-item" href="/tool/psa-method-calculator/">PSA Method Calculator</a></div>
+<a class="dd-all" href="/tool/">See all tools <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
 <div class="nav-more">
 <button type="button" aria-haspopup="true">More <span class="caret" aria-hidden="true"></span></button>
 <div class="dropdown">
@@ -60,14 +73,14 @@
 <div class="readout"><span class="k">Estimated DPI</span><span class="v" id="r-dpi">--</span></div>
 <div class="readout"><span class="k">Status</span><span class="v" id="r-spread">--</span></div>
 </div></div>
-<div class="note"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
+<div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
 <section class="section"><div class="wrap"><div class="prose">
 <span class="kicker">How it works</span><h2>What the numbers mean</h2>
 <p>A browser cannot read DPI from a mouse directly. The only honest way to find it is to move a known physical distance and count how many pixels the pointer covered.</p><p>Place the mouse at one edge of a bank card or a sheet of paper, press start, then move in a straight line to the other edge. Enter the length and the tool divides your pixel path by the distance in inches.</p>
-<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><div class="faq-item"><summary>Do I need a ruler?</summary><div class="a">No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard.</div></div><div class="faq-item"><summary>Why do my results vary?</summary><div class="a">Small differences in start and stop points change the path. Run several passes and use the middle value.</div></div><div class="faq-item"><summary>Does this change my pointer speed?</summary><div class="a">No. This tool only estimates the DPI your mouse is set to.</div></div></div>
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>Do I need a ruler?</summary><div class="a">No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard.</div></details><details class="faq-item"><summary>Why do my results vary?</summary><div class="a">Small differences in start and stop points change the path. Run several passes and use the middle value.</div></details><details class="faq-item"><summary>Does this change my pointer speed?</summary><div class="a">No. This tool only estimates the DPI your mouse is set to.</div></details></div>
 </div></section>
-<section class="cta-band"><div class="wrap inner"><div><h2>Explore more tools</h2><p>Measure another part of your setup.</p></div>
+<section class="cta-band"><div class="wrap inner"><div class="cta-copy"><div class="cta-title">Explore more tools</div><p>Measure another part of your setup.</p></div>
 <a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
 </main><footer class="site-footer">
 <div class="wrap">
@@ -82,11 +95,14 @@
 <div class="footer-col">
 <h4>Explore</h4>
 <ul>
-<li><a href="/">Home</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/tool/">Tools</a></li>
 <li><a href="/faq/">FAQ</a></li>
 </ul>
+</div>
+<div class="footer-col footer-tools">
+<h4>Tools</h4>
+<ul><li><a href="/tool/mouse-dpi-checker/">DPI Checker</a></li><li><a href="/tool/mouse-polling-rate-checker/">Polling Rate Test</a></li><li><a href="/tool/mouse-wheel-tester/">Scroll Wheel Test</a></li><li><a href="/tool/edpi-calculator/">eDPI Calculator</a></li><li><a href="/tool/mouse-latency-test/">Latency Test</a></li><li><a href="/tool/double-click-test/">Double Click Test</a></li><li><a href="/tool/clicks-per-minute-test/">Clicks Per Minute</a></li><li><a href="/tool/mouse-accuracy-test/">Accuracy Test</a></li><li><a href="/tool/right-click-cps-test/">Right Click CPS</a></li><li><a href="/tool/psa-method-calculator/">PSA Method Calculator</a></li></ul>
 </div>
 <div class="footer-col">
 <h4>More</h4>

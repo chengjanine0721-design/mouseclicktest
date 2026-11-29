@@ -19,29 +19,33 @@ TODAY = "2026-11-27"
 # LOCKED first-publish dates. lastmod reads ONLY from this table, never from
 # file mtime. When a new page goes live, add one line here and never edit it.
 # ---------------------------------------------------------------------------
+# Every page on this site went live together on 2026-11-27. lastmod must show
+# the real publish day, not the planned schedule date from the topic sheet.
+LIVE_DATE = "2026-11-27"
+
 FIRST_PUBLISHED = {
-    "/":             "2026-11-27",
-    "/blog/":        "2026-11-27",
-    "/tool/":        "2026-11-27",
-    "/about-us/":    "2026-11-27",
-    "/privacy/":     "2026-11-27",
-    "/terms/":       "2026-11-27",
-    "/contact-us/":  "2026-11-27",
-    "/faq/":         "2026-11-27",
-    "/blog/best-wireless-gaming-mouse/":     "2026-11-27",
-    "/blog/why-is-my-mouse-lagging/":        "2026-11-29",
-    "/blog/what-is-polling-rate-on-a-mouse/":"2026-12-01",
-    "/blog/how-to-fix-mouse-double-clicking/":"2026-12-06",
-    "/tool/mouse-latency-test/":       "2026-11-29",
-    "/tool/mouse-polling-rate-checker/":"2026-12-01",
-    "/tool/mouse-dpi-checker/":        "2026-12-04",
-    "/tool/psa-method-calculator/":    "2026-12-06",
-    "/tool/double-click-test/":        "2026-12-06",
-    "/tool/edpi-calculator/":          "2026-12-07",
-    "/tool/mouse-wheel-tester/":       "2026-12-08",
-    "/tool/clicks-per-minute-test/":   "2026-12-09",
-    "/tool/right-click-cps-test/":     "2026-12-10",
-    "/tool/mouse-accuracy-test/":      "2026-12-11",
+    "/":             LIVE_DATE,
+    "/blog/":        LIVE_DATE,
+    "/tool/":        LIVE_DATE,
+    "/about-us/":    LIVE_DATE,
+    "/privacy/":     LIVE_DATE,
+    "/terms/":       LIVE_DATE,
+    "/contact-us/":  LIVE_DATE,
+    "/faq/":         LIVE_DATE,
+    "/blog/best-wireless-gaming-mouse/":     LIVE_DATE,
+    "/blog/why-is-my-mouse-lagging/":        LIVE_DATE,
+    "/blog/what-is-polling-rate-on-a-mouse/":LIVE_DATE,
+    "/blog/how-to-fix-mouse-double-clicking/":LIVE_DATE,
+    "/tool/mouse-latency-test/":       LIVE_DATE,
+    "/tool/mouse-polling-rate-checker/":LIVE_DATE,
+    "/tool/mouse-dpi-checker/":        LIVE_DATE,
+    "/tool/psa-method-calculator/":    LIVE_DATE,
+    "/tool/double-click-test/":        LIVE_DATE,
+    "/tool/edpi-calculator/":          LIVE_DATE,
+    "/tool/mouse-wheel-tester/":       LIVE_DATE,
+    "/tool/clicks-per-minute-test/":   LIVE_DATE,
+    "/tool/right-click-cps-test/":     LIVE_DATE,
+    "/tool/mouse-accuracy-test/":      LIVE_DATE,
 }
 
 PRIORITY = {
@@ -100,7 +104,7 @@ TOOLS = [
     ("edpi-calculator", "eDPI Calculator", "Multiply DPI by in game sensitivity to keep your aim consistent across mice.", "eD"),
     ("mouse-latency-test", "Latency Test", "Estimate the delay between a click and the on screen response in your browser.", "MS"),
     ("double-click-test", "Double Click Test", "Find out whether a switch is registering two clicks from a single press.", "2X"),
-    ("clicks-per-minute-test", "Clicks Per Minute", "Count how many clicks you can make in a timed round for either mouse button.", "CP"),
+    ("clicks-per-minute-test", "Clicks Per Minute", "Count left button clicks in a five second round and see the rate scaled to a full minute.", "CP"),
     ("mouse-accuracy-test", "Accuracy Test", "Practice precise pointing with a live target and review how close your clicks land.", "AC"),
     ("right-click-cps-test", "Right Click CPS", "A speed test dedicated to the right mouse button with a clean live readout.", "RC"),
     ("psa-method-calculator", "PSA Method Calculator", "Work out a consistent sensitivity using the PSA method used by FPS players.", "PS"),
@@ -147,14 +151,37 @@ def logo():
 def header(active):
     def cls(name):
         return ' class="active"' if active == name else ""
+
+    # Blog dropdown: a fixed set of four guides plus a link to the collection.
+    blog_items = "".join(
+        f'<a class="dd-item" href="/blog/{p["slug"]}/">{html.escape(p["title"])}</a>'
+        for p in BLOG_POSTS[:4])
+    # Tools dropdown: all ten tools arranged in two columns.
+    tool_items = "".join(
+        f'<a class="dd-item" href="/tool/{s}/">{html.escape(n)}</a>'
+        for s, n, d, g in TOOLS)
+
     return f'''<header class="site-header">
 <div class="wrap header-inner">
 {logo()}
 <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav" id="primary-nav" aria-label="Main navigation">
-<a href="/"{cls('home')}>Home</a>
-<a href="/blog/"{cls('blog')}>Blog</a>
-<a href="/tool/"{cls('tool')}>Tools</a>
+<div class="nav-drop">
+<a href="/blog/"{cls('blog')}>Blog <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-wide">
+<div class="dd-label">Popular guides</div>
+{blog_items}
+<a class="dd-all" href="/blog/">Read the blog <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
+<div class="nav-drop">
+<a href="/tool/"{cls('tool')}>Tools <span class="caret" aria-hidden="true"></span></a>
+<div class="dropdown dropdown-tools">
+<div class="dd-label">All tools</div>
+<div class="dd-grid">{tool_items}</div>
+<a class="dd-all" href="/tool/">See all tools <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
 <div class="nav-more">
 <button type="button" aria-haspopup="true">More <span class="caret" aria-hidden="true"></span></button>
 <div class="dropdown">
@@ -181,6 +208,10 @@ def breadcrumb(items):
 </ol></div></div>'''
 
 def footer(body_scripts=""):
+    # Footer tools column: all ten tool pages in two columns.
+    tool_links = "".join(
+        f'<li><a href="/tool/{s}/">{html.escape(n)}</a></li>'
+        for s, n, d, g in TOOLS)
     return f'''<footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
@@ -191,11 +222,14 @@ def footer(body_scripts=""):
 <div class="footer-col">
 <h4>Explore</h4>
 <ul>
-<li><a href="/">Home</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/tool/">Tools</a></li>
 <li><a href="/faq/">FAQ</a></li>
 </ul>
+</div>
+<div class="footer-col footer-tools">
+<h4>Tools</h4>
+<ul>{tool_links}</ul>
 </div>
 <div class="footer-col">
 <h4>More</h4>
@@ -331,6 +365,11 @@ def build_home():
 </div></section>
 
 <section class="section"><div class="wrap">
+<div class="section-head">
+<span class="kicker">Why this site</span>
+<h2>Measure first, then decide</h2>
+<p>Three things shape every page here. Tests stay on your device, results show the numbers behind them and guides turn a reading into a clear next step.</p>
+</div>
 <div class="features">
 <div class="feature"><span class="n">01 / LOCAL</span><h3>Runs in your browser</h3><p>Every test uses your own input device. Nothing is recorded, stored or sent to a server.</p></div>
 <div class="feature"><span class="n">02 / CLEAR</span><h3>Numbers you can verify</h3><p>Readouts show the measurement behind each result, with plain language on what it means.</p></div>
@@ -339,7 +378,7 @@ def build_home():
 </div></section>
 
 <section class="cta-band"><div class="wrap inner">
-<div><h2>Ready to test your mouse?</h2><p>Pick a tool and get a reading in seconds.</p></div>
+<div class="cta-copy"><div class="cta-title">Ready to test your mouse?</div><p>Pick a tool and get a reading in seconds.</p></div>
 <a class="btn btn-primary" href="/tool/">Open the tool library</a>
 </div></section>
 </main>'''
@@ -426,7 +465,7 @@ def build_blog():
 </div></section>
 
 <section class="cta-band"><div class="wrap inner">
-<div><h2>Want to measure instead of read?</h2><p>Our browser tools give you a reading in seconds.</p></div>
+<div class="cta-copy"><div class="cta-title">Want to measure instead of read?</div><p>Our browser tools give you a reading in seconds.</p></div>
 <a class="btn btn-primary" href="/tool/">Browse tools</a>
 </div></section>
 </main>'''
@@ -465,10 +504,11 @@ def build_tool():
 </div></section>
 
 <section class="section"><div class="wrap">
+<h2 class="section-title">Click speed and buttons</h2>
 <div class="tool-grid">{cards}</div>
 </div></section>
 <section class="cta-band"><div class="wrap inner">
-<div><h2>Not sure where to start?</h2><p>Read a guide to learn what each measurement means.</p></div>
+<div class="cta-copy"><div class="cta-title">Not sure where to start?</div><p>Read a guide to learn what each measurement means.</p></div>
 <a class="btn btn-primary" href="/blog/">Visit the blog</a>
 </div></section>
 </main>'''
@@ -627,7 +667,7 @@ TOOL_PANELS = {
 "mouse-polling-rate-checker": '''<div class="instrument">
 <div class="instrument-head"><span class="instrument-title">Polling sample</span><span class="verdict warn" id="poll-verdict">ready</span></div>
 <div class="test-screen" id="poll-box" role="button" tabindex="0" aria-label="Move your mouse across this area"><span class="test-hint" id="poll-hint">Press run then keep moving for 3 seconds.</span></div>
-<div class="btn-row"><button class="btn btn-primary" id="btn-poll">Run a 3 second sample</button></div>
+<div class="btn-row btn-center"><button class="btn btn-primary" id="btn-poll">Run a 3 second sample</button></div>
 <div class="readouts">
 <div class="readout"><span class="k">Reports per second</span><span class="v" id="r-hz">--</span></div>
 <div class="readout"><span class="k">Events</span><span class="v" id="r-events">0</span></div>
@@ -673,9 +713,9 @@ TOOL_PANELS = {
 </div></div>''',
 "clicks-per-minute-test": '''<div class="instrument">
 <div class="instrument-head"><span class="instrument-title">Five second round</span><span class="live-dot">ready</span></div>
-<div class="test-screen" id="cpm-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint" id="cpm-hint">Click once to begin a 5 second round with the left button.</span></div>
+<div class="test-screen" id="cpm-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint" id="cpm-hint">Left click once to begin a 5 second round.</span></div>
 <div class="readouts">
-<div class="readout"><span class="k">Speed</span><span class="v" id="cpm-cps">--</span></div>
+<div class="readout"><span class="k">Clicks per minute</span><span class="v" id="cpm-cps">--</span></div>
 <div class="readout"><span class="k">Clicks</span><span class="v" id="cpm-total">0</span></div>
 <div class="readout"><span class="k">Time</span><span class="v" id="cpm-span">0.0<small> s</small></span></div>
 </div></div>''',
@@ -737,10 +777,10 @@ TOOL_GUIDE = {
 [("What gap is too short?", "Anything under about 80 ms is almost certainly a switch fault."),
 ("Can software cause this?", "Rarely. A debounce setting that is too low can contribute."),
 ("What should I do next?", "Read our guide on fixing a mouse that double clicks for cleaning and replacement steps.")]),
-"clicks-per-minute-test": (["Clicks per second is a simple measure of how fast you can press a button. It is useful for tracking your own progress rather than comparing with other people.",
-"Click once to start the round then keep going for the full five seconds. The tool divides your total by the elapsed time when the round ends."],
-[("Which button should I use?", "The left button by default. Our right click tool covers the other button."),
-("Does switch bounce inflate the score?", "A broken switch can, which is why the double click test is worth running first."),
+"clicks-per-minute-test": (["Clicks per minute shows how many left button presses you could make in a full minute. It is useful for tracking your own progress rather than comparing with other people.",
+"Left click once to start the round then keep going for the full five seconds. The tool counts your clicks, works out the rate per second and scales it to a minute so the number is easy to compare."],
+[("Which button should I use?", "Only the left button is measured here. Our right click tool covers the other button."),
+("Why is the number so much higher than clicks per second?", "It is the same speed shown over a full minute instead of one second. Divide the result by 60 to get clicks per second."),
 ("Is a high score better?", "Only for speed based tasks. Precision games reward control more than raw pace.")]),
 "mouse-accuracy-test": (["Accuracy matters more than speed in most aiming situations. This test asks you to click a series of targets as close to the centre as you can.",
 "Each click scores by distance from the target centre and a new target appears immediately. Watch the average score climb as you settle into a rhythm."],
@@ -765,7 +805,7 @@ def build_tool_page(slug):
     how, faqs = TOOL_GUIDE[slug]
     how_html = "".join("<p>" + html.escape(p) + "</p>" for p in how)
     faq_html = "".join(
-        "<div class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></div>"
+        "<details class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></details>"
         for q, a in faqs)
     crumbs = [("Home", "/"), ("Tools", "/tool/"), (name, None)]
     body = f'''<main>
@@ -773,14 +813,14 @@ def build_tool_page(slug):
 <p class="sub">{html.escape(desc)}</p></div>
 <section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap">
 {TOOL_PANELS[slug]}
-<div class="note"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
+<div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
 <section class="section"><div class="wrap"><div class="prose">
 <span class="kicker">How it works</span><h2>What the numbers mean</h2>
 {how_html}
 <div class="faq" style="margin-top:2rem"><h2>Common questions</h2>{faq_html}</div>
 </div></section>
-<section class="cta-band"><div class="wrap inner"><div><h2>Explore more tools</h2><p>Measure another part of your setup.</p></div>
+<section class="cta-band"><div class="wrap inner"><div class="cta-copy"><div class="cta-title">Explore more tools</div><p>Measure another part of your setup.</p></div>
 <a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
 </main>'''
     ld_blocks = (ld(breadcrumb_ld([("Home", "/"), ("Tools", "/tool/"), (name, "/tool/" + slug + "/")]))
@@ -822,15 +862,47 @@ ARTICLE_BODIES = {
 ],
 }
 
+# Article figures: three local SVGs per guide, shown one per section.
+ARTICLE_FIGURES = {
+    "best-wireless-gaming-mouse": [
+        ("mouse-wireless-1.svg", "A dedicated link reports input at a high rate.", "Wireless mouse with signal waves"),
+        ("mouse-wireless-2.svg", "Lighter mice reduce fatigue in long sessions.", "Mouse weight comparison bars"),
+        ("mouse-wireless-3.svg", "A clean sensor path shows consistent tracking.", "Sensor path with sample points"),
+    ],
+    "why-is-my-mouse-lagging": [
+        ("mouse-lag-1.svg", "Lag adds delay while stutter breaks up movement.", "Lag and stutter waveform comparison"),
+        ("mouse-lag-2.svg", "Simple checks resolve most pointer problems.", "Four step troubleshooting checklist"),
+        ("mouse-lag-3.svg", "A short receiver distance keeps the link clean.", "Receiver and wireless interference diagram"),
+    ],
+    "what-is-polling-rate-on-a-mouse": [
+        ("poll-1.svg", "At 125 Hz a report arrives every eight milliseconds.", "Timeline of reports at 125 Hz"),
+        ("poll-2.svg", "At 1000 Hz reports arrive far more often.", "Timeline of reports at 1000 Hz"),
+        ("poll-3.svg", "A higher report rate looks smoother on screen.", "Smoothness comparison of two report rates"),
+    ],
+    "how-to-fix-mouse-double-clicking": [
+        ("double-1.svg", "A worn switch can register two clicks from one press.", "Microswitch bounce illustration"),
+        ("double-2.svg", "Very short gaps point to switch bounce.", "Click gap chart for healthy and faulty switches"),
+        ("double-3.svg", "Clean the switch first, then replace it if needed.", "Three step switch repair steps"),
+    ],
+}
+
 def build_article(slug):
     post = {p["slug"]: p for p in BLOG_POSTS}[slug]
     sections = ARTICLE_BODIES[slug]
+    figs = ARTICLE_FIGURES[slug]
     toc = "".join("<li><a href=\"#s" + str(i) + "\">" + html.escape(h) + "</a></li>"
                   for i, (h, _) in enumerate(sections, 1))
     parts = []
     for i, (heading, paras) in enumerate(sections, 1):
+        src, cap, alt = figs[i - 1] if i - 1 < len(figs) else (None, None, None)
+        fig_html = ""
+        if src:
+            fig_html = (f'<figure class="article-fig"><img src="/assets/img/{src}" '
+                        f'alt="{html.escape(alt)}" loading="lazy" width="800" height="450">'
+                        f'<figcaption>{html.escape(cap)}</figcaption></figure>')
         parts.append(f'<section id="s{i}"><h2>{html.escape(heading)}</h2>'
-                     + "".join("<p>" + html.escape(p) + "</p>" for p in paras) + "</section>")
+                     + "".join("<p>" + html.escape(p) + "</p>" for p in paras)
+                     + fig_html + "</section>")
     crumbs = [("Home", "/"), ("Blog", "/blog/"), (post["title"], None)]
     body = f'''<main>
 <div class="page-head wrap"><span class="kicker">{html.escape(post["cat"])}</span>
@@ -842,7 +914,7 @@ def build_article(slug):
 {"".join(parts)}
 <div class="note"><strong>Measure your own setup.</strong> Our browser tools can check DPI, polling rate and click behaviour in seconds. <a href="/tool/">Open the tool library</a>.</div>
 </div></div></article>
-<section class="cta-band"><div class="wrap inner"><div><h2>Keep reading</h2><p>More guides on mouse setup and buying.</p></div>
+<section class="cta-band"><div class="wrap inner"><div class="cta-copy"><div class="cta-title">Keep reading</div><p>More guides on mouse setup and buying.</p></div>
 <a class="btn btn-primary" href="/blog/">Visit the blog</a></div></section>
 </main>'''
     url = "/blog/" + slug + "/"
@@ -868,7 +940,7 @@ def build_faq():
         ("Which tool should I start with?", "Start with the click speed test on the home page, then try polling rate and DPI for a fuller picture of your setup."),
         ("How do I contact you?", "Email contact@mouseclicktest.net with feedback, a correction or a bug report."),
     ]
-    faq_html = "".join("<div class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></div>" for q, a in items)
+    faq_html = "".join("<details class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></details>" for q, a in items)
     crumbs = [("Home", "/"), ("FAQ", None)]
     body = f'''<main>
 <div class="page-head wrap"><span class="kicker">Help</span><h1>Frequently asked questions</h1>
