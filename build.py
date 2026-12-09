@@ -110,6 +110,38 @@ TOOLS = [
     ("psa-method-calculator", "PSA Method Calculator", "Work out a consistent sensitivity using the PSA method used by FPS players.", "PS"),
 ]
 
+# Related tools shown at the foot of every tool page. Each entry lists three
+# slugs chosen for topical overlap. Every tool is recommended at least twice
+# across the whole set. Validated by check_related_coverage() at build time.
+RELATED_TOOLS = {
+    "mouse-dpi-checker":          ["edpi-calculator", "psa-method-calculator", "mouse-accuracy-test"],
+    "mouse-polling-rate-checker": ["mouse-latency-test", "double-click-test", "mouse-accuracy-test"],
+    "mouse-wheel-tester":         ["double-click-test", "clicks-per-minute-test", "right-click-cps-test"],
+    "edpi-calculator":            ["mouse-dpi-checker", "psa-method-calculator", "mouse-accuracy-test"],
+    "mouse-latency-test":         ["mouse-polling-rate-checker", "double-click-test", "mouse-accuracy-test"],
+    "double-click-test":          ["mouse-wheel-tester", "right-click-cps-test", "clicks-per-minute-test"],
+    "clicks-per-minute-test":     ["right-click-cps-test", "double-click-test", "mouse-wheel-tester"],
+    "mouse-accuracy-test":        ["mouse-dpi-checker", "mouse-polling-rate-checker", "mouse-latency-test"],
+    "right-click-cps-test":       ["clicks-per-minute-test", "double-click-test", "mouse-wheel-tester"],
+    "psa-method-calculator":      ["edpi-calculator", "mouse-dpi-checker", "mouse-accuracy-test"],
+}
+
+def check_related_coverage():
+    from collections import Counter
+    meta = {s: (n, d, g) for s, n, d, g in TOOLS}
+    counts = Counter()
+    for owner, recs in RELATED_TOOLS.items():
+        assert owner in meta, "unknown source tool: " + owner
+        assert len(recs) == 3, "expected 3 related tools for " + owner
+        assert len(set(recs)) == 3, "duplicate recommendation in " + owner
+        assert owner not in recs, "self recommendation in " + owner
+        for r in recs:
+            assert r in meta, "unknown recommended tool: " + r
+            counts[r] += 1
+    for slug in meta:
+        assert counts[slug] >= 2, "tool recommended fewer than twice: " + slug + " (" + str(counts[slug]) + ")"
+    return counts
+
 # ---------------------------------------------------------------------------
 # Shared components
 # ---------------------------------------------------------------------------
@@ -802,6 +834,24 @@ TOOL_GUIDE = {
 ("Is there a correct answer?", "No. The method finds what suits your grip and play style.")]),
 }
 
+def related_tools_html(owner_slug):
+    meta = {s: (n, d, g) for s, n, d, g in TOOLS}
+    cards = []
+    for slug in RELATED_TOOLS[owner_slug]:
+        n, d, g = meta[slug]
+        cards.append(f'''<a class="rt-card" href="/tool/{slug}/">
+<span class="rt-icon" aria-hidden="true">{html.escape(g)}</span>
+<h3 class="rt-title">{html.escape(n)}</h3>
+<p class="rt-desc">{html.escape(d)}</p>
+<span class="rt-more">Open tool <span aria-hidden="true">&rarr;</span></span>
+</a>''')
+    return ('<section class="section rt-section"><div class="wrap">'
+            '<div class="section-head"><span class="kicker">Keep exploring</span>'
+            '<h2>Explore more tools</h2>'
+            '<p>Three more tests that fit naturally with this one.</p></div>'
+            '<div class="rt-grid rt-theme">' + "".join(cards) + '</div>'
+            '</div></section>')
+
 def build_tool_page(slug):
     name, desc, glyph = {s: (n, d, g) for s, n, d, g in TOOLS}[slug]
     title = name + " | Free Mouse Tool | MouseClickTest"
@@ -823,8 +873,7 @@ def build_tool_page(slug):
 {how_html}
 <div class="faq" style="margin-top:2rem"><h2>Common questions</h2>{faq_html}</div>
 </div></section>
-<section class="cta-band"><div class="wrap inner"><div class="cta-copy"><div class="cta-title">Explore more tools</div><p>Measure another part of your setup.</p></div>
-<a class="btn btn-primary" href="/tool/">See all tools</a></div></section>
+{related_tools_html(slug)}
 </main>'''
     ld_blocks = (ld(breadcrumb_ld([("Home", "/"), ("Tools", "/tool/"), (name, "/tool/" + slug + "/")]))
                  + ld(web_page_ld(name, desc, "/tool/" + slug + "/"))
@@ -1014,6 +1063,9 @@ def main():
     for rel, content in files.items():
         write(rel, content)
         print("wrote", rel)
+
+    cov = check_related_coverage()
+    print("Related tools coverage: " + ", ".join(s + "=" + str(cov[s]) for s in sorted(cov)))
 
     problems = check_copy({k: v for k, v in files.items() if k.endswith(".html")})
     if problems:
