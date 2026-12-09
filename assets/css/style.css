@@ -273,10 +273,12 @@ a.tool-card { text-decoration: none; color: var(--ink); }
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--rule); background: var(--well); padding: 3rem 0 1.5rem; }
-.footer-grid { display: grid; grid-template-columns: 1.3fr .8fr 1.6fr .9fr; gap: 2rem; }
+/* Brand block sits above the link columns, then Tools / Guides / More share the row. */
+.footer-brand { margin-bottom: 2.2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; }
 .footer-tools ul { grid-template-columns: 1fr 1fr; gap: .5rem 1.2rem; }
 .footer-brand .brand { margin-bottom: .9rem; }
-.footer-brand p { color: var(--muted); font-size: .9rem; max-width: 22rem; margin: 0; }
+.footer-brand p { color: var(--muted); font-size: .9rem; max-width: 34rem; margin: 0; }
 .footer-col h4 { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 .9rem; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
 .footer-col a { color: var(--ink-soft); font-size: .9rem; }
@@ -290,6 +292,8 @@ a.tool-card { text-decoration: none; color: var(--ink); }
   .hero-grid { grid-template-columns: 1fr; }
   .grid-3, .features { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-tools { grid-column: 1 / -1; }
+  .footer-tools ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 680px) {
   .menu-btn { display: block; }

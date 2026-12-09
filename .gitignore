@@ -2,3 +2,4 @@ _ref_*.html
 _preview_*.png
 .DS_Store
 Thumbs.db
+build/

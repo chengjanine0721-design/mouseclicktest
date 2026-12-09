@@ -212,31 +212,34 @@ def footer(body_scripts=""):
     tool_links = "".join(
         f'<li><a href="/tool/{s}/">{html.escape(n)}</a></li>'
         for s, n, d, g in TOOLS)
+    # Footer guides column: the blog posts themselves, not just the index.
+    guide_links = "".join(
+        f'<li><a href="/blog/{p["slug"]}/">{html.escape(p["title"])}</a></li>'
+        for p in BLOG_POSTS)
     return f'''<footer class="site-footer">
 <div class="wrap">
-<div class="footer-grid">
 <div class="footer-brand">
 {logo()}
 <p>A practical mouse test and buying guide site. Measure your setup in the browser and read clear guides on sensitivity, polling rate and choosing a mouse.</p>
 </div>
-<div class="footer-col">
-<h4>Explore</h4>
-<ul>
-<li><a href="/blog/">Blog</a></li>
-<li><a href="/tool/">Tools</a></li>
-<li><a href="/faq/">FAQ</a></li>
-</ul>
-</div>
+<div class="footer-grid">
 <div class="footer-col footer-tools">
 <h4>Tools</h4>
 <ul>{tool_links}</ul>
 </div>
 <div class="footer-col">
+<h4>Guides</h4>
+<ul>
+{guide_links}
+</ul>
+</div>
+<div class="footer-col">
 <h4>More</h4>
 <ul>
 <li><a href="/about-us/">About Us</a></li>
-<li><a href="/privacy/">Privacy Policy</a></li>
+<li><a href="/faq/">FAQ</a></li>
 <li><a href="/contact-us/">Contact Us</a></li>
+<li><a href="/privacy/">Privacy Policy</a></li>
 <li><a href="/terms/">Terms</a></li>
 </ul>
 </div>
