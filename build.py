@@ -845,6 +845,13 @@ def related_tools_html(owner_slug):
 <p class="rt-desc">{html.escape(d)}</p>
 <span class="rt-more">Open tool <span aria-hidden="true">&rarr;</span></span>
 </a>''')
+    # Fourth card: a guide to the full tool library, per the reference template.
+    cards.append('''<a class="rt-card" href="/tool/">
+<span class="rt-icon rt-icon-arrow" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 24h18m-7-7 7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+<h3 class="rt-title">See more tools</h3>
+<p class="rt-desc">Browse every free mouse test and calculator on one page.</p>
+<span class="rt-more">See all tools <span aria-hidden="true">&rarr;</span></span>
+</a>''')
     return ('<section class="section rt-section"><div class="wrap">'
             '<div class="section-head"><span class="kicker">Keep exploring</span>'
             '<h2>Explore more tools</h2>'
