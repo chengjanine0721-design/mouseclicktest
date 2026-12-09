@@ -273,17 +273,18 @@ a.tool-card { text-decoration: none; color: var(--ink); }
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--rule); background: var(--well); padding: 3rem 0 1.5rem; }
-/* Brand block sits above the link columns, then Tools / Guides / More share the row. */
-.footer-brand { margin-bottom: 2.2rem; }
-.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; }
+/* Brand on the left, link columns (Tools / Guides / More) on the right. */
+.site-footer > .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 3fr); gap: 3.5rem; align-items: start; }
+.footer-brand { margin-bottom: 0; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr .85fr; gap: 1.6rem; }
 .footer-tools ul { grid-template-columns: 1fr 1fr; gap: .5rem 1.2rem; }
 .footer-brand .brand { margin-bottom: .9rem; }
-.footer-brand p { color: var(--muted); font-size: .9rem; max-width: 34rem; margin: 0; }
+.footer-brand p { color: var(--muted); font-size: .9rem; max-width: 20rem; margin: 0; }
 .footer-col h4 { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 .9rem; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
 .footer-col a { color: var(--ink-soft); font-size: .9rem; }
 .footer-col a:hover { color: var(--brand); }
-.footer-bottom { border-top: 1px solid var(--hairline); margin-top: 2.5rem; padding-top: 1.3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: .82rem; }
+.footer-bottom { grid-column: 1 / -1; border-top: 1px solid var(--hairline); margin-top: 2.5rem; padding-top: 1.3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: .82rem; }
 .footer-bottom a { color: var(--muted); }
 .footer-bottom a:hover { color: var(--ink); }
 
@@ -291,6 +292,8 @@ a.tool-card { text-decoration: none; color: var(--ink); }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .grid-3, .features { grid-template-columns: 1fr 1fr; }
+  .site-footer > .wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-brand p { max-width: 34rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-tools { grid-column: 1 / -1; }
   .footer-tools ul { grid-template-columns: 1fr 1fr; }
