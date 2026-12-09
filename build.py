@@ -334,12 +334,12 @@ def build_home():
 <p>Each tool runs locally in your browser and shows the number behind the result, so you can check the claim instead of trusting it.</p>
 </div>
 <div class="grid-3">
-{''.join(f'''<article class="tool-card">
-<div class="glyph">{g}</div>
-<h3><a href="/tool/{s}/">{html.escape(n)}</a></h3>
+{''.join(f'''<a class="tool-card" href="/tool/{s}/">
+<span class="glyph">{g}</span>
+<h3>{html.escape(n)}</h3>
 <p>{html.escape(d)}</p>
-<span class="go">Open tool &rarr;</span>
-</article>''' for s, n, d, g in TOOLS[:6])}
+<span class="go">Open tool <span aria-hidden="true">&rarr;</span></span>
+</a>''' for s, n, d, g in TOOLS[:6])}
 </div>
 <div style="margin-top:1.5rem"><a class="btn btn-ghost" href="/tool/">See all {len(TOOLS)} tools</a></div>
 </div></section>

@@ -203,6 +203,7 @@ a:hover { color: #7cc6f2; }
 
 /* tool card */
 .tool-card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-md); padding: 1.35rem; display: flex; flex-direction: column; gap: .55rem; transition: border-color .15s, transform .15s, background .15s; }
+a.tool-card { text-decoration: none; color: var(--ink); }
 .tool-card:hover { border-color: var(--brand-line); background: var(--surface); transform: translateY(-2px); }
 .tool-card .glyph { width: 42px; height: 42px; border-radius: 10px; background: var(--brand-wash); border: 1px solid var(--brand-line); display: grid; place-items: center; font-family: var(--mono); font-size: 1.05rem; color: var(--brand); font-weight: 600; }
 .tool-card h3 { font-family: var(--display); font-weight: 600; font-size: 1.24rem; margin: .2rem 0 0; }
