@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d2f"/><stop offset="1" stop-color="#0a111c"/></linearGradient>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#35a7e8" stroke-opacity="0.07"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1ECE4"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FF5C35" stroke-opacity="0.07"/></pattern>
 </defs>
 <rect width="800" height="450" fill="url(#bg)"/>
 <rect width="800" height="450" fill="url(#grid)"/>
-<rect x="0" y="0" width="6" height="450" fill="#35a7e8"/>
-<text x="40" y="52" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" letter-spacing="3" fill="#35a7e8">CHECKLIST</text>
-<text x="40" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#e9eef5">Four checks that solve most cases</text>
+<rect x="0" y="0" width="6" height="450" fill="#FF5C35"/>
+<text x="40" y="52" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" letter-spacing="3" fill="#FF5C35">CHECKLIST</text>
+<text x="40" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#111110">Four checks that solve most cases</text>
 
-<g font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#e9eef5">
-<g><rect x="60" y="150" width="320" height="90" rx="10" fill="#243040"/><text x="80" y="190" fill="#35a7e8" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">01</text><text x="80" y="220">Charge or replace the batteries</text></g>
-<g><rect x="420" y="150" width="320" height="90" rx="10" fill="#243040"/><text x="440" y="190" fill="#35a7e8" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">02</text><text x="440" y="220">Move the receiver closer</text></g>
-<g><rect x="60" y="270" width="320" height="90" rx="10" fill="#243040"/><text x="80" y="310" fill="#35a7e8" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">03</text><text x="80" y="340">Try a different USB port</text></g>
-<g><rect x="420" y="270" width="320" height="90" rx="10" fill="#243040"/><text x="440" y="310" fill="#35a7e8" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">04</text><text x="440" y="340">Turn off pointer acceleration</text></g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111110">
+<g><rect x="60" y="150" width="320" height="90" rx="10" fill="#E4E4DF"/><text x="80" y="190" fill="#FF5C35" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">01</text><text x="80" y="220">Charge or replace the batteries</text></g>
+<g><rect x="420" y="150" width="320" height="90" rx="10" fill="#E4E4DF"/><text x="440" y="190" fill="#FF5C35" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">02</text><text x="440" y="220">Move the receiver closer</text></g>
+<g><rect x="60" y="270" width="320" height="90" rx="10" fill="#E4E4DF"/><text x="80" y="310" fill="#FF5C35" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">03</text><text x="80" y="340">Try a different USB port</text></g>
+<g><rect x="420" y="270" width="320" height="90" rx="10" fill="#E4E4DF"/><text x="440" y="310" fill="#FF5C35" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">04</text><text x="440" y="340">Turn off pointer acceleration</text></g>
 </g>
-<text x="60" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#e9eef5">Work through the simple causes first.</text>
+<text x="60" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#111110">Work through the simple causes first.</text>
 
 </svg>

@@ -12,12 +12,12 @@ IMG = os.path.join(ROOT, "assets", "img")
 os.makedirs(IMG, exist_ok=True)
 
 C = {
-    "brand": "#35a7e8",
-    "accent": "#ff9f0a",
-    "ok": "#46c48f",
-    "ink": "#e9eef5",
-    "muted": "#8895a7",
-    "rule": "#243040",
+    "brand": "#FF5C35",
+    "accent": "#E8420A",
+    "ok": "#2F855A",
+    "ink": "#111110",
+    "muted": "#5A5A55",
+    "rule": "#E4E4DF",
 }
 MONO = "DejaVu Sans Mono, Consolas, monospace"
 SANS = "DejaVu Sans, Arial, sans-serif"
@@ -26,7 +26,7 @@ SANS = "DejaVu Sans, Arial, sans-serif"
 def frame(kicker, title, body):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d2f"/><stop offset="1" stop-color="#0a111c"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1ECE4"/></linearGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="{C['brand']}" stroke-opacity="0.07"/></pattern>
 </defs>
 <rect width="800" height="450" fill="url(#bg)"/>
@@ -163,9 +163,9 @@ figures["double-2"] = frame("Gap test", "A healthy gap follows your rhythm", f''
 
 figures["double-3"] = frame("Fix", "Clean, then replace if needed", f'''
 <g font-family="{SANS}" font-size="19" fill="{C['ink']}">
-<circle cx="100" cy="220" r="34" fill="{C['brand']}"/><text x="86" y="230" font-family="{MONO}" font-size="24" fill="#04121c">1</text><text x="160" y="228">Clean around the button edge</text>
-<circle cx="100" cy="310" r="34" fill="{C['brand']}"/><text x="86" y="320" font-family="{MONO}" font-size="24" fill="#04121c">2</text><text x="160" y="318">Press to work debris loose</text>
-<circle cx="100" cy="400" r="30" fill="{C['accent']}"/><text x="88" y="408" font-family="{MONO}" font-size="22" fill="#04121c">3</text><text x="160" y="406">Replace the switch if it persists</text>
+<circle cx="100" cy="220" r="34" fill="{C['brand']}"/><text x="86" y="230" font-family="{MONO}" font-size="24" fill="#FFFFFF">1</text><text x="160" y="228">Clean around the button edge</text>
+<circle cx="100" cy="310" r="34" fill="{C['brand']}"/><text x="86" y="320" font-family="{MONO}" font-size="24" fill="#FFFFFF">2</text><text x="160" y="318">Press to work debris loose</text>
+<circle cx="100" cy="400" r="30" fill="{C['accent']}"/><text x="88" y="408" font-family="{MONO}" font-size="22" fill="#FFFFFF">3</text><text x="160" y="406">Replace the switch if it persists</text>
 </g>
 ''')
 

@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d2f"/><stop offset="1" stop-color="#0a111c"/></linearGradient>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#35a7e8" stroke-opacity="0.07"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1ECE4"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FF5C35" stroke-opacity="0.07"/></pattern>
 </defs>
 <rect width="800" height="450" fill="url(#bg)"/>
 <rect width="800" height="450" fill="url(#grid)"/>
-<rect x="0" y="0" width="6" height="450" fill="#35a7e8"/>
-<text x="40" y="52" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" letter-spacing="3" fill="#35a7e8">SYMPTOMS</text>
-<text x="40" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#e9eef5">Lag versus stutter</text>
+<rect x="0" y="0" width="6" height="450" fill="#FF5C35"/>
+<text x="40" y="52" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" letter-spacing="3" fill="#FF5C35">SYMPTOMS</text>
+<text x="40" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#111110">Lag versus stutter</text>
 
-<text x="60" y="160" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" fill="#35a7e8">LAG</text>
-<path d="M60 230 L180 230 L210 300 L320 300 L360 230 L500 230 L540 300 L740 300" fill="none" stroke="#35a7e8" stroke-width="3"/>
-<text x="60" y="270" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#8895a7">Delay that grows under load</text>
-<text x="60" y="350" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" fill="#ff9f0a">STUTTER</text>
-<path d="M60 410 L120 410 L135 350 L200 350 L215 415 L280 415 L295 355 L360 355 L375 412 L740 412" fill="none" stroke="#ff9f0a" stroke-width="3"/>
+<text x="60" y="160" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" fill="#FF5C35">LAG</text>
+<path d="M60 230 L180 230 L210 300 L320 300 L360 230 L500 230 L540 300 L740 300" fill="none" stroke="#FF5C35" stroke-width="3"/>
+<text x="60" y="270" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#5A5A55">Delay that grows under load</text>
+<text x="60" y="350" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" fill="#E8420A">STUTTER</text>
+<path d="M60 410 L120 410 L135 350 L200 350 L215 415 L280 415 L295 355 L360 355 L375 412 L740 412" fill="none" stroke="#E8420A" stroke-width="3"/>
 
 </svg>

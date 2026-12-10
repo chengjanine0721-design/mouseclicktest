@@ -205,7 +205,7 @@ def head(title, desc, path, extra="", body_attr=""):
 <meta property="og:type" content="{og_type}">
 <meta name="twitter:card" content="summary_large_image">
 {favicon()}
-<meta name="theme-color" content="#0b0f16">
+<meta name="theme-color" content="#F8F6F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">

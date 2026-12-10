@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d2f"/><stop offset="1" stop-color="#0a111c"/></linearGradient>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#35a7e8" stroke-opacity="0.07"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1ECE4"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FF5C35" stroke-opacity="0.07"/></pattern>
 </defs>
 <rect width="800" height="450" fill="url(#bg)"/>
 <rect width="800" height="450" fill="url(#grid)"/>
-<rect x="0" y="0" width="6" height="450" fill="#35a7e8"/>
-<text x="40" y="52" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" letter-spacing="3" fill="#35a7e8">TRACKING</text>
-<text x="40" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#e9eef5">A clean, consistent path</text>
+<rect x="0" y="0" width="6" height="450" fill="#FF5C35"/>
+<text x="40" y="52" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" letter-spacing="3" fill="#FF5C35">TRACKING</text>
+<text x="40" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#111110">A clean, consistent path</text>
 
-<path d="M60 330 C 200 150, 320 380, 460 200 S 700 260, 745 160" fill="none" stroke="#35a7e8" stroke-width="4" stroke-linecap="round"/>
-<g fill="#ff9f0a">
+<path d="M60 330 C 200 150, 320 380, 460 200 S 700 260, 745 160" fill="none" stroke="#FF5C35" stroke-width="4" stroke-linecap="round"/>
+<g fill="#E8420A">
 <circle cx="60" cy="330" r="7"/><circle cx="200" cy="230" r="7"/><circle cx="340" cy="300" r="7"/>
 <circle cx="480" cy="205" r="7"/><circle cx="620" cy="245" r="7"/><circle cx="745" cy="160" r="7"/>
 </g>
-<text x="60" y="400" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="17" fill="#8895a7">SENSOR SAMPLES ALONG A STEADY SWIPE</text>
+<text x="60" y="400" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="17" fill="#5A5A55">SENSOR SAMPLES ALONG A STEADY SWIPE</text>
 
 </svg>
