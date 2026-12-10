@@ -110,6 +110,46 @@ TOOLS = [
     ("psa-method-calculator", "PSA Method Calculator", "Work out a consistent sensitivity using the PSA method used by FPS players.", "PS"),
 ]
 
+# SEO meta (title, description) for the tool library and each tool page.
+# Keyed by slug; "__tool_index__" is the /tool/ collection page.
+# These only affect <title> and <meta description>; visible page copy and
+# structured data keep using the original TOOLS descriptions.
+SEO_META = {
+    "mouse-dpi-checker": (
+        "Mouse DPI Checker : Test Your True Sensor DPI Online Free (2026)",
+        "Measure your real mouse DPI and CPI instantly in your browser. Compare actual sensor accuracy against driver settings with our free online mouse DPI checker."),
+    "mouse-polling-rate-checker": (
+        "Mouse Polling Rate Test : Check Real:Time Mouse Hz Online Free",
+        "Test your mouse polling rate in Hz with a live response graph. Measure report speed from 125Hz to 8000Hz and eliminate input lag for smoother gaming control."),
+    "psa-method-calculator": (
+        "PSA Method Calculator : Find Your Perfect FPS Mouse Sensitivity",
+        "Use our free PSA Method Calculator to find your ideal mouse sensitivity in 7 easy steps. Dial in pinpoint aim for Valorant, CS2, and Apex Legends in minutes."),
+    "mouse-wheel-tester": (
+        "Scroll Wheel Test : Check Mouse Wheel Jitter & Speed Online",
+        "Test your mouse scroll wheel online to detect jitter, reverse scrolling, and encoder glitches. Measure vertical scroll speed instantly with zero downloads."),
+    "edpi-calculator": (
+        "eDPI Calculator : Find Your True Effective Mouse Sensitivity",
+        "Calculate your exact eDPI instantly by entering your mouse DPI and in:game sensitivity. Compare settings across FPS games and optimize your aim precision."),
+    "mouse-latency-test": (
+        "Mouse Latency Test : Measure Click Delay & Input Lag in ms",
+        "Check your mouse click latency and input lag down to the millisecond. Run an instant browser:based response test to spot hardware delays and boost reaction."),
+    "double-click-test": (
+        "Double Click Test : Detect Faulty Mouse Switch Bounce Online",
+        "Check if your mouse is double clicking unintentionally. Test left, right, middle, and side buttons in real time to catch worn switches and bounce faults."),
+    "clicks-per-minute-test": (
+        "Clicks Per Minute Test : 60:Second Click Speed Challenge Online",
+        "How many times can you click in 60 seconds? Take our free Clicks Per Minute test, track your live CPM and CPS score, and challenge the clicking speed record."),
+    "mouse-accuracy-test": (
+        "Mouse Accuracy Test : Free Online Aim Trainer & Precision Game",
+        "Sharpen your aim and cursor control with our free Mouse Accuracy Test. Hit shrinking targets against the clock to track precision, reaction speed, and score."),
+    "right-click-cps-test": (
+        "Right Click CPS Tester : Check Your Right:Button Click Speed",
+        "Measure how fast you can right:click per second with our free Right Click CPS Tester. Choose custom time modes, view live graphs, and master jitter clicking."),
+    "__tool_index__": (
+        "Mouse Tester : Test All Mouse Buttons, Scroll & Clicks Online",
+        "Run a complete online mouse diagnostic in seconds. Test left, right, middle, and side buttons, verify scroll wheel response, and detect double:click faults."),
+}
+
 # Related tools shown at the foot of every tool page. Each entry lists three
 # slugs chosen for topical overlap. Every tool is recommended at least twice
 # across the whole set. Validated by check_related_coverage() at build time.
@@ -556,7 +596,8 @@ def build_tool():
     ld_blocks = (ld(breadcrumb_ld([("Home", "/"), ("Tools", "/tool/")]))
                  + ld(web_page_ld("Free Mouse Test Tools Online", desc, "/tool/"))
                  + ld(itemlist))
-    return page(title, desc, "/tool/", "tool", crumbs, body, ld_blocks)
+    seo_title, seo_desc = SEO_META["__tool_index__"]
+    return page(seo_title, seo_desc, "/tool/", "tool", crumbs, body, ld_blocks)
 
 def build_about():
     title = "About Us | MouseClickTest"
@@ -861,7 +902,7 @@ def related_tools_html(owner_slug):
 
 def build_tool_page(slug):
     name, desc, glyph = {s: (n, d, g) for s, n, d, g in TOOLS}[slug]
-    title = name + " | Free Mouse Tool | MouseClickTest"
+    seo_title, seo_desc = SEO_META[slug]
     how, faqs = TOOL_GUIDE[slug]
     how_html = "".join("<p>" + html.escape(p) + "</p>" for p in how)
     faq_html = "".join(
@@ -891,7 +932,7 @@ def build_tool_page(slug):
                  + ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                        for q, a in faqs]}))
-    return page(title, desc, "/tool/" + slug + "/", "tool", crumbs, body,
+    return page(seo_title, seo_desc, "/tool/" + slug + "/", "tool", crumbs, body,
                 extra_head=ld_blocks, body_attr=' data-tool="' + TOOL_KIND[slug] + '"',
                 body_scripts='<script src="/assets/js/tools.js"></script>')
 
