@@ -140,8 +140,8 @@ SEO_META = {
         "Clicks Per Minute Test : 60:Second Click Speed Challenge Online",
         "How many times can you click in 60 seconds? Take our free Clicks Per Minute test, track your live CPM and CPS score, and challenge the clicking speed record."),
     "mouse-accuracy-test": (
-        "Mouse Accuracy Test : Free Online Aim Trainer & Precision Game",
-        "Sharpen your aim and cursor control with our free Mouse Accuracy Test. Hit shrinking targets against the clock to track precision, reaction speed, and score."),
+        "Mouse Accuracy Test \u2013 Online Click Precision & Aim Training",
+        "Take a free mouse accuracy test in your browser. Click targets as close to the centre as you can and track your hits, shots and average precision score live."),
     "right-click-cps-test": (
         "Right Click CPS Tester : Check Your Right:Button Click Speed",
         "Measure how fast you can right:click per second with our free Right Click CPS Tester. Choose custom time modes, view live graphs, and master jitter clicking."),
@@ -875,6 +875,65 @@ TOOL_GUIDE = {
 ("Is there a correct answer?", "No. The method finds what suits your grip and play style.")]),
 }
 
+# ---------------------------------------------------------------------------
+# Long form copy blocks for individual tool pages.
+# Keyed by slug: (h1 text, full guide section markup).
+# The H1 must match the page <title> exactly, and the tool panel, styles and
+# scripts are untouched: only the copy below the panel is replaced.
+# ---------------------------------------------------------------------------
+ACCURACY_COPY = f'''<section class="section"><div class="wrap"><div class="prose">
+<h2>How the Mouse Accuracy Test Works</h2>
+<p>The test shows one circular target at a time. Click the target and a new one appears at a different spot in the box, so the round keeps going as long as you keep hitting. Every press is judged on the spot in your browser, with no countdown to wait through and no server call.</p>
+<p>The rule is simple. A press inside the target counts as a hit, and a press outside counts as a shot that missed. Nothing is grouped into fixed batches of thirty targets. You decide when the round ends by pressing Start over, which clears the shots, the hits and the average score back to zero.</p>
+<ul>
+<li>Click anywhere inside the target circle to score a hit.</li>
+<li>Press outside the circle and the press still counts, which lowers your average.</li>
+<li>Each new target lands in a random position, so you cannot predict the next click.</li>
+<li>The readouts update after every single press, so you see the effect of a wild click at once.</li>
+</ul>
+<p>Because the target never disappears on a timer, this is a test of control rather than reaction speed. You can take as long as you like before each click, which is exactly what you want when you are training precision.</p>
+
+<h2>Key Metrics Explained: Accuracy, Speed, and Center Precision</h2>
+<p>The panel reports three numbers. They answer different questions, and reading them together tells you far more than any one of them alone.</p>
+<ul>
+<li><strong>Shots</strong> is the total number of presses you made inside the target box, whether they landed on the target or not.</li>
+<li><strong>Hits</strong> is how many of those presses landed inside the circle. On its own it grows with persistence, so compare it against shots rather than treating it as a score.</li>
+<li><strong>Average score</strong> is the headline figure. Each press earns a value from 100 for a click dead on the centre down to 0 at twice the target radius, and the panel shows the running mean across the whole round.</li>
+</ul>
+<p>The average score is where centre precision lives. A click just inside the edge is a hit and it raises your hit count, yet it scores far less than a click at the middle. Two rounds can show an identical hit ratio while the average score differs by twenty points, and the higher average is the more accurate hand. That is why the average matters more than raw hits when you are judging aim.</p>
+<p>If you want a percentage instead, divide hits by shots. Sixteen hits from twenty presses is eighty percent, which reads easily against a benchmark such as a goal of eighty percent or better. Read the percentage and the average together. A high percentage with a low average means you are clipping edges. A low percentage with a high average means you are hitting well when you commit but rushing the rest.</p>
+<p>This page does not measure the time taken per target, so treat speed as something you infer from your own rhythm rather than a figure the panel reports. Move the pointer across the box quickly, slow down for the final approach, and let the score tell you whether that pace is sustainable.</p>
+
+<h2>What Affects Your Mouse Clicking Accuracy</h2>
+<p>A missed click is rarely about effort. It usually traces back to the chain between your hand and the pixels on screen. Work through these four links in order, because the last one cannot fix a fault in the first.</p>
+<ul>
+<li><strong>Sensor tracking.</strong> The sensor reads the surface many times a second. Dust on the lens, a worn pad or a surface it reads poorly can make the cursor jitter or lose tracking during a fast move, which shows up here as a click that lands far from where you aimed. Clean the lens with a dry cloth and retest before changing anything else.</li>
+<li><strong>Mouse pad surface.</strong> Cloth pads slow the mouse slightly and give you more stopping control. Hard pads glide faster but demand a steadier hand. A curled, damp or greasy pad creates uneven friction, so the same hand movement covers a different distance depending on where you start.</li>
+<li><strong>DPI and sensitivity.</strong> Higher DPI moves the cursor further per inch of hand travel. That makes a fast flick cover more screen, but it also magnifies every small tremor, so overshoot becomes more likely. Many players settle between 400 and 1600 DPI for control work and adjust in game sensitivity around it. Use the <a href="/tool/mouse-dpi-checker/">DPI checker</a> to confirm what your mouse is actually set to.</li>
+<li><strong>Polling rate.</strong> The report rate decides how often the mouse tells the computer where it is. At 125 Hz that happens every 8 milliseconds, at 1000 Hz every millisecond. A low rate on a fast flick means the cursor steps across the screen in visible jumps, and your click can land between two positions you thought you were aiming at. Run the <a href="/tool/mouse-polling-rate-checker/">polling rate test</a> to see what your mouse really delivers.</li>
+</ul>
+<p>One setting outside this list matters just as much. Windows calls it Enhance pointer precision, and it is mouse acceleration. With it on, a fast movement covers more distance than a slow movement over the same physical travel, so your hand never learns a fixed distance to a target. Turning it off gives you the same cursor displacement for the same hand movement every time, which is the foundation of everything below.</p>
+
+<h2>How to Improve Your Cursor Control and Aim Consistency</h2>
+<p>Precision improves through repetition at a controlled pace, not through long sessions at maximum speed. Short rounds repeated often build the link between a hand movement and a cursor distance far faster than one exhausting session.</p>
+<p>Start slow on purpose. Click each target as accurately as you can with no concern for how quickly the round progresses. Let the average score climb to a steady figure over several rounds. Only when that number stops changing should you allow your hand to move faster, and if the average drops, ease back. This staged approach keeps you working on the skill that is actually weak.</p>
+<p>Next, work on stopping rather than starting. Most misses come from the pointer travelling past the target, not from failing to move. Practise bringing the cursor to the centre and letting it settle for a moment before you press. Aim with the arm and wrist for the large move across the box, then use the fingers for the small final correction. This division of labour is what makes a click feel deliberate instead of lucky.</p>
+<p>Then add consistency checks. Run a few rounds with the same settings and note the average score. Change one thing at a time, such as a lower DPI step or a fresh pad surface, and run the same number of rounds again. Keep the change only if the average holds or improves. Changing several variables at once tells you nothing about which one helped.</p>
+<p>Finally, keep sessions short and regular. A few focused rounds each day beat a single long session, because the point is to repeat a clean movement until it becomes automatic. If you feel your hand tensing, stop, relax your grip and reset. Tension is the most common cause of a sudden drop in the average score.</p>
+
+<div class="faq" style="margin-top:2rem">
+<h2>Frequently Asked Questions</h2>
+<details class="faq-item"><summary>What is considered a good accuracy score on a mouse accuracy test?</summary><div class="a">A hit ratio of about eighty percent or better is a solid result, and anything above ninety percent is strong. On this page also watch the average score, since a click near the edge counts as a hit but scores low. A high hit ratio paired with an average above eighty means you are landing near the centre rather than scraping the rim.</div></details>
+<details class="faq-item"><summary>How long should I practice with a mouse accuracy test each day?</summary><div class="a">Ten to fifteen minutes is plenty. Split it into a few short rounds with a pause between them rather than one long grind. Short bursts repeated daily build control faster, and they let you notice fatigue before it quietly drags your score down.</div></details>
+<details class="faq-item"><summary>Why do I miss more targets when I try to click faster?</summary><div class="a">Speed shortens the time your hand has to correct its path, so the pointer arrives early and overshoots. Rushing also makes you press before the cursor has settled, which turns a near miss into a click outside the circle. Slow down until the average score is stable, then raise the pace in small steps and stop as soon as the average drops.</div></details>
+<details class="faq-item"><summary>Does turning off mouse acceleration improve accuracy test performance?</summary><div class="a">It usually does, because acceleration makes the same hand movement cover different distances at different speeds. With it off the cursor moves in direct proportion to your hand, so the distance to a target becomes predictable and repeatable. In Windows, open Settings, go to Bluetooth and devices, then Mouse, and switch off Enhance pointer precision. On macOS, open System Settings, then Mouse, then Advanced, and turn off pointer acceleration.</div></details>
+</div>
+</div></section>'''
+
+TOOL_COPY_BLOCKS = {
+    "mouse-accuracy-test": ("Mouse Accuracy Test \u2013 Online Click Precision & Aim Training", ACCURACY_COPY),
+}
+
 def related_tools_html(owner_slug):
     meta = {s: (n, d, g) for s, n, d, g in TOOLS}
     cards = []
@@ -908,19 +967,24 @@ def build_tool_page(slug):
     faq_html = "".join(
         "<details class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></details>"
         for q, a in faqs)
+    # Pages that supply their own copy block keep the H1 identical to the <title>.
+    if slug in TOOL_COPY_BLOCKS:
+        h1, guide_section = TOOL_COPY_BLOCKS[slug]
+    else:
+        h1, guide_section = name, f'''<section class="section"><div class="wrap"><div class="prose">
+<span class="kicker">How it works</span><h2>What the numbers mean</h2>
+{how_html}
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2>{faq_html}</div>
+</div></section>'''
     crumbs = [("Home", "/"), ("Tools", "/tool/"), (name, None)]
     body = f'''<main>
-<div class="page-head wrap"><span class="kicker">Tool</span><h1>{html.escape(name)}</h1>
+<div class="page-head wrap"><span class="kicker">Tool</span><h1>{html.escape(h1)}</h1>
 <p class="sub">{html.escape(desc)}</p></div>
 <section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap">
 {TOOL_PANELS[slug]}
 <div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
-<section class="section"><div class="wrap"><div class="prose">
-<span class="kicker">How it works</span><h2>What the numbers mean</h2>
-{how_html}
-<div class="faq" style="margin-top:2rem"><h2>Common questions</h2>{faq_html}</div>
-</div></section>
+{guide_section}
 {related_tools_html(slug)}
 </main>'''
     ld_blocks = (ld(breadcrumb_ld([("Home", "/"), ("Tools", "/tool/"), (name, "/tool/" + slug + "/")]))
