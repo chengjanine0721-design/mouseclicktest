@@ -121,23 +121,45 @@
 
   /* ---------------- Scroll wheel ---------------- */
   if (kind === "wheel") {
-    var steps = 0, up = 0, down = 0, maxDelta = 0;
+    var steps = 0, up = 0, down = 0, maxDelta = 0, rev = 0;
+    var dir = 0, runLen = 0, lastDirT = 0;
     var wheelBox = $("wheel-box");
+    function wheelVerdict() {
+      var badge = $("wheel-verdict");
+      if (!badge) { return; }
+      if (steps === 0) { badge.textContent = "standby"; badge.className = "verdict warn"; return; }
+      if (rev === 0) { badge.textContent = "healthy wheel"; badge.className = "verdict ok"; }
+      else if (rev <= 2) { badge.textContent = "some reverse jumps"; badge.className = "verdict warn"; }
+      else { badge.textContent = "reverse jumps detected"; badge.className = "verdict fail"; }
+    }
     wheelBox && wheelBox.addEventListener("wheel", function (e) {
       e.preventDefault();
       steps += 1;
       var d = Math.abs(e.deltaY);
       if (d > maxDelta) { maxDelta = d; }
+      var nd = e.deltaY < 0 ? -1 : 1;
+      var now = performance.now();
+      if (nd === dir) { runLen += 1; }
+      else {
+        // A single step the other way within 300 ms after at least three
+        // steps in one direction is treated as a reverse jump.
+        if (runLen >= 3 && (now - lastDirT) < 300) { rev += 1; }
+        dir = nd; runLen = 1; lastDirT = now;
+      }
       if (e.deltaY < 0) { up += 1; } else { down += 1; }
       setText("r-steps", String(steps));
       setText("r-up", String(up));
       setText("r-down", String(down));
+      setText("r-rev", String(rev));
       setText("r-delta", fmt(maxDelta, 0));
+      wheelVerdict();
       flash("r-steps");
     }, { passive: false });
     $("btn-wheel") && $("btn-wheel").addEventListener("click", function () {
-      steps = 0; up = 0; down = 0; maxDelta = 0;
-      setText("r-steps", "0"); setText("r-up", "0"); setText("r-down", "0"); setText("r-delta", "0");
+      steps = 0; up = 0; down = 0; maxDelta = 0; rev = 0; dir = 0; runLen = 0; lastDirT = 0;
+      setText("r-steps", "0"); setText("r-up", "0"); setText("r-down", "0"); setText("r-rev", "0"); setText("r-delta", "0");
+      var badge = $("wheel-verdict"); if (badge) { badge.textContent = "standby"; badge.className = "verdict warn"; }
+      setText("wheel-hint", "Scroll up and down inside this box. The page stays still while you test.");
       if (wheelBox) { wheelBox.focus(); }
     });
   }

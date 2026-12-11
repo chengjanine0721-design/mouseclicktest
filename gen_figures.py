@@ -18,6 +18,7 @@ C = {
     "ink": "#111110",
     "muted": "#5A5A55",
     "rule": "#E4E4DF",
+    "panel": "#FFFFFF",
 }
 MONO = "DejaVu Sans Mono, Consolas, monospace"
 SANS = "DejaVu Sans, Arial, sans-serif"
@@ -167,6 +168,32 @@ figures["double-3"] = frame("Fix", "Clean, then replace if needed", f'''
 <circle cx="100" cy="310" r="34" fill="{C['brand']}"/><text x="86" y="320" font-family="{MONO}" font-size="24" fill="#FFFFFF">2</text><text x="160" y="318">Press to work debris loose</text>
 <circle cx="100" cy="400" r="30" fill="{C['accent']}"/><text x="88" y="408" font-family="{MONO}" font-size="22" fill="#FFFFFF">3</text><text x="160" y="406">Replace the switch if it persists</text>
 </g>
+''')
+
+# ---- scroll wheel -----------------------------------------------------------
+figures["wheel-1"] = frame("Directions", "Scroll up and down to count every step", f'''
+<rect x="70" y="140" width="150" height="170" rx="22" fill="{C['rule']}" stroke="{C['brand']}" stroke-width="2"/>
+<rect x="60" y="172" width="170" height="54" rx="27" fill="{C['panel']}" stroke="{C['brand']}" stroke-width="2"/>
+<circle cx="145" cy="199" r="12" fill="{C['accent']}"/>
+<path d="M145 118 L145 148" stroke="{C['brand']}" stroke-width="4" stroke-linecap="round"/>
+<path d="M136 130 L145 116 L154 130" fill="none" stroke="{C['brand']}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="145" y="104" font-family="{MONO}" font-size="20" fill="{C['brand']}" text-anchor="middle">UP</text>
+<path d="M145 250 L145 280" stroke="{C['brand']}" stroke-width="4" stroke-linecap="round"/>
+<path d="M136 280 L145 294 L154 280" fill="none" stroke="{C['brand']}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="145" y="324" font-family="{MONO}" font-size="20" fill="{C['brand']}" text-anchor="middle">DOWN</text>
+<text x="310" y="196" font-family="{MONO}" font-size="19" fill="{C['muted']}">EACH NOTCH SENDS ONE EVENT</text>
+<text x="310" y="228" font-family="{SANS}" font-size="19" fill="{C['ink']}">Scroll slowly, then fast, then up again.</text>
+<text x="310" y="274" font-family="{MONO}" font-size="19" fill="{C['muted']}">WATCH THE COUNTERS IN THE PANEL</text>
+<text x="310" y="318" font-family="{SANS}" font-size="18" fill="{C['ink']}">The page stays still while you test.</text>
+''')
+
+figures["wheel-2"] = frame("Health", "A clean scroll versus reverse jumps", f'''
+<text x="60" y="150" font-family="{MONO}" font-size="18" fill="{C['ok']}">HEALTHY</text>
+<path d="M60 228 L150 228 L190 192 L270 192 L310 228 L390 228 L430 192 L510 192 L550 228 L740 228" fill="none" stroke="{C['ok']}" stroke-width="3"/>
+<text x="60" y="262" font-family="{SANS}" font-size="16" fill="{C['ink']}">Every step lands in the same direction.</text>
+<text x="60" y="330" font-family="{MONO}" font-size="18" fill="{C['accent']}">FAULTY</text>
+<path d="M60 400 L150 400 L190 364 L270 364 L310 400 L350 400 L372 438 L394 400 L430 400 L470 364 L550 364 L590 400 L740 400" fill="none" stroke="{C['accent']}" stroke-width="3"/>
+<text x="60" y="434" font-family="{SANS}" font-size="16" fill="{C['ink']}">A spike the wrong way points to a worn encoder.</text>
 ''')
 
 for name, svg in figures.items():

@@ -899,15 +899,34 @@ TOOL_PANELS = {
 <div class="readout"><span class="k">Window</span><span class="v" id="r-span">0.0<small> s</small></span></div>
 </div></div>''',
 "mouse-wheel-tester": '''<div class="instrument">
-<div class="instrument-head"><span class="instrument-title">Wheel steps</span><span class="live-dot">live</span></div>
-<div class="test-screen" id="wheel-box" tabindex="0" role="button" aria-label="Scroll here"><span class="test-hint">Scroll the wheel in either direction inside this box.</span></div>
+<div class="dpi-result">
+<div class="dpi-result-top">
+<div class="dpi-readout"><span class="dpi-readout-label">Total scroll steps</span><span class="dpi-readout-value" id="r-steps">0</span></div>
+<span class="verdict warn" id="wheel-verdict">standby</span>
+</div>
+<details class="dpi-details">
+<summary>Details</summary>
+<div class="dpi-details-grid">
+<div class="dpi-stat"><span class="k">Scroll up</span><span class="v" id="r-up">0</span></div>
+<div class="dpi-stat"><span class="k">Scroll down</span><span class="v" id="r-down">0</span></div>
+<div class="dpi-stat"><span class="k">Reverse jumps</span><span class="v" id="r-rev">0</span></div>
+<div class="dpi-stat"><span class="k">Max delta</span><span class="v" id="r-delta">0</span></div>
+</div>
+</details>
+</div>
+<div class="dpi-tool">
+<div class="test-screen" id="wheel-box" tabindex="0" role="button" aria-label="Scroll here"><span class="test-hint" id="wheel-hint">Scroll up and down inside this box. The page stays still while you test.</span></div>
 <div class="btn-row"><button class="btn btn-ghost" id="btn-wheel">Reset counters</button></div>
-<div class="readouts">
-<div class="readout"><span class="k">Steps</span><span class="v" id="r-steps">0</span></div>
-<div class="readout"><span class="k">Up</span><span class="v" id="r-up">0</span></div>
-<div class="readout"><span class="k">Down</span><span class="v" id="r-down">0</span></div>
-<div class="readout"><span class="k">Max delta</span><span class="v" id="r-delta">0</span></div>
-</div></div>''',
+</div>
+<div class="dpi-steps">
+<ol>
+<li><strong>Scroll slowly down.</strong> Roll the wheel one notch at a time for about 20 notches and watch the counter climb.</li>
+<li><strong>Scroll quickly down.</strong> Flick the wheel for a few seconds to expose skips that only show at speed.</li>
+<li><strong>Repeat upwards.</strong> Run the same slow then fast pass in the opposite direction.</li>
+<li><strong>Read the verdict.</strong> A healthy wheel counts every step in the right direction with no reverse jumps.</li>
+</ol>
+</div>
+</div>''',
 "edpi-calculator": '''<div class="instrument">
 <div class="instrument-head"><span class="instrument-title">Sensitivity conversion</span><span class="live-dot">instant</span></div>
 <div class="field-row">
@@ -982,11 +1001,11 @@ TOOL_GUIDE = {
 [("What rate should I aim for?", "125 Hz suits office work. Many gaming mice run at 500 Hz or 1000 Hz."),
 ("Why does the number move around?", "Event grouping and short movement make the sample noisy. Keep moving steadily for the full window."),
 ("Can I change the rate here?", "No. Polling rate is set in the mouse software or hardware.")]),
-"mouse-wheel-tester": (["A wheel that skips or misses steps is annoying and hard to confirm by feel alone. This tool counts each wheel event as it arrives.",
-"Scroll in both directions and watch the up and down counters. A healthy wheel produces a steady stream of steps with consistent delta values."],
-[("What is delta?", "It is the distance value the browser reports for each scroll step."),
-("Why do steps feel uneven?", "Operating systems apply their own scroll acceleration which changes the delta between steps."),
-("Can this fix a wheel?", "No. It only shows the behaviour so you can decide whether cleaning or replacement is needed.")]),
+"mouse-wheel-tester": (["A scroll wheel that jumps or skips is hard to confirm by feel alone, because the fault only shows up for a split second. This scroll wheel test counts every step the browser receives and flags the classic signs of a worn encoder.",
+"Scroll down slowly one notch at a time, then flick the wheel quickly, then repeat both passes upwards. A healthy wheel sends one event per notch in the direction you turned, with no sudden steps the other way and no ghost scrolling after you stop."],
+[("What is a reverse jump in a scroll wheel test?", "It is a single step in the opposite direction in the middle of a steady scroll. If you are scrolling down and the page briefly jumps up, that is a reverse jump, and it is the most common sign of a dirty or worn encoder."),
+("Why does one notch count as several steps?", "Some mice and browsers split a notch into several events, and touchpads send many small ones. What matters is that the steps stay consistent and in the right direction, not the exact number."),
+("How do I fix a jumping scroll wheel?", "Blow compressed air around both sides of the wheel, then check the battery and receiver on a wireless mouse and turn off any free spin or smooth scrolling mode. If reverse jumps keep coming, the encoder is likely worn and the wheel needs cleaning or replacement.")]),
 "edpi-calculator": (["eDPI is your mouse DPI multiplied by your in game sensitivity. It describes the aim speed that actually matters and lets you compare setups across different mice.",
 "Enter both numbers and the tool returns eDPI and the physical distance needed for a full turn. Copy those values when you change hardware to keep your aim unchanged."],
 [("Does eDPI work across games?", "Only loosely. Games handle sensitivity differently, so treat eDPI as a guide within one title."),
@@ -1128,9 +1147,60 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 <div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>How do I change my mouse DPI?</summary><div class="a">Most mice have a DPI button that cycles through preset steps. To learn how to check mouse DPI, press it until the light or the readout matches the value you want. For exact figures, open the manufacturer software and set each step yourself, then confirm the measured result with this mouse DPI checker. Without software, the system pointer speed slider is the only fallback.</div></details><details class="faq-item"><summary>What does the DPI button on a mouse do?</summary><div class="a">The DPI button switches the sensor to the next preset step, often shown by a small light or a blink pattern. It measures nothing on its own and simply picks between values the driver already stores. Press it once, then run a DPI test to see how far the cursor travels per inch, which turns a vague step change into a number you can compare.</div></details><details class="faq-item"><summary>What is the difference between DPI and sensitivity?</summary><div class="a">DPI is a hardware setting. It is how many counts the sensor reports for each inch of movement. Sensitivity is a software multiplier applied to those counts inside the game. Set DPI first, then tune in game sensitivity to taste, and leave the Windows pointer speed at its default so the raw counts stay honest. A quick DPI check before and after keeps both values predictable, and a DPI tester confirms the sensor really changed.</div></details></div>
 </div></section>'''
 
+WHEEL_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="prose prose-wide">
+<h2>How to read your scroll wheel result</h2>
+<p>Your total scroll steps are the headline figure, but the reverse jump count is what separates a healthy wheel from a worn encoder. Scroll both directions first, then match your reverse jump count to the three bands below. A clean pass shows zero jumps. One or two during slow, steady scrolling usually points to dust inside the wheel. Three or more means the encoder is reading pulses out of order, which is the classic hardware fault behind a page that scrolls up when you turn the wheel down.</p>
+<table>
+<thead><tr><th>Reverse jumps</th><th>What it means</th><th>What to do next</th></tr></thead>
+<tbody>
+<tr><td><strong>Zero</strong></td><td>Every step landed in the direction you turned. The wheel and its encoder are working as they should.</td><td>Nothing. Your wheel passed the scroll test.</td></tr>
+<tr><td><strong>One or two</strong></td><td>Dust or a weak wireless signal is causing the odd wrong step, or a touchpad lifted mid swipe.</td><td>Blow compressed air around the wheel and retest.</td></tr>
+<tr><td><strong>Three or more</strong></td><td>The encoder is reading pulses out of order. The wheel scrolls the wrong way for a split second.</td><td>Clean the encoder or replace the wheel.</td></tr>
+</tbody>
+</table>
+<p>The table gives you a verdict, not a repair. A mouse wheel test that counts reverse jumps beats a simple scroll tester that only adds up steps, because a wheel can send the right number of events and still scroll the wrong way. Watch the counter while you turn the wheel slowly, then check whether any step landed against your direction.</p>
+
+<h2>What is a scroll wheel test, and what do the numbers mean?</h2>
+<div class="split-media">
+<div class="split-media-text">
+<p><strong>A scroll wheel test</strong> is a browser tool that counts every step your mouse wheel sends while you turn it. Unlike a normal scroll test that only measures speed, this mouse scroll test watches the direction of each step so it can spot the faults that a plain counter misses.</p>
+<p>Each notch of the wheel sends a scroll event to the browser. The tool adds those events to the up or down counter and flags any single step that goes the wrong way in the middle of a steady scroll. That wrong way step is a reverse jump, and it is the clearest sign of a worn encoder.</p>
+<p>The max delta value is the largest distance the browser reported for one step. It varies by browser and operating system, so do not compare it with another machine. What matters is that your own steps stay consistent from notch to notch.</p>
+</div>
+<figure class="split-media-fig">
+<img src="/assets/img/wheel-1.svg" alt="Diagram showing a mouse scroll wheel with up and down arrows, explaining how each notch sends one scroll event during a scroll wheel test" width="800" height="450" loading="lazy">
+</figure>
+</div>
+
+<h2>Wheel jumps or skips? Check these six things</h2>
+<p>A jumpy wheel is rarely a fault you have to live with. Match your symptom below and check the cause it points to before you decide the hardware is broken. Fix one thing at a time and run the mouse wheel tester again after each change, because that is the only way to know which fix worked.</p>
+<ul class="tips-grid">
+<li><strong>Page scrolls up when you turn the wheel down.</strong> Check the encoder. A dirty or worn encoder reads the pulses out of order, so the mouse sends a step the wrong way for a split second.</li>
+<li><strong>Some notches register nothing.</strong> Check for dust and a weak signal. Debris blocks the wheel, and a low battery on a wireless mouse drops events.</li>
+<li><strong>The wheel keeps scrolling after you stop.</strong> Check free spin mode. Some mice have a button behind the wheel that switches to a spinning mode, and that is normal rather than a fault.</li>
+<li><strong>Steps feel uneven or floaty.</strong> Check smooth scrolling. The browser or the mouse software can smooth the steps, which feels like lag and hides the true delta.</li>
+<li><strong>The wheel works in one app but not another.</strong> Check the software. A remapped wheel or two mouse utilities running at once can conflict, so close the extras and retest.</li>
+<li><strong>Reverse jumps never go away after cleaning.</strong> Check the warranty. A worn encoder is a hardware fault, and many brands replace the mouse for it.</li>
+</ul>
+<div class="quick-ref">
+<span class="quick-ref-title">Quick reference</span>
+<dl>
+<div><dt>Reverse jump</dt><dd>One wrong way step during a steady scroll</dd></div>
+<div><dt>Healthy wheel</dt><dd>One event per notch, all one direction</dd></div>
+<div><dt>Max delta</dt><dd>Largest reported step, varies by system</dd></div>
+<div><dt>Free spin</dt><dd>Wheel keeps turning after you stop</dd></div>
+</dl>
+</div>
+
+<figure class="article-fig"><img src="/assets/img/wheel-2.svg" alt="Two line charts comparing a healthy scroll wheel that steps evenly in one direction against a faulty wheel with a reverse jump spike" width="800" height="450" loading="lazy"><figcaption>A healthy wheel draws clean steps in one direction. A reverse jump spike points to a worn encoder.</figcaption></figure>
+
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>What is a reverse jump in a scroll wheel test?</summary><div class="a">It is a single step in the opposite direction in the middle of a steady scroll. If you are scrolling down and the page briefly jumps up, that is a reverse jump, and it is the most common sign of a dirty or worn encoder.</div></details><details class="faq-item"><summary>Why does one notch count as several steps?</summary><div class="a">Some mice and browsers split a notch into several events, and touchpads send many small ones. What matters is that the steps stay consistent and in the right direction, not the exact number.</div></details><details class="faq-item"><summary>How do I fix a jumping scroll wheel?</summary><div class="a">Blow compressed air around both sides of the wheel, then check the battery and receiver on a wireless mouse and turn off any free spin or smooth scrolling mode. If reverse jumps keep coming, the encoder is likely worn and the wheel needs cleaning or replacement.</div></details></div>
+</div></section>'''
+
 TOOL_COPY_BLOCKS = {
     "mouse-accuracy-test": ("Mouse Accuracy Test \u2013 Online Click Precision & Aim Training", ACCURACY_COPY),
     "mouse-dpi-checker": ("DPI Checker", DPI_GUIDE_SECTION),
+    "mouse-wheel-tester": ("Scroll Wheel Test", WHEEL_GUIDE_SECTION),
 }
 
 def related_tools_html(owner_slug):
@@ -1182,7 +1252,7 @@ def build_tool_page(slug):
     body = f'''<main>
 <div class="page-head wrap"><span class="kicker">Tool</span><h1>{html.escape(h1)}</h1>
 <p class="sub">{html.escape(desc)}</p></div>
-<section class="section" style="border-top:0;padding-top:1.5rem"><div class="wrap">
+<section class="section section-tool" style="border-top:0;padding-top:1.5rem"><div class="wrap">
 {TOOL_PANELS[slug]}
 <div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
