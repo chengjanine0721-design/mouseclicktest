@@ -1190,9 +1190,9 @@ WHEEL_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="
 <table>
 <thead><tr><th>Reverse jumps</th><th>What it means</th><th>What to do next</th></tr></thead>
 <tbody>
-<tr><td><strong>Zero</strong></td><td>Every step landed in the direction you turned. The wheel and its encoder are working as they should.</td><td>Nothing. Your wheel passed the scroll test.</td></tr>
-<tr><td><strong>One or two</strong></td><td>Dust or a weak wireless signal is causing the odd wrong step, or a touchpad lifted mid swipe.</td><td>Blow compressed air around the wheel and retest.</td></tr>
-<tr><td><strong>Three or more</strong></td><td>The encoder is reading pulses out of order. The wheel scrolls the wrong way for a split second.</td><td>Clean the encoder or replace the wheel.</td></tr>
+<tr><td><strong>0</strong></td><td>Every step landed in the direction you turned. The wheel and its encoder are working as they should.</td><td>Nothing. Your wheel passed the scroll test.</td></tr>
+<tr><td><strong>1–2</strong></td><td>Dust or a weak wireless signal is causing the odd wrong step, or a touchpad lifted mid swipe.</td><td>Blow compressed air around the wheel and retest.</td></tr>
+<tr><td><strong>3+</strong></td><td>The encoder is reading pulses out of order. The wheel scrolls the wrong way for a split second.</td><td>Clean the encoder or replace the wheel.</td></tr>
 </tbody>
 </table>
 <p>The table gives you a verdict, not a repair. A mouse wheel test that counts reverse jumps beats a simple scroll tester that only adds up steps, because a wheel can send the right number of events and still scroll the wrong way. Watch the counter while you turn the wheel slowly, then check whether any step landed against your direction.</p>
@@ -1205,7 +1205,7 @@ WHEEL_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="
 <p>The max delta value is the largest distance the browser reported for one step. It varies by browser and operating system, so do not compare it with another machine. What matters is that your own steps stay consistent from notch to notch.</p>
 </div>
 <figure class="split-media-fig">
-<img src="/assets/img/wheel-1.svg" alt="Diagram showing a mouse scroll wheel with up and down arrows, explaining how each notch sends one scroll event during a scroll wheel test" width="800" height="450" loading="lazy">
+<img src="/assets/img/wheel-2.svg" alt="Two line charts comparing a healthy scroll wheel that steps evenly in one direction against a faulty wheel with a reverse jump spike" width="800" height="450" loading="lazy">
 </figure>
 </div>
 
@@ -1228,8 +1228,6 @@ WHEEL_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="
 <div><dt>Free spin</dt><dd>Wheel keeps turning after you stop</dd></div>
 </dl>
 </div>
-
-<figure class="article-fig"><img src="/assets/img/wheel-2.svg" alt="Two line charts comparing a healthy scroll wheel that steps evenly in one direction against a faulty wheel with a reverse jump spike" width="800" height="450" loading="lazy"><figcaption>A healthy wheel draws clean steps in one direction. A reverse jump spike points to a worn encoder.</figcaption></figure>
 
 <div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>What is a reverse scroll?</summary><div class="a">A reverse scroll is an encoder fault. You turn the wheel one way and it sends a single notch the other way, so the page jumps back for a split second. People also call it scroll wheel jitter or a wrong way step. It is the most common problem a mouse wheel test or scroll wheel checker catches, and it usually gets worse as the encoder wears.</div></details><details class="faq-item"><summary>How do I know if my scroll wheel is broken?</summary><div class="a">Scroll up and down, slowly and then fast, for twenty or more notches each way. A healthy wheel counts every step in the direction you turned with no reverse jumps, so the reverse jump counter stays at zero. If it climbs while you scroll steadily, the encoder is dirty or worn. This scroll test tells a real fault from a settings problem in under a minute.</div></details><details class="faq-item"><summary>Can a reverse scroll be fixed?</summary><div class="a">Often, yes. Blow compressed air around both sides of the wheel while you spin it, then roll it quickly in both directions for a minute to clear dust from the encoder. If that does not help, a drop of isopropyl alcohol can clean the contacts. A badly worn encoder has to be replaced, so retest with the mouse wheel tester after each fix.</div></details></div>
 </div></section>'''
