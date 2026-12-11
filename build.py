@@ -728,18 +728,31 @@ TOOL_KIND = {
 
 TOOL_PANELS = {
 "mouse-dpi-checker": '''<div class="instrument">
-<div class="instrument-head"><span class="instrument-title">DPI measurement</span><span class="verdict warn" id="dpi-state">standby</span></div>
+<div class="dpi-result">
+<div class="dpi-result-top">
+<div class="dpi-readout"><span class="dpi-readout-label">Measured DPI</span><span class="dpi-readout-value" id="r-dpi">--</span></div>
+<span class="verdict warn" id="dpi-state">standby</span>
+</div>
+<details class="dpi-details">
+<summary>Details</summary>
+<div class="dpi-details-grid">
+<div class="dpi-stat"><span class="k">Conditions</span><span class="v" id="r-cond">Bank card &#183; 85.6 mm</span></div>
+<div class="dpi-stat"><span class="k">Runs</span><span class="v" id="r-runs">0</span></div>
+<div class="dpi-stat"><span class="k">Horizontal DPI</span><span class="v" id="r-dpi-x">--</span></div>
+<div class="dpi-stat"><span class="k">Vertical DPI</span><span class="v" id="r-dpi-y">--</span></div>
+</div>
+<div class="dpi-dev"><span class="k">Deviation</span><div class="bar"><i id="dpi-dev-bar" style="width:0%"></i></div><span class="dpi-dev-val" id="r-dev">--</span></div>
+</details>
+</div>
+<div class="dpi-tool">
 <div class="test-screen" id="dpi-box" role="button" tabindex="0" aria-label="Move your mouse across this area"><span class="test-hint" id="dpi-hint">Press start then move across a known length such as a bank card.</span></div>
 <div class="field-row">
 <div class="field"><label for="ref-preset">Reference object</label><select id="ref-preset"><option value="85.6">Bank card 85.6 mm</option><option value="297">A4 paper 297 mm</option><option value="0">Custom length</option></select></div>
 <div class="field"><label for="ref-mm">Reference length in mm</label><input id="ref-mm" type="number" value="85.6" min="1"></div>
 </div>
 <div class="btn-row"><button class="btn btn-primary" id="btn-dpi-start">Start measuring</button></div>
-<div class="readouts">
-<div class="readout"><span class="k">Path pixels</span><span class="v" id="r-px">0</span></div>
-<div class="readout"><span class="k">Estimated DPI</span><span class="v" id="r-dpi">--</span></div>
-<div class="readout"><span class="k">Status</span><span class="v" id="r-spread">--</span></div>
-</div></div>''',
+</div>
+</div>''',
 "mouse-polling-rate-checker": '''<div class="instrument">
 <div class="instrument-head"><span class="instrument-title">Polling sample</span><span class="verdict warn" id="poll-verdict">ready</span></div>
 <div class="test-screen" id="poll-box" role="button" tabindex="0" aria-label="Move your mouse across this area"><span class="test-hint" id="poll-hint">Press run then keep moving for 3 seconds.</span></div>
@@ -930,8 +943,28 @@ ACCURACY_COPY = f'''<section class="section"><div class="wrap"><div class="prose
 </div>
 </div></section>'''
 
+DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="prose">
+<span class="kicker">How it works</span>
+<h2>What the numbers mean</h2>
+<p>A browser cannot read DPI from a mouse directly. The only honest way to find it is to move a known physical distance and count how many pixels the pointer covered.</p>
+<p>Place the mouse at one edge of a bank card or a sheet of paper, press start, then move in a straight line to the other edge. Enter the length and the tool divides your pixel path by the distance in inches.</p>
+
+<h2>How to read your DPI result</h2>
+<p>One reading only helps once you know what it implies. This free mouse DPI checker reports the measured DPI, the horizontal and vertical values, the deviation between them, and how many runs you have completed. Match the number against the bands below.</p>
+<ul>
+<li><strong>Below 400.</strong> A low reading usually means a budget office sensor or a mouse set to its lowest step. The cursor travels a short distance per inch, so it feels steady but slow. Typing and browsing are fine, yet fast games will feel heavy. A quick dpi check is enough to confirm the setting.</li>
+<li><strong>400 to 800.</strong> This is the baseline many players trust. The pointer covers a controlled distance per inch, which keeps aim predictable and the reading easy to reproduce. If your dpi tester lands in this band, you are on a solid everyday setting for both work and most games.</li>
+<li><strong>800 to 1600.</strong> The most common range on modern gaming mice. Movement feels responsive without turning twitchy, and most mouse dpi test results for shooters settle here. If you want to know how to check mouse dpi for competitive play, compare this band against your driver setting.</li>
+<li><strong>Above 1600.</strong> Steps such as 3200 or higher are mostly marketing numbers. The sensor interpolates extra counts and can add jitter, so more dots do not always mean more precision. A dpi analyzer will often show a jumpy reading here even on good hardware, and you can check mouse dpi accuracy by watching the deviation bar.</li>
+</ul>
+<p>The deviation bar is the honest part. When the horizontal and vertical values stay within a few percent of each other, the sensor tracks evenly. A wide gap means the mouse scales one axis differently, which a dpi test with a card reference exposes in seconds. A dpi checker mouse owners can trust shows that gap plainly instead of hiding it behind a single average. This mouse dpi tester stays free and runs entirely in your browser, so you can repeat the run as often as you like.</p>
+
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>Do I need a ruler?</summary><div class="a">No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard.</div></details><details class="faq-item"><summary>Why do my results vary?</summary><div class="a">Small differences in start and stop points change the path. Run several passes and use the middle value.</div></details><details class="faq-item"><summary>Does this change my pointer speed?</summary><div class="a">No. This tool only estimates the DPI your mouse is set to.</div></details></div>
+</div></section>'''
+
 TOOL_COPY_BLOCKS = {
     "mouse-accuracy-test": ("Mouse Accuracy Test \u2013 Online Click Precision & Aim Training", ACCURACY_COPY),
+    "mouse-dpi-checker": ("DPI Checker", DPI_GUIDE_SECTION),
 }
 
 def related_tools_html(owner_slug):

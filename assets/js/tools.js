@@ -19,36 +19,65 @@
 
   /* ---------------- DPI checker ---------------- */
   if (kind === "dpi") {
-    var pathPx = 0, last = null, runningDpi = false;
+    var pxX = 0, pxY = 0, last = null, runningDpi = false, runs = 0;
+
+    function presetLabel() {
+      var s = $("ref-preset");
+      if (!s) { return ""; }
+      var opt = s.options[s.selectedIndex];
+      return opt ? opt.textContent : "";
+    }
 
     function dpiUpdate() {
-      setText("r-px", fmt(pathPx, 0));
       var mm = parseFloat(($("ref-mm") || {}).value);
-      if (mm > 0 && pathPx > 0) {
-        var dpi = pathPx / (mm / 25.4);
+      setText("r-cond", presetLabel());
+      if (mm > 0 && (pxX + pxY) > 0) {
+        var inch = mm / 25.4;
+        var dpiX = pxX / inch;
+        var dpiY = pxY / inch;
+        var dpi = (dpiX + dpiY) / 2;
         setText("r-dpi", fmt(dpi, 0));
-        setText("r-spread", "measuring");
+        setText("r-dpi-x", fmt(dpiX, 0));
+        setText("r-dpi-y", fmt(dpiY, 0));
+        var dev = dpiX && dpiY ? Math.abs(dpiX - dpiY) / Math.max(dpiX, dpiY) * 100 : 0;
+        setText("r-dev", fmt(dev, 0) + "%");
+        setText("r-runs", String(runs));
+        var bar = $("dpi-dev-bar");
+        if (bar) { bar.style.width = Math.min(100, dev) + "%"; }
+        var badge = $("dpi-state");
+        if (badge) {
+          if (dev < 5) { badge.textContent = "consistent"; badge.className = "verdict ok"; }
+          else if (dev < 15) { badge.textContent = "minor deviation"; badge.className = "verdict warn"; }
+          else { badge.textContent = "uneven tracking"; badge.className = "verdict fail"; }
+        }
       }
     }
     document.addEventListener("pointermove", function (e) {
       if (!runningDpi || !last) { last = { x: e.clientX, y: e.clientY }; return; }
-      pathPx += Math.abs(e.clientX - last.x) + Math.abs(e.clientY - last.y);
+      pxX += Math.abs(e.clientX - last.x);
+      pxY += Math.abs(e.clientY - last.y);
       last = { x: e.clientX, y: e.clientY };
       dpiUpdate();
     });
     $("btn-dpi-start") && $("btn-dpi-start").addEventListener("click", function () {
       runningDpi = !runningDpi;
-      pathPx = 0; last = null;
       this.textContent = runningDpi ? "Stop measuring" : "Start measuring";
-      setText("r-px", "0"); setText("r-dpi", "--"); setText("r-spread", "--");
       setText("dpi-hint", runningDpi ? "Move the mouse across the full reference length now." : "Measurement stopped. Enter the reference length to see the result.");
-      if (!runningDpi) { dpiUpdate(); }
+      if (runningDpi) {
+        pxX = 0; pxY = 0; last = null; runs += 1;
+        setText("r-dpi", "--"); setText("r-dpi-x", "--"); setText("r-dpi-y", "--"); setText("r-dev", "--");
+        setText("r-runs", String(runs)); setText("r-cond", presetLabel());
+        var badge = $("dpi-state"); if (badge) { badge.textContent = "measuring"; badge.className = "verdict warn"; }
+      } else {
+        dpiUpdate();
+      }
     });
     $("ref-mm") && $("ref-mm").addEventListener("input", dpiUpdate);
     $("ref-preset") && $("ref-preset").addEventListener("change", function () {
       $("ref-mm").value = this.value;
       dpiUpdate();
     });
+    setText("r-cond", presetLabel());
   }
 
   /* ---------------- Polling rate ---------------- */
