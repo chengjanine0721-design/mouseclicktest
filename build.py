@@ -960,7 +960,7 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 <p>The figure in your driver is only a claim. Move a known distance, such as a bank card, and the tool divides your pixel path by that length to show the real value.</p>
 </div>
 <figure class="split-media-fig">
-<img src="/assets/img/dpi-explainer.jpg" alt="Diagram of a mouse DPI slider showing the same hand movement producing different cursor travel at 400, 800 and 1600 DPI" width="1920" height="1280" loading="lazy">
+<img src="/assets/img/dpi-explainer.jpg" alt="Illustration of a DPI slider and a light grey gaming mouse with an orange accent, showing how DPI sets cursor travel per inch" width="1160" height="900" loading="lazy">
 </figure>
 </div>
 
