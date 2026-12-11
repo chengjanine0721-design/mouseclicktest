@@ -306,6 +306,37 @@ a:hover { color: #E8420A; }
   .dpi-steps ol { grid-template-columns: 1fr; }
 }
 
+/* ---------- prose with a side figure ---------- */
+.prose.prose-wide { max-width: 62rem; }
+.split-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: 2rem;
+  align-items: start;
+  margin: 1.2rem 0 2rem;
+}
+.split-media-text p:last-child { margin-bottom: 0; }
+.split-media-fig { margin: 0; }
+.split-media-fig img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  display: block;
+}
+.split-media-fig figcaption {
+  font-family: var(--mono);
+  font-size: .74rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: .6rem;
+}
+@media (max-width: 760px) {
+  .prose.prose-wide { max-width: 50rem; }
+  .split-media { grid-template-columns: 1fr; gap: 1.2rem; }
+}
+
 /* ---------- sections ---------- */
 .section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--hairline); }
 .section-head { margin-bottom: 2rem; }
