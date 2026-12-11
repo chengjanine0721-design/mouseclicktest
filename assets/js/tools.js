@@ -9,6 +9,16 @@
   function fmt(n, d) { return Number(n).toFixed(d === undefined ? 1 : d); }
   function setText(id, value) { var el = $(id); if (el) { el.textContent = value; } }
   function setHTML(id, value) { var el = $(id); if (el) { el.innerHTML = value; } }
+  /* Set a large readout. Passing null or "--" shows the waiting state, which
+     draws as a small muted dash rather than two hyphens at full display size:
+     at 4.2rem the glyphs merge into one solid bar that reads as a redaction. */
+  function setReadout(id, value) {
+    var el = $(id);
+    if (!el) { return; }
+    var empty = value === null || value === undefined || value === "--" || value === "";
+    el.innerHTML = empty ? "&#8211;" : value;
+    el.classList.toggle("is-empty", empty);
+  }
   function flash(id) {
     var el = $(id);
     if (!el) { return; }
@@ -36,7 +46,7 @@
         var dpiX = pxX / inch;
         var dpiY = pxY / inch;
         var dpi = (dpiX + dpiY) / 2;
-        setText("r-dpi", fmt(dpi, 0));
+        setReadout("r-dpi", fmt(dpi, 0));
         setText("r-dpi-x", fmt(dpiX, 0));
         setText("r-dpi-y", fmt(dpiY, 0));
         var dev = dpiX && dpiY ? Math.abs(dpiX - dpiY) / Math.max(dpiX, dpiY) * 100 : 0;
@@ -65,7 +75,7 @@
       setText("dpi-hint", runningDpi ? "Move the mouse across the full reference length now." : "Measurement stopped. Enter the reference length to see the result.");
       if (runningDpi) {
         pxX = 0; pxY = 0; last = null; runs += 1;
-        setText("r-dpi", "--"); setText("r-dpi-x", "--"); setText("r-dpi-y", "--"); setText("r-dev", "--");
+        setReadout("r-dpi", "--"); setText("r-dpi-x", "--"); setText("r-dpi-y", "--"); setText("r-dev", "--");
         setText("r-runs", String(runs)); setText("r-cond", presetLabel());
         var badge = $("dpi-state"); if (badge) { badge.textContent = "measuring"; badge.className = "verdict warn"; }
       } else {
@@ -188,6 +198,15 @@
   if (kind === "latency") {
     var latSamples = [], latPending = false;
     var latBox = $("lat-box");
+    function latVerdict(avg) {
+      var badge = $("lat-verdict");
+      if (!badge) { return; }
+      if (latSamples.length === 0) { badge.textContent = "standby"; badge.className = "verdict warn"; return; }
+      if (latSamples.length < 3) { badge.textContent = "warming up"; badge.className = "verdict warn"; return; }
+      if (avg <= 16) { badge.textContent = "low latency"; badge.className = "verdict ok"; }
+      else if (avg <= 33) { badge.textContent = "typical range"; badge.className = "verdict warn"; }
+      else { badge.textContent = "high delay"; badge.className = "verdict fail"; }
+    }
     latBox && latBox.addEventListener("pointerdown", function (e) {
       if (e.button !== 0) { return; }
       e.preventDefault();
@@ -203,18 +222,28 @@
           latSamples.push(delta);
           setText("r-lat", fmt(delta, 1) + " ms");
           setText("r-samples", String(latSamples.length));
+          var best = Math.min.apply(null, latSamples);
+          setText("r-best", fmt(best, 1) + " ms");
           if (latSamples.length > 1) {
             var avg = latSamples.reduce(function (a, b) { return a + b; }, 0) / latSamples.length;
-            setText("r-avg", fmt(avg, 1) + " ms");
+            var spread = Math.max.apply(null, latSamples) - best;
+            // setReadout keeps the unit as a real <small> so the big figure holds
+            // its size while the unit drops to the muted caption style.
+            setReadout("r-avg", fmt(avg, 1) + "<small> ms</small>");
+            setText("r-spread", fmt(spread, 1) + " ms");
+            latVerdict(avg);
           }
-          flash("r-lat");
+          flash("r-avg");
         });
       });
     });
     $("btn-lat") && $("btn-lat").addEventListener("click", function () {
       latSamples = [];
-      setText("r-lat", "--"); setText("r-avg", "--"); setText("r-samples", "0");
+      setReadout("r-avg", "--"); setText("r-lat", "--"); setText("r-best", "--");
+      setText("r-samples", "0"); setText("r-spread", "--");
+      latVerdict(0);
     });
+    latVerdict(0);
   }
 
   /* ---------------- Double click ---------------- */

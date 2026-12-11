@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mouseclicktest.net/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mouseclicktest.net/tool/"},{"@type":"ListItem","position":3,"name":"Latency Test","item":"https://mouseclicktest.net/tool/mouse-latency-test/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Latency Test","description":"Estimate the delay between a click and the on screen response in your browser.","url":"https://mouseclicktest.net/tool/mouse-latency-test/","publisher":{"@type":"Organization","name":"MouseClickTest"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Latency Test","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","url":"https://mouseclicktest.net/tool/mouse-latency-test/","description":"Estimate the delay between a click and the on screen response in your browser."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is This a Hardware Benchmark?","acceptedAnswer":{"@type":"Answer","text":"No. It includes browser and display timing and cannot isolate the mouse switch."}},{"@type":"Question","name":"Why Does the First Click Look Slow?","acceptedAnswer":{"@type":"Answer","text":"The page is still settling. Ignore the earliest samples."}},{"@type":"Question","name":"How Can I Lower the Reading?","acceptedAnswer":{"@type":"Answer","text":"Use a wired connection, close other tabs and reduce background load."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mouseclicktest.net/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mouseclicktest.net/tool/"},{"@type":"ListItem","position":3,"name":"Latency Test","item":"https://mouseclicktest.net/tool/mouse-latency-test/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Latency Test","description":"Estimate the delay between a click and the on screen response in your browser.","url":"https://mouseclicktest.net/tool/mouse-latency-test/","publisher":{"@type":"Organization","name":"MouseClickTest"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Latency Test","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","url":"https://mouseclicktest.net/tool/mouse-latency-test/","description":"Estimate the delay between a click and the on screen response in your browser."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a Browser Measure Real Click Latency?","acceptedAnswer":{"@type":"Answer","text":"Not the full hardware path. This mouse click latency test times the gap between your press and the next painted frame, so it covers input handling and rendering but cannot isolate the switch. That makes it useful as a mouse response time test for comparing your own setup between changes, rather than a spec sheet figure you quote against a review site."}},{"@type":"Question","name":"What Counts as a Good Result?","acceptedAnswer":{"@type":"Answer","text":"Under one frame of your display is the practical target, which is about 16 ms at 60 Hz and about 7 ms at 144 Hz. Anything in the 16 to 33 ms band is normal for a desktop. Treat this latency testing figure as a baseline you improve against, not a pass or fail mark, since the browser adds its own overhead on top of the mouse."}},{"@type":"Question","name":"Why Does My Result Change Between Runs?","acceptedAnswer":{"@type":"Answer","text":"Frame timing is shared with everything else the page is doing, so background tabs, a full screen video or a busy processor all shift the number. Press ten times at a steady rhythm and compare the average rather than a single press. If a mouse delay tester keeps swinging by more than ten milliseconds, look for interference before you look at the mouse."}}]}</script>
 </head>
 <body data-tool="latency"><header class="site-header">
 <div class="wrap header-inner">
@@ -61,20 +61,81 @@
 <p class="sub">Estimate the delay between a click and the on screen response in your browser.</p></div>
 <section class="section section-tool" style="border-top:0;padding-top:.75rem"><div class="wrap">
 <div class="instrument">
-<div class="instrument-head"><span class="instrument-title">Click response estimate</span><span class="live-dot">live</span></div>
-<div class="test-screen" id="lat-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint">Click repeatedly and watch the frame response estimate settle.</span></div>
+<div class="dpi-result">
+<div class="dpi-result-top">
+<div class="dpi-readout"><span class="dpi-readout-label">Average click latency</span><span class="dpi-readout-value is-empty" id="r-avg">&#8211;</span></div>
+<span class="verdict warn" id="lat-verdict">standby</span>
+</div>
+<details class="dpi-details">
+<summary>View Details</summary>
+<div class="dpi-details-grid">
+<div class="dpi-stat"><span class="k">Last sample</span><span class="v" id="r-lat">--</span></div>
+<div class="dpi-stat"><span class="k">Best sample</span><span class="v" id="r-best">--</span></div>
+<div class="dpi-stat"><span class="k">Samples</span><span class="v" id="r-samples">0</span></div>
+<div class="dpi-stat"><span class="k">Spread</span><span class="v" id="r-spread">--</span></div>
+</div>
+</details>
+</div>
+<div class="dpi-tool">
+<div class="test-screen" id="lat-box" role="button" tabindex="0" aria-label="Click here to measure click latency"><span class="test-hint" id="lat-hint">Click ten times at a steady pace. Each press records the wait until the next frame paints.</span></div>
 <div class="btn-row"><button class="btn btn-ghost" id="btn-lat">Clear samples</button></div>
-<div class="readouts">
-<div class="readout"><span class="k">Last frame</span><span class="v" id="r-lat">--</span></div>
-<div class="readout"><span class="k">Average</span><span class="v" id="r-avg">--</span></div>
-<div class="readout"><span class="k">Samples</span><span class="v" id="r-samples">0</span></div>
-</div></div>
+</div>
+<div class="dpi-steps">
+<ol>
+<li><strong>Click ten times.</strong> Press the box at a natural rhythm rather than as fast as you can, so every sample is comparable.</li>
+<li><strong>Wait for the average.</strong> The big figure updates after each press. Ignore the first two samples while the page settles.</li>
+<li><strong>Keep the tab still.</strong> Close other tabs and pause background downloads, since a busy processor adds delay that is not your mouse.</li>
+<li><strong>Read the verdict.</strong> Compare your average with the bands below the tool, then repeat the run to see whether it stays steady.</li>
+</ol>
+</div>
+</div>
 <div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
-<section class="section"><div class="wrap"><div class="prose">
-<span class="kicker">How it works</span><h2>What the Numbers Mean</h2>
-<p>Click latency is the delay between a press and a visible response. A browser cannot measure the full hardware path, but it can estimate the time until a frame is produced.</p><p>Click repeatedly in the box. Each press records how long the next animation frame takes to arrive. Use the average as a rough indicator and compare under the same conditions.</p>
-<div class="faq" style="margin-top:2rem"><h2>Common Questions</h2><details class="faq-item"><summary>Is This a Hardware Benchmark?</summary><div class="a">No. It includes browser and display timing and cannot isolate the mouse switch.</div></details><details class="faq-item"><summary>Why Does the First Click Look Slow?</summary><div class="a">The page is still settling. Ignore the earliest samples.</div></details><details class="faq-item"><summary>How Can I Lower the Reading?</summary><div class="a">Use a wired connection, close other tabs and reduce background load.</div></details></div>
+<section class="section"><div class="wrap"><div class="prose prose-wide">
+<h2>How to Read Your Latency Result</h2>
+<p>Your average figure is the number to compare, and it measures one slice of the whole path. This mouse latency test times the wait between your press and the next frame the browser paints, so it captures input handling and rendering rather than the switch itself. The bands below describe what each range feels like in practice. Read your average first, then check the spread, because a low average with a wide spread is a less stable setup than a slightly higher average that never moves.</p>
+<table>
+<thead><tr><th>Average delay</th><th>What it means</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td><strong>Under 16 ms</strong></td><td>Inside one frame at 60 Hz. The delay is small enough that your hand and the cursor feel connected.</td><td>Competitive play and fast aiming</td></tr>
+<tr><td><strong>16 to 33 ms</strong></td><td>One to two frames of delay. Normal for a healthy desktop and unnoticeable in everyday work.</td><td>Everyday use and casual gaming</td></tr>
+<tr><td><strong>33 to 50 ms</strong></td><td>Two to three frames. Fast flicks start to feel slightly behind your hand.</td><td>Workable, but worth tuning</td></tr>
+<tr><td><strong>Above 50 ms</strong></td><td>More than three frames. Either the machine is busy or something in the chain is slow.</td><td>Investigate before you blame the mouse</td></tr>
+</tbody>
+</table>
+<p>A latency testing tool like this one gives you a range, not a lab grade. A click delay test in a browser inherits the timing of the page around it, so treat the figure as a relative signal that you compare against your own setup on another day.</p>
+
+<h2>What Is Mouse Input Lag, and Where Does It Come From?</h2>
+<p><strong>Mouse input lag</strong> is the total delay between moving or pressing your physical mouse and seeing that action on screen. The end to end figure is never one number, because three separate stages each add their own wait.</p>
+<figure class="wide-fig">
+<img src="/assets/img/latency-explainer.svg" alt="Diagram of a mouse, a processor and a monitor stacked vertically and linked by arrows, showing the three stages of mouse input lag from hardware through the system to the display" width="920" height="1100" loading="lazy">
+</figure>
+<p><strong>Hardware and sensor.</strong> The optical sensor has to capture surface movement, the onboard controller has to turn that into coordinates, and the packet has to travel over the cable or the wireless link. A wireless mouse adds a little here, which is why a wired connection usually measures tighter.</p>
+<p><strong>Operating system.</strong> The system receives the USB interrupt, the driver turns the raw packet into a pointer move, and the change is handed to the active window. A busy processor stretches this stage, and so does any software that intercepts input.</p>
+<p><strong>Render and display.</strong> The compositor draws the new frame, the graphics pipeline finishes it, and the panel shows it at the next refresh. This last stage is often the largest, and it is why a high refresh monitor feels more immediate even when nothing else changed.</p>
+<p>A well tuned gaming setup can keep the full motion path under a few milliseconds. An office machine on a Bluetooth connection can sit above fifteen, and both are working as intended. What matters is that you know which band yours belongs to before you change hardware.</p>
+
+<h2>Delay Looks High? Check These Six Things</h2>
+<p>A slow reading is usually the machine rather than the mouse. Match your symptom below and check the cause it points to before you replace anything. Change one thing at a time and run the mouse delay test again, because a single change is the only way to tell whether a fix helped.</p>
+<ul class="tips-grid">
+<li><strong>Average climbs while other work runs.</strong> Check the load. A busy processor delays the frame after your press, so close extra tabs and pause downloads before you retest.</li>
+<li><strong>Reading is far worse than a friend's machine.</strong> Check the refresh rate. A 60 Hz panel caps how quickly any frame can appear, so the same mouse measures looser on it.</li>
+<li><strong>Wireless mouse reads higher than a wired one.</strong> Check the link and the battery. A weak signal or a low cell adds retries, and moving the receiver closer often closes the gap.</li>
+<li><strong>Spread is wide with an okay average.</strong> Check for smoothing and input software. A mouse delay tester that jumps between runs points to something interfering rather than a constant cost.</li>
+<li><strong>Delay appeared after a driver update.</strong> Check the version. Roll back the mouse or graphics driver and repeat the run to confirm the update caused it.</li>
+<li><strong>The reading never settles at all.</strong> Check the browser. Extension overlays and hardware acceleration settings change frame timing, so try a clean window before you trust the figure.</li>
+</ul>
+<div class="quick-ref">
+<span class="quick-ref-title">Quick reference</span>
+<dl>
+<div><dt>One frame at 60 Hz</dt><dd>About 16.7 ms, the usual floor</dd></div>
+<div><dt>One frame at 144 Hz</dt><dd>About 6.9 ms, a tighter ceiling</dd></div>
+<div><dt>Typical desktop</dt><dd>16 to 33 ms end to end</dd></div>
+<div><dt>Sample to ignore</dt><dd>The first two presses after load</dd></div>
+</dl>
+</div>
+
+<div class="faq" style="margin-top:2rem"><h2>Common Questions</h2><details class="faq-item"><summary>Can a Browser Measure Real Click Latency?</summary><div class="a">Not the full hardware path. This mouse click latency test times the gap between your press and the next painted frame, so it covers input handling and rendering but cannot isolate the switch. That makes it useful as a mouse response time test for comparing your own setup between changes, rather than a spec sheet figure you quote against a review site.</div></details><details class="faq-item"><summary>What Counts as a Good Result?</summary><div class="a">Under one frame of your display is the practical target, which is about 16 ms at 60 Hz and about 7 ms at 144 Hz. Anything in the 16 to 33 ms band is normal for a desktop. Treat this latency testing figure as a baseline you improve against, not a pass or fail mark, since the browser adds its own overhead on top of the mouse.</div></details><details class="faq-item"><summary>Why Does My Result Change Between Runs?</summary><div class="a">Frame timing is shared with everything else the page is doing, so background tabs, a full screen video or a busy processor all shift the number. Press ten times at a steady rhythm and compare the average rather than a single press. If a mouse delay tester keeps swinging by more than ten milliseconds, look for interference before you look at the mouse.</div></details></div>
 </div></section>
 <section class="section rt-section"><div class="wrap"><div class="section-head"><span class="kicker">Keep exploring</span><h2>Explore More Tools</h2><p>Three more tests that fit naturally with this one.</p></div><div class="rt-grid rt-theme"><a class="rt-card" href="/tool/mouse-polling-rate-checker/">
 <span class="rt-icon" aria-hidden="true">Hz</span>

@@ -234,6 +234,16 @@ body[data-tool] > main > section.section:nth-of-type(2) .prose > h2:first-child 
   line-height: 1;
   color: var(--ink);
 }
+/* The waiting state. Two hyphens at 4.2rem bold close up into one solid bar,
+   which reads as a redaction rather than as "no reading yet". A single en dash
+   cannot merge with itself, so it keeps the slot at a size that still reads as
+   a deliberate placeholder while sitting clearly below the real figure. */
+.dpi-readout-value.is-empty {
+  font-size: clamp(2.4rem, 6.5vw, 3.2rem);
+  color: var(--muted);
+  opacity: .5;
+  font-weight: 600;
+}
 .dpi-readout-value small {
   font-family: var(--mono);
   font-size: 1rem;
@@ -346,6 +356,20 @@ body[data-tool] > main > section.section:nth-of-type(2) .prose > h2:first-child 
 .split-media-text p:last-child { margin-bottom: 0; }
 .split-media-fig { margin: 0; }
 .split-media-fig img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  display: block;
+}
+/* A figure that carries its own labels needs the full column, because the
+   labels are drawn at the same scale as the artwork. In the side slot it would
+   shrink to roughly a third and every caption inside it would go unreadable.
+   Capped and centred, since a portrait figure at full column width would run
+   taller than the section around it. */
+.wide-fig { margin: 1.4rem auto 1.8rem; max-width: 40rem; }
+.wide-fig img {
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
@@ -581,6 +605,15 @@ table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .9r
 th, td { border: 1px solid var(--rule); padding: .65rem .8rem; text-align: left; }
 th { background: var(--raised); color: var(--ink); font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
 td { color: var(--ink-soft); }
+/* Below phone width a three column table with sentence length cells squeezes
+   into slivers, so let the table scroll inside its own box instead of
+   reflowing. The header stays aligned with its column, which stacking would
+   lose. */
+@media (max-width: 620px) {
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table th, table td { min-width: 8.5rem; }
+  table th:first-child, table td:first-child { min-width: 6.5rem; }
+}
 article.prose section { margin-top: 1.6rem; scroll-margin-top: 90px; }
 .toc { border: 1px solid var(--rule); background: var(--panel); border-radius: var(--r-md); padding: 1.1rem 1.3rem; margin: 1.4rem 0 1.8rem; }
 .toc strong { display: block; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: .5rem; }

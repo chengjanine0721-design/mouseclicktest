@@ -858,7 +858,7 @@ TOOL_PANELS = {
 "mouse-dpi-checker": '''<div class="instrument">
 <div class="dpi-result">
 <div class="dpi-result-top">
-<div class="dpi-readout"><span class="dpi-readout-label">Measured DPI</span><span class="dpi-readout-value" id="r-dpi">--</span></div>
+<div class="dpi-readout"><span class="dpi-readout-label">Measured DPI</span><span class="dpi-readout-value is-empty" id="r-dpi">&#8211;</span></div>
 <span class="verdict warn" id="dpi-state">standby</span>
 </div>
 <details class="dpi-details">
@@ -938,14 +938,34 @@ TOOL_PANELS = {
 <div class="readout"><span class="k">CM per 360</span><span class="v" id="r-cm">--</span></div>
 </div></div>''',
 "mouse-latency-test": '''<div class="instrument">
-<div class="instrument-head"><span class="instrument-title">Click response estimate</span><span class="live-dot">live</span></div>
-<div class="test-screen" id="lat-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint">Click repeatedly and watch the frame response estimate settle.</span></div>
+<div class="dpi-result">
+<div class="dpi-result-top">
+<div class="dpi-readout"><span class="dpi-readout-label">Average click latency</span><span class="dpi-readout-value is-empty" id="r-avg">&#8211;</span></div>
+<span class="verdict warn" id="lat-verdict">standby</span>
+</div>
+<details class="dpi-details">
+<summary>View details</summary>
+<div class="dpi-details-grid">
+<div class="dpi-stat"><span class="k">Last sample</span><span class="v" id="r-lat">--</span></div>
+<div class="dpi-stat"><span class="k">Best sample</span><span class="v" id="r-best">--</span></div>
+<div class="dpi-stat"><span class="k">Samples</span><span class="v" id="r-samples">0</span></div>
+<div class="dpi-stat"><span class="k">Spread</span><span class="v" id="r-spread">--</span></div>
+</div>
+</details>
+</div>
+<div class="dpi-tool">
+<div class="test-screen" id="lat-box" role="button" tabindex="0" aria-label="Click here to measure click latency"><span class="test-hint" id="lat-hint">Click ten times at a steady pace. Each press records the wait until the next frame paints.</span></div>
 <div class="btn-row"><button class="btn btn-ghost" id="btn-lat">Clear samples</button></div>
-<div class="readouts">
-<div class="readout"><span class="k">Last frame</span><span class="v" id="r-lat">--</span></div>
-<div class="readout"><span class="k">Average</span><span class="v" id="r-avg">--</span></div>
-<div class="readout"><span class="k">Samples</span><span class="v" id="r-samples">0</span></div>
-</div></div>''',
+</div>
+<div class="dpi-steps">
+<ol>
+<li><strong>Click ten times.</strong> Press the box at a natural rhythm rather than as fast as you can, so every sample is comparable.</li>
+<li><strong>Wait for the average.</strong> The big figure updates after each press. Ignore the first two samples while the page settles.</li>
+<li><strong>Keep the tab still.</strong> Close other tabs and pause background downloads, since a busy processor adds delay that is not your mouse.</li>
+<li><strong>Read the verdict.</strong> Compare your average with the bands below the tool, then repeat the run to see whether it stays steady.</li>
+</ol>
+</div>
+</div>''',
 "double-click-test": '''<div class="instrument">
 <div class="instrument-head"><span class="instrument-title">Click intervals</span><span class="verdict ok" id="dc-verdict">ready</span></div>
 <div class="test-screen" id="dc-box" role="button" tabindex="0" aria-label="Click here"><span class="test-hint">Click at a normal pace. Short gaps may point to a worn switch.</span></div>
@@ -1197,11 +1217,78 @@ WHEEL_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="
 <div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>What is a reverse scroll?</summary><div class="a">A reverse scroll is an encoder fault. You turn the wheel one way and it sends a single notch the other way, so the page jumps back for a split second. People also call it scroll wheel jitter or a wrong way step. It is the most common problem a mouse wheel test or scroll wheel checker catches, and it usually gets worse as the encoder wears.</div></details><details class="faq-item"><summary>How do I know if my scroll wheel is broken?</summary><div class="a">Scroll up and down, slowly and then fast, for twenty or more notches each way. A healthy wheel counts every step in the direction you turned with no reverse jumps, so the reverse jump counter stays at zero. If it climbs while you scroll steadily, the encoder is dirty or worn. This scroll test tells a real fault from a settings problem in under a minute.</div></details><details class="faq-item"><summary>Can a reverse scroll be fixed?</summary><div class="a">Often, yes. Blow compressed air around both sides of the wheel while you spin it, then roll it quickly in both directions for a minute to clear dust from the encoder. If that does not help, a drop of isopropyl alcohol can clean the contacts. A badly worn encoder has to be replaced, so retest with the mouse wheel tester after each fix.</div></details></div>
 </div></section>'''
 
+LATENCY_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="prose prose-wide">
+<h2>How to read your latency result</h2>
+<p>Your average figure is the number to compare, and it measures one slice of the whole path. This mouse latency test times the wait between your press and the next frame the browser paints, so it captures input handling and rendering rather than the switch itself. The bands below describe what each range feels like in practice. Read your average first, then check the spread, because a low average with a wide spread is a less stable setup than a slightly higher average that never moves.</p>
+<table>
+<thead><tr><th>Average delay</th><th>What it means</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td><strong>Under 16 ms</strong></td><td>Inside one frame at 60 Hz. The delay is small enough that your hand and the cursor feel connected.</td><td>Competitive play and fast aiming</td></tr>
+<tr><td><strong>16 to 33 ms</strong></td><td>One to two frames of delay. Normal for a healthy desktop and unnoticeable in everyday work.</td><td>Everyday use and casual gaming</td></tr>
+<tr><td><strong>33 to 50 ms</strong></td><td>Two to three frames. Fast flicks start to feel slightly behind your hand.</td><td>Workable, but worth tuning</td></tr>
+<tr><td><strong>Above 50 ms</strong></td><td>More than three frames. Either the machine is busy or something in the chain is slow.</td><td>Investigate before you blame the mouse</td></tr>
+</tbody>
+</table>
+<p>A latency testing tool like this one gives you a range, not a lab grade. A click delay test in a browser inherits the timing of the page around it, so treat the figure as a relative signal that you compare against your own setup on another day.</p>
+
+<h2>What is mouse input lag, and where does it come from?</h2>
+<p><strong>Mouse input lag</strong> is the total delay between moving or pressing your physical mouse and seeing that action on screen. The end to end figure is never one number, because three separate stages each add their own wait.</p>
+<figure class="wide-fig">
+<img src="/assets/img/latency-explainer.svg" alt="Diagram of a mouse, a processor and a monitor stacked vertically and linked by arrows, showing the three stages of mouse input lag from hardware through the system to the display" width="920" height="1100" loading="lazy">
+</figure>
+<p><strong>Hardware and sensor.</strong> The optical sensor has to capture surface movement, the onboard controller has to turn that into coordinates, and the packet has to travel over the cable or the wireless link. A wireless mouse adds a little here, which is why a wired connection usually measures tighter.</p>
+<p><strong>Operating system.</strong> The system receives the USB interrupt, the driver turns the raw packet into a pointer move, and the change is handed to the active window. A busy processor stretches this stage, and so does any software that intercepts input.</p>
+<p><strong>Render and display.</strong> The compositor draws the new frame, the graphics pipeline finishes it, and the panel shows it at the next refresh. This last stage is often the largest, and it is why a high refresh monitor feels more immediate even when nothing else changed.</p>
+<p>A well tuned gaming setup can keep the full motion path under a few milliseconds. An office machine on a Bluetooth connection can sit above fifteen, and both are working as intended. What matters is that you know which band yours belongs to before you change hardware.</p>
+
+<h2>Delay looks high? Check these six things</h2>
+<p>A slow reading is usually the machine rather than the mouse. Match your symptom below and check the cause it points to before you replace anything. Change one thing at a time and run the mouse delay test again, because a single change is the only way to tell whether a fix helped.</p>
+<ul class="tips-grid">
+<li><strong>Average climbs while other work runs.</strong> Check the load. A busy processor delays the frame after your press, so close extra tabs and pause downloads before you retest.</li>
+<li><strong>Reading is far worse than a friend's machine.</strong> Check the refresh rate. A 60 Hz panel caps how quickly any frame can appear, so the same mouse measures looser on it.</li>
+<li><strong>Wireless mouse reads higher than a wired one.</strong> Check the link and the battery. A weak signal or a low cell adds retries, and moving the receiver closer often closes the gap.</li>
+<li><strong>Spread is wide with an okay average.</strong> Check for smoothing and input software. A mouse delay tester that jumps between runs points to something interfering rather than a constant cost.</li>
+<li><strong>Delay appeared after a driver update.</strong> Check the version. Roll back the mouse or graphics driver and repeat the run to confirm the update caused it.</li>
+<li><strong>The reading never settles at all.</strong> Check the browser. Extension overlays and hardware acceleration settings change frame timing, so try a clean window before you trust the figure.</li>
+</ul>
+<div class="quick-ref">
+<span class="quick-ref-title">Quick reference</span>
+<dl>
+<div><dt>One frame at 60 Hz</dt><dd>About 16.7 ms, the usual floor</dd></div>
+<div><dt>One frame at 144 Hz</dt><dd>About 6.9 ms, a tighter ceiling</dd></div>
+<div><dt>Typical desktop</dt><dd>16 to 33 ms end to end</dd></div>
+<div><dt>Sample to ignore</dt><dd>The first two presses after load</dd></div>
+</dl>
+</div>
+
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>Can a browser measure real click latency?</summary><div class="a">Not the full hardware path. This mouse click latency test times the gap between your press and the next painted frame, so it covers input handling and rendering but cannot isolate the switch. That makes it useful as a mouse response time test for comparing your own setup between changes, rather than a spec sheet figure you quote against a review site.</div></details><details class="faq-item"><summary>What counts as a good result?</summary><div class="a">Under one frame of your display is the practical target, which is about 16 ms at 60 Hz and about 7 ms at 144 Hz. Anything in the 16 to 33 ms band is normal for a desktop. Treat this latency testing figure as a baseline you improve against, not a pass or fail mark, since the browser adds its own overhead on top of the mouse.</div></details><details class="faq-item"><summary>Why does my result change between runs?</summary><div class="a">Frame timing is shared with everything else the page is doing, so background tabs, a full screen video or a busy processor all shift the number. Press ten times at a steady rhythm and compare the average rather than a single press. If a mouse delay tester keeps swinging by more than ten milliseconds, look for interference before you look at the mouse.</div></details></div>
+</div></section>'''
+
 TOOL_COPY_BLOCKS = {
     "mouse-accuracy-test": ("Mouse Accuracy Test \u2013 Online Click Precision & Aim Training", ACCURACY_COPY),
     "mouse-dpi-checker": ("DPI Checker", DPI_GUIDE_SECTION),
     "mouse-wheel-tester": ("Scroll Wheel Test", WHEEL_GUIDE_SECTION),
+    "mouse-latency-test": ("Latency Test", LATENCY_GUIDE_SECTION),
 }
+
+def faqs_from_section(guide_section):
+    """Read the FAQ back out of a rendered copy block.
+
+    A page with its own copy block publishes the questions it actually shows,
+    so the FAQPage markup has to be built from that same HTML rather than from
+    the TOOL_GUIDE list. Keeping one source means a rewritten question can
+    never leave the structured data quoting a question the page no longer
+    asks.
+    """
+    pairs = []
+    for question, answer in re.findall(
+            r'<details class="faq-item"><summary>(.*?)</summary>'
+            r'<div class="a">(.*?)</div></details>', guide_section, flags=re.S):
+        plain_q = html.unescape(re.sub(r"<[^>]+>", "", question)).strip()
+        plain_a = html.unescape(re.sub(r"<[^>]+>", "", answer)).strip()
+        if plain_q and plain_a:
+            pairs.append((plain_q, plain_a))
+    return pairs
 
 def related_tools_html(owner_slug):
     meta = {s: (n, d, g) for s, n, d, g in TOOLS}
@@ -1242,6 +1329,8 @@ def build_tool_page(slug):
     # Pages that supply their own copy block keep the H1 identical to the <title>.
     if slug in TOOL_COPY_BLOCKS:
         h1, guide_section = TOOL_COPY_BLOCKS[slug]
+        # The block owns its own FAQ, so publish exactly what it shows.
+        faqs = [(title_case(q), a) for q, a in faqs_from_section(guide_section)]
     else:
         h1, guide_section = name, f'''<section class="section"><div class="wrap"><div class="prose">
 <span class="kicker">How it works</span><h2>What the numbers mean</h2>

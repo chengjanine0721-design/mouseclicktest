@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1100" width="920" height="1100" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1ECE4"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FF5C35" stroke-opacity="0.05"/></pattern>
+<marker id="arw" markerWidth="11" markerHeight="11" refX="8" refY="5.5" orient="auto"><path d="M0 0 L10 5.5 L0 11 z" fill="#FF5C35"/></marker>
+</defs>
+<rect width="920" height="1100" fill="url(#bg)"/>
+<rect width="920" height="1100" fill="url(#grid)"/>
+<rect x="0" y="0" width="7" height="1100" fill="#FF5C35"/>
+
+<text x="60" y="64" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" letter-spacing="3" fill="#FF5C35">THREE STAGES</text>
+<text x="60" y="114" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="700" fill="#111110">Where mouse input lag comes from</text>
+<text x="60" y="152" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#5A5A55">Each stage adds its own wait before the cursor moves.</text>
+
+<!-- Stage 1 : hardware -->
+<g>
+<rect x="60" y="190" width="800" height="200" rx="20" fill="#FFFFFF" stroke="#E4E4DF" stroke-width="2"/>
+<path d="M160 220 C 128 220 116 250 116 286 C 116 330 134 350 160 350 C 186 350 204 330 204 286 C 204 250 192 220 160 220 Z" fill="#EDE9E2" stroke="#B3AA9C" stroke-width="3"/>
+<path d="M160 220 L160 286" stroke="#B3AA9C" stroke-width="3"/>
+<path d="M132 258 C 132 236 144 225 160 225" fill="none" stroke="#FF5C35" stroke-width="5" stroke-linecap="round"/>
+<text x="268" y="252" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" letter-spacing="2" fill="#FF5C35">01</text>
+<text x="316" y="253" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" letter-spacing="2" fill="#5A5A55">HARDWARE</text>
+<text x="268" y="298" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#3E3E3A">Sensor and link</text>
+<text x="268" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#5A5A55">Surface read, packet over cable or wireless</text>
+</g>
+
+<path d="M160 390 L160 432" stroke="#FF5C35" stroke-width="4" stroke-linecap="round" marker-end="url(#arw)"/>
+
+<!-- Stage 2 : system -->
+<g>
+<rect x="60" y="440" width="800" height="200" rx="20" fill="#FFFFFF" stroke="#E4E4DF" stroke-width="2"/>
+<rect x="120" y="498" width="80" height="80" rx="9" fill="#F1ECE4" stroke="#B3AA9C" stroke-width="3"/>
+<rect x="141" y="519" width="38" height="38" rx="6" fill="#FF5C35" fill-opacity="0.16" stroke="#FF5C35" stroke-width="2"/>
+<g stroke="#B3AA9C" stroke-width="3" stroke-linecap="round">
+<path d="M136 492 L136 482"/><path d="M160 492 L160 482"/><path d="M184 492 L184 482"/>
+<path d="M136 584 L136 594"/><path d="M160 584 L160 594"/><path d="M184 584 L184 594"/>
+<path d="M114 516 L104 516"/><path d="M114 538 L104 538"/><path d="M114 560 L104 560"/>
+<path d="M206 516 L216 516"/><path d="M206 538 L216 538"/><path d="M206 560 L216 560"/>
+</g>
+<text x="268" y="502" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" letter-spacing="2" fill="#FF5C35">02</text>
+<text x="316" y="503" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" letter-spacing="2" fill="#5A5A55">SYSTEM</text>
+<text x="268" y="548" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#3E3E3A">Driver and processor</text>
+<text x="268" y="582" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#5A5A55">USB interrupt, pointer move to the window</text>
+</g>
+
+<path d="M160 640 L160 682" stroke="#FF5C35" stroke-width="4" stroke-linecap="round" marker-end="url(#arw)"/>
+
+<!-- Stage 3 : display -->
+<g>
+<rect x="60" y="690" width="800" height="200" rx="20" fill="#FFFFFF" stroke="#E4E4DF" stroke-width="2"/>
+<rect x="112" y="752" width="96" height="66" rx="6" fill="#F1ECE4" stroke="#B3AA9C" stroke-width="3"/>
+<path d="M150 772 L150 806 L158 798 L164 811 L170 808 L164 795 L175 793 Z" fill="#FF5C35"/>
+<rect x="150" y="818" width="20" height="6" rx="3" fill="#B3AA9C"/>
+<rect x="134" y="824" width="52" height="5" rx="2.5" fill="#B3AA9C" fill-opacity="0.65"/>
+<text x="268" y="752" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" letter-spacing="2" fill="#FF5C35">03</text>
+<text x="316" y="753" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" letter-spacing="2" fill="#5A5A55">DISPLAY</text>
+<text x="268" y="798" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#3E3E3A">Frame and refresh</text>
+<text x="268" y="832" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#5A5A55">Compositor draw, panel shows the next frame</text>
+</g>
+
+<!-- closing note -->
+<line x1="60" y1="940" x2="860" y2="940" stroke="#E4E4DF" stroke-width="2"/>
+<text x="60" y="982" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" letter-spacing="2" fill="#5A5A55">EVERY STAGE ADDS WAIT</text>
+<text x="60" y="1022" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#111110">The three waits add up, so a slow stage</text>
+<text x="60" y="1054" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#111110">shows up in the total you measure here.</text>
+</svg>
