@@ -248,17 +248,31 @@ body[data-tool] > main > section.section:nth-of-type(2) .prose > h2:first-child 
   list-style: none;
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
+  gap: .5rem;
   font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .08em;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--brand);
+  background: var(--brand-wash);
+  border: 1px solid var(--brand-line);
+  border-radius: 100px;
+  padding: .42rem .85rem;
   user-select: none;
+  transition: background .15s, border-color .15s;
 }
+.dpi-details summary:hover { background: rgba(255, 92, 53, .16); border-color: var(--brand); }
 .dpi-details summary::-webkit-details-marker { display: none; }
-.dpi-details summary::after { content: "+"; color: var(--brand); font-size: 1rem; line-height: 1; }
-.dpi-details[open] summary::after { content: "\2212"; }
+.dpi-details summary::after {
+  content: "";
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--brand);
+  border-bottom: 2px solid var(--brand);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .18s;
+}
+.dpi-details[open] summary::after { transform: rotate(225deg) translateY(-2px); }
 .dpi-details-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

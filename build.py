@@ -862,7 +862,7 @@ TOOL_PANELS = {
 <span class="verdict warn" id="dpi-state">standby</span>
 </div>
 <details class="dpi-details">
-<summary>Details</summary>
+<summary>View details</summary>
 <div class="dpi-details-grid">
 <div class="dpi-stat"><span class="k">Conditions</span><span class="v" id="r-cond">Bank card &#183; 85.6 mm</span></div>
 <div class="dpi-stat"><span class="k">Runs</span><span class="v" id="r-runs">0</span></div>
@@ -905,7 +905,7 @@ TOOL_PANELS = {
 <span class="verdict warn" id="wheel-verdict">standby</span>
 </div>
 <details class="dpi-details">
-<summary>Details</summary>
+<summary>View details</summary>
 <div class="dpi-details-grid">
 <div class="dpi-stat"><span class="k">Scroll up</span><span class="v" id="r-up">0</span></div>
 <div class="dpi-stat"><span class="k">Scroll down</span><span class="v" id="r-down">0</span></div>
