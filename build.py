@@ -958,6 +958,7 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 <div class="split-media-text">
 <p><strong>DPI</strong> means dots per inch, also called CPI, counts per inch. It sets how far the cursor moves for each inch of hand travel, so treat it as a sensitivity setting, not a quality grade.</p>
 <p>The figure in your driver is only a claim. Move a known distance, such as a bank card, and the tool divides your pixel path by that length to show the real value.</p>
+<p>That measured number is what you carry into aim training and in game settings. Two mice can both show 800 in their software and still track differently, so a quick DPI test before you compare them keeps the rest of your tuning honest.</p>
 </div>
 <figure class="split-media-fig">
 <img src="/assets/img/dpi-explainer.jpg" alt="Semi-realistic render of a light grey wireless gaming mouse with an orange accent, framed by a DPI slider, a tick scale and a protractor gauge" width="1340" height="945" loading="lazy">
