@@ -8,7 +8,7 @@ the FIRST_PUBLISHED map that locks sitemap lastmod values.
 
 Usage:  python build.py
 """
-import os, json, html, re
+import os, json, html, re, hashlib
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://mouseclicktest.net"
@@ -188,6 +188,22 @@ def check_related_coverage():
 def favicon():
     return '<link rel="icon" type="image/png" href="/assets/img/favicon.png">'
 
+def asset_stamp(rel_path):
+    """Short content hash for a stylesheet or script URL.
+
+    The stylesheet is served with a four hour fresh window, so a returning
+    visitor keeps the old copy after a deploy and reports a change that is
+    already live as missing. Stamping the URL with the file's own hash gives
+    every edit a new address, which sidesteps the cache without depending on
+    a manual version bump.
+    """
+    full = os.path.join(ROOT, rel_path.lstrip("/").replace("/", os.sep))
+    try:
+        with open(full, "rb") as f:
+            return hashlib.md5(f.read()).hexdigest()[:8]
+    except OSError:
+        return "0"
+
 def head(title, desc, path, extra="", body_attr=""):
     url = DOMAIN + path
     og_type = "website"
@@ -209,7 +225,7 @@ def head(title, desc, path, extra="", body_attr=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v={asset_stamp("/assets/css/style.css")}">
 {extra}
 </head>
 <body{body_attr}>'''
@@ -280,6 +296,7 @@ def breadcrumb(items):
 </ol></div></div>'''
 
 def footer(body_scripts=""):
+    js_main = asset_stamp("/assets/js/main.js")
     # Footer tools column: all ten tool pages in two columns.
     tool_links = "".join(
         f'<li><a href="/tool/{s}/">{html.escape(n)}</a></li>'
@@ -322,7 +339,7 @@ def footer(body_scripts=""):
 </div>
 </div>
 </footer>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v={js_main}"></script>
 {body_scripts}
 </body>
 </html>'''
@@ -682,7 +699,7 @@ def build_blog():
                  + ld(web_page_ld("Mouse Buying Guides and Tips", desc, "/blog/"))
                  + ld(itemlist))
     return page(title, desc, "/blog/", "blog", crumbs, body, ld_blocks,
-                body_scripts='<script src="/assets/js/listing.js"></script>')
+                body_scripts='<script src="/assets/js/listing.js?v=' + asset_stamp("/assets/js/listing.js") + '"></script>')
 
 def build_tool():
     title = "Free Mouse Test Tools Online | MouseClickTest"
@@ -1359,7 +1376,7 @@ def build_tool_page(slug):
                        for q, a in faqs]}))
     return page(seo_title, seo_desc, "/tool/" + slug + "/", "tool", crumbs, body,
                 extra_head=ld_blocks, body_attr=' data-tool="' + TOOL_KIND[slug] + '"',
-                body_scripts='<script src="/assets/js/tools.js"></script>')
+                body_scripts='<script src="/assets/js/tools.js?v=' + asset_stamp("/assets/js/tools.js") + '"></script>')
 
 # ---------------------------------------------------------------------------
 # Article detail pages
