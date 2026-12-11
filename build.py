@@ -961,7 +961,6 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 </div>
 <figure class="split-media-fig">
 <img src="/assets/img/dpi-explainer.jpg" alt="Diagram of a mouse DPI slider showing the same hand movement producing different cursor travel at 400, 800 and 1600 DPI" width="1920" height="1280" loading="lazy">
-<figcaption>Same hand movement, different cursor travel. Higher DPI covers more screen per inch.</figcaption>
 </figure>
 </div>
 

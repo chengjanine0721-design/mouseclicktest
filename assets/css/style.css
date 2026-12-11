@@ -325,13 +325,6 @@ a:hover { color: #E8420A; }
   background: var(--surface);
   display: block;
 }
-.split-media-fig figcaption {
-  font-family: var(--mono);
-  font-size: .74rem;
-  line-height: 1.5;
-  color: var(--muted);
-  margin-top: .6rem;
-}
 @media (max-width: 760px) {
   .prose.prose-wide { max-width: 50rem; }
   .split-media { grid-template-columns: 1fr; gap: 1.2rem; }
