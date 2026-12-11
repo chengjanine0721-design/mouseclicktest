@@ -752,6 +752,14 @@ TOOL_PANELS = {
 </div>
 <div class="btn-row"><button class="btn btn-primary" id="btn-dpi-start">Start measuring</button></div>
 </div>
+<div class="dpi-steps">
+<ol>
+<li><strong>Choose a reference.</strong> Pick a bank card or a sheet of A4 paper, then set the matching length above.</li>
+<li><strong>Start the run.</strong> Put the mouse at one edge and press Start measuring.</li>
+<li><strong>Move in a straight line.</strong> Slide the mouse to the other edge, then press Stop measuring.</li>
+<li><strong>Read your DPI.</strong> Your measured DPI appears in the box at the top of this card.</li>
+</ol>
+</div>
 </div>''',
 "mouse-polling-rate-checker": '''<div class="instrument">
 <div class="instrument-head"><span class="instrument-title">Polling sample</span><span class="verdict warn" id="poll-verdict">ready</span></div>
