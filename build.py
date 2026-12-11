@@ -958,14 +958,17 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 <p>Place the mouse at one edge of a bank card or a sheet of paper, press start, then move in a straight line to the other edge. Enter the length and the tool divides your pixel path by the distance in inches.</p>
 
 <h2>How to read your DPI result</h2>
-<p>One reading only helps once you know what it implies. This free mouse DPI checker reports the measured DPI, the horizontal and vertical values, the deviation between them, and how many runs you have completed. Match the number against the bands below.</p>
-<ul>
-<li><strong>Below 400.</strong> A low reading usually means a budget office sensor or a mouse set to its lowest step. The cursor travels a short distance per inch, so it feels steady but slow. Typing and browsing are fine, yet fast games will feel heavy. A quick dpi check is enough to confirm the setting.</li>
-<li><strong>400 to 800.</strong> This is the baseline many players trust. The pointer covers a controlled distance per inch, which keeps aim predictable and the reading easy to reproduce. If your dpi tester lands in this band, you are on a solid everyday setting for both work and most games.</li>
-<li><strong>800 to 1600.</strong> The most common range on modern gaming mice. Movement feels responsive without turning twitchy, and most mouse dpi test results for shooters settle here. If you want to know how to check mouse dpi for competitive play, compare this band against your driver setting.</li>
-<li><strong>Above 1600.</strong> Steps such as 3200 or higher are mostly marketing numbers. The sensor interpolates extra counts and can add jitter, so more dots do not always mean more precision. A dpi analyzer will often show a jumpy reading here even on good hardware, and you can check mouse dpi accuracy by watching the deviation bar.</li>
-</ul>
-<p>The deviation bar is the honest part. When the horizontal and vertical values stay within a few percent of each other, the sensor tracks evenly. A wide gap means the mouse scales one axis differently, which a dpi test with a card reference exposes in seconds. A dpi checker mouse owners can trust shows that gap plainly instead of hiding it behind a single average. This mouse dpi tester stays free and runs entirely in your browser, so you can repeat the run as often as you like.</p>
+<p>A quick DPI check with this free mouse DPI checker turns one straight move into a number you can compare. If you want to know how to check mouse DPI, skip the DPI analyzer and run a DPI test below, then match the result against each band.</p>
+<table>
+<thead><tr><th>DPI range</th><th>What it means</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td><strong>Below 400</strong></td><td>An office sensor or the lowest step. The cursor moves a short distance per inch, so it feels steady but slow.</td><td>Typing and browsing</td></tr>
+<tr><td><strong>400 to 800</strong></td><td>Controlled, predictable movement that a mouse DPI test reproduces easily.</td><td>Everyday work and casual gaming</td></tr>
+<tr><td><strong>800 to 1600</strong></td><td>The most common gaming band. Responsive without jitter, where most DPI test results for shooters land.</td><td>Competitive play</td></tr>
+<tr><td><strong>Above 1600</strong></td><td>Steps like 3200 are mostly marketing. The sensor interpolates counts, which can add jitter.</td><td>Rarely needed, watch the deviation bar</td></tr>
+</tbody>
+</table>
+<p>The deviation bar is the honest part. A mouse DPI tester keeps the horizontal and vertical values visible, and a wide gap means the sensor scales one axis differently. A DPI checker mouse owners can trust shows that gap instead of hiding it. Run it once more to check mouse DPI accuracy at a second length.</p>
 
 <div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>Do I need a ruler?</summary><div class="a">No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard.</div></details><details class="faq-item"><summary>Why do my results vary?</summary><div class="a">Small differences in start and stop points change the path. Run several passes and use the middle value.</div></details><details class="faq-item"><summary>Does this change my pointer speed?</summary><div class="a">No. This tool only estimates the DPI your mouse is set to.</div></details></div>
 </div></section>'''
