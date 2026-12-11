@@ -8,7 +8,7 @@ the FIRST_PUBLISHED map that locks sitemap lastmod values.
 
 Usage:  python build.py
 """
-import os, json, html
+import os, json, html, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://mouseclicktest.net"
@@ -342,8 +342,136 @@ def web_page_ld(name, desc, path):
             "description": desc, "url": DOMAIN + path,
             "publisher": {"@type": "Organization", "name": "MouseClickTest"}}
 
+# ---------------------------------------------------------------------------
+# Heading case normalisation.
+# Every visible h1 to h4, plus the <summary> line of a collapsible FAQ item,
+# is rewritten to title case so a heading never drifts into sentence case.
+# Small words stay lower case unless they open or close a heading, acronyms
+# and product names keep their own casing, and a word that follows a colon is
+# always capitalised. Inline markup such as a line break or a highlight span is
+# walked through rather than skipped, so those headings normalise too.
+# ---------------------------------------------------------------------------
+TITLE_UPPER = {"DPI", "CPI", "CPS", "PSA", "eDPI", "USB", "FPS", "CS2", "FOV", "RGB", "IPS"}
+TITLE_LOWER = {"a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet",
+               "at", "by", "in", "of", "on", "to", "up", "as", "off", "out", "via"}
+
+def _tc_core(core):
+    if core in TITLE_UPPER:
+        return core
+    if len(core) > 1 and core.isupper():
+        return core
+    return core[0].upper() + core[1:]
+
+def _tc_word(word):
+    match = re.match(r"^([(\"'“‘]*)(.*?)([)\"'”’.,:;?!]*)$", word)
+    if not match:
+        return word
+    pre, core, post = match.group(1), match.group(2), match.group(3)
+    if not core:
+        return word
+    if "/" in core:
+        core = "/".join(_tc_core(p) for p in core.split("/") if p)
+    else:
+        core = _tc_core(core)
+    return pre + core + post
+
+def title_case(text):
+    words = text.split(" ")
+    last = len(words) - 1
+    out = []
+    for i, word in enumerate(words):
+        plain = word.lower().strip(".,:;?!()\"'")
+        opens = i == 0
+        closes = i == last
+        after_colon = i > 0 and words[i - 1].rstrip().endswith(":")
+        if opens or closes or after_colon:
+            out.append(_tc_word(word))
+        elif plain in TITLE_LOWER:
+            out.append(word.lower())
+        else:
+            out.append(_tc_word(word))
+    return " ".join(out)
+
+def _tc_tokens(text):
+    """Split a run of text into (leading space, word, trailing space) triples."""
+    return re.findall(r"(\s*)(\S+)(\s*)", text)
+
+def _tc_apply_words(inner):
+    """Title case the words of a heading body while leaving inline tags intact.
+
+    Text is walked in document order so a small word is judged by its real
+    position in the heading, not by its position inside one text node.
+    """
+    pieces = re.split(r"(<[^>]+>)", inner)
+    words = []          # (piece index, match index) in reading order
+    parsed = []         # per piece: list of triples, or None for tags
+    for idx, piece in enumerate(pieces):
+        if piece.startswith("<"):
+            parsed.append(None)
+            continue
+        triples = _tc_tokens(piece)
+        parsed.append(triples)
+        for j, (_, word, _) in enumerate(triples):
+            if html.unescape(word).strip():
+                words.append((idx, j))
+    total = len(words)
+    if not total:
+        return inner
+    # Map (piece, match) to its ordinal among real words.
+    ordinals = {key: n for n, key in enumerate(words)}
+
+    def format_word(ordinal, word):
+        word = html.unescape(word)      # work on real characters, escape once at the end
+        plain = word.lower().strip(".,:;?!()\"'")
+        opens = ordinal == 0
+        closes = ordinal == total - 1
+        after_colon = False
+        if ordinal > 0:
+            prev_piece, prev_j = words[ordinal - 1]
+            prev_triples = parsed[prev_piece]
+            prev_word = prev_triples[prev_j][1]
+            after_colon = prev_word.rstrip().endswith(":")
+        if opens or closes or after_colon:
+            return _tc_word(word)
+        if plain in TITLE_LOWER:
+            return word.lower()
+        return _tc_word(word)
+
+    out = []
+    for idx, piece in enumerate(pieces):
+        triples = parsed[idx]
+        if triples is None:
+            out.append(piece)
+            continue
+        buf = []
+        for j, (lead, word, trail) in enumerate(triples):
+            if html.unescape(word).strip():
+                buf.append(lead + html.escape(format_word(ordinals[(idx, j)], word)) + trail)
+            else:
+                buf.append(lead + word + trail)
+        out.append("".join(buf))
+    return "".join(out)
+
+def apply_title_case(markup):
+    def rewrite(match):
+        tag, attrs, inner = match.group(1), match.group(2), match.group(3)
+        if not html.unescape(re.sub(r"<[^>]+>", "", inner)).strip():
+            return match.group(0)
+        return "<" + tag + attrs + ">" + _tc_apply_words(inner) + "</" + tag + ">"
+    markup = re.sub(r"<(h[1-4])([^>]*)>(.*?)</\1>", rewrite, markup, flags=re.S)
+
+    # FAQ questions are headings in everything but markup. Case them the same
+    # way so a fold label never reads as a stray sentence.
+    def rewrite_summary(match):
+        inner = match.group(1)
+        if not html.unescape(re.sub(r"<[^>]+>", "", inner)).strip():
+            return match.group(0)
+        return "<summary>" + _tc_apply_words(inner) + "</summary>"
+    return re.sub(r"<summary>(.*?)</summary>", rewrite_summary, markup, flags=re.S)
+
 def page(title, desc, path, active, crumbs, body, extra_head="", body_attr="", body_scripts=""):
-    return head(title, desc, path, extra=extra_head, body_attr=body_attr) + header(active) + breadcrumb(crumbs) + body + footer(body_scripts)
+    markup = header(active) + breadcrumb(crumbs) + body + footer(body_scripts)
+    return head(title, desc, path, extra=extra_head, body_attr=body_attr) + apply_title_case(markup)
 
 # ---------------------------------------------------------------------------
 # Sitemap generator
@@ -977,15 +1105,15 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 </figure>
 </div>
 
-<h2>Before you measure: six tips for a clean reading</h2>
-<p>Most DPI readings that look wrong come from the method, not the sensor. These six points remove the common sources of error before you trust a number.</p>
+<h2>Result looks wrong? Check these six things</h2>
+<p>A reading that looks off is almost always a problem with method rather than a faulty sensor. Match your symptom below and check the cause it points to before you decide the hardware is at fault.</p>
 <ul class="tips-grid">
-<li><strong>Use a hard, flat surface.</strong> A desk or a firm mousepad keeps the sensor at a constant height. Soft fabric that bunches changes the gap mid stroke.</li>
-<li><strong>Move in one continuous stroke.</strong> Pauses and direction changes add pixel path without adding physical travel, which inflates your DPI.</li>
-<li><strong>Start and stop at the exact edges.</strong> The two edges define the length. Overhanging either end skews the result more than any sensor error.</li>
-<li><strong>Run it three times and take the middle.</strong> A single pass is noisy. The median of three is stable enough to compare against your driver setting.</li>
-<li><strong>Switch to A4 paper at high DPI.</strong> A longer reference spreads the same error over more distance. Above 1600 DPI, the A4 sheet beats a bank card.</li>
-<li><strong>Leave Windows pointer speed at the 6th notch.</strong> Any other value rescales raw counts before the browser sees them, so your DPI test reports the scaled figure instead of the sensor value.</li>
+<li><strong>Reading higher than your driver setting.</strong> Check the surface. A soft pad that bunches lifts the sensor mid stroke, and the tool counts that extra travel as distance.</li>
+<li><strong>Reading changes between runs.</strong> Check the stroke. Pauses and direction changes add pixel path without adding physical movement, which inflates the figure.</li>
+<li><strong>Reading off by a wide margin.</strong> Check where the run started and ended. Overhanging either edge changes the reference length more than any sensor error does.</li>
+<li><strong>One run clean and the next noisy.</strong> Repeat the run three times and read the middle value. A single pass is too noisy to compare against a driver setting.</li>
+<li><strong>Reading very high above 1600 DPI.</strong> Switch from a bank card to an A4 sheet. The longer reference spreads the same error over more distance.</li>
+<li><strong>Reading never matches the driver.</strong> Check Windows pointer speed. Any value other than the 6th notch rescales raw counts before the browser sees them, so the test reports the scaled figure.</li>
 </ul>
 <div class="quick-ref">
 <span class="quick-ref-title">Quick reference</span>
@@ -1034,6 +1162,9 @@ def build_tool_page(slug):
     name, desc, glyph = {s: (n, d, g) for s, n, d, g in TOOLS}[slug]
     seo_title, seo_desc = SEO_META[slug]
     how, faqs = TOOL_GUIDE[slug]
+    # Normalise question casing once so the fold label and the FAQPage markup
+    # always publish the same string.
+    faqs = [(title_case(q), a) for q, a in faqs]
     how_html = "".join("<p>" + html.escape(p) + "</p>" for p in how)
     faq_html = "".join(
         "<details class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></details>"
@@ -1175,6 +1306,7 @@ def build_faq():
         ("Which tool should I start with?", "Start with the click speed test on the home page, then try polling rate and DPI for a fuller picture of your setup."),
         ("How do I contact you?", "Email contact@mouseclicktest.net with feedback, a correction or a bug report."),
     ]
+    items = [(title_case(q), a) for q, a in items]
     faq_html = "".join("<details class=\"faq-item\"><summary>" + html.escape(q) + "</summary><div class=\"a\">" + html.escape(a) + "</div></details>" for q, a in items)
     crumbs = [("Home", "/"), ("FAQ", None)]
     body = f'''<main>
