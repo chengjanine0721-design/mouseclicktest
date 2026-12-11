@@ -1091,14 +1091,14 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 <tr><td><strong>Above 1600</strong></td><td>Steps like 3200 are mostly marketing. The sensor interpolates counts, which can add jitter.</td><td>Rarely needed. Check the deviation</td></tr>
 </tbody>
 </table>
-<p>The table gives you a range, not a verdict. A mouse DPI tester that shows both axes beats a DPI analyzer that hides them, and a DPI checker mouse owners can rely on exposes the gap instead of averaging it away.</p>
+<p>The table gives you a range, not a verdict. A DPI analyzer that reports both axes is worth more than one that hides a discrepancy behind an average, and the gap between the real figure and the one printed in your driver is the number to watch.</p>
 
 <h2>What is mouse DPI, and what do the numbers mean?</h2>
 <div class="split-media">
 <div class="split-media-text">
-<p><strong>DPI</strong> means dots per inch, also called CPI, counts per inch. It sets how far the cursor moves for each inch of hand travel, so treat it as a sensitivity setting, not a quality grade.</p>
+<p><strong>DPI</strong> means dots per inch, also called CPI, counts per inch. It sets how far the cursor moves for each inch of hand travel, so treat it as a sensitivity setting, not a quality grade. A mouse DPI tester cannot read the sensor directly, which is why every figure here comes from a measured distance rather than a request to the hardware.</p>
 <p>The figure in your driver is only a claim. Move a known distance, such as a bank card, and the tool divides your pixel path by that length to show the real value.</p>
-<p>That measured number is what you carry into aim training and in game settings. Two mice can both show 800 in their software and still track differently, so a quick DPI test before you compare them keeps the rest of your tuning honest.</p>
+<p>That measured number is what you carry into aim training and in game settings. Two mice can both show 800 in their software and still track differently, so a quick mouse DPI test before you compare them keeps the rest of your tuning honest.</p>
 </div>
 <figure class="split-media-fig">
 <img src="/assets/img/dpi-explainer.jpg" alt="Semi-realistic render of a light grey wireless gaming mouse with an orange accent, framed by a DPI slider, a tick scale and a protractor gauge" width="1340" height="945" loading="lazy">
@@ -1106,12 +1106,12 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 </div>
 
 <h2>Result looks wrong? Check these six things</h2>
-<p>A reading that looks off is almost always a problem with method rather than a faulty sensor. Match your symptom below and check the cause it points to before you decide the hardware is at fault.</p>
+<p>A reading that looks off is almost always a problem with method rather than a faulty sensor. Match your symptom below and check the cause it points to before you decide the hardware is at fault. Fix one thing at a time and run a second pass, because a single change is the only way to tell whether a fix actually helped. Treat the reference length as the part that matters most, since it sets how much a small slip can skew the result.</p>
 <ul class="tips-grid">
 <li><strong>Reading higher than your driver setting.</strong> Check the surface. A soft pad that bunches lifts the sensor mid stroke, and the tool counts that extra travel as distance.</li>
 <li><strong>Reading changes between runs.</strong> Check the stroke. Pauses and direction changes add pixel path without adding physical movement, which inflates the figure.</li>
 <li><strong>Reading off by a wide margin.</strong> Check where the run started and ended. Overhanging either edge changes the reference length more than any sensor error does.</li>
-<li><strong>One run clean and the next noisy.</strong> Repeat the run three times and read the middle value. A single pass is too noisy to compare against a driver setting.</li>
+<li><strong>One run clean and the next noisy.</strong> Repeat the run three times and read the middle value. A single pass is too noisy to compare against a driver setting, so treat any one off figure with suspicion.</li>
 <li><strong>Reading very high above 1600 DPI.</strong> Switch from a bank card to an A4 sheet. The longer reference spreads the same error over more distance.</li>
 <li><strong>Reading never matches the driver.</strong> Check Windows pointer speed. Any value other than the 6th notch rescales raw counts before the browser sees them, so the test reports the scaled figure.</li>
 </ul>
