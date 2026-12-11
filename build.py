@@ -956,8 +956,8 @@ DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="pr
 <h2>What is mouse DPI, and what do the numbers mean?</h2>
 <div class="split-media">
 <div class="split-media-text">
-<p>DPI stands for dots per inch, and many sensor makers call the same thing CPI, counts per inch. It is the number of position counts a sensor reports for each inch the mouse travels. Treat it as a sensitivity setting, not a quality grade: doubling the DPI moves the cursor twice as far for the same hand movement, but it does not make the sensor more accurate.</p>
-<p>That is why the figure in your driver is only a claim. A browser cannot read DPI directly, so the honest way to find it is to move a known distance and count the pixel path. Rest the mouse at one edge of a bank card or sheet of paper, press start, and move straight to the other edge. The tool divides that path by the length.</p>
+<p><strong>DPI</strong> means dots per inch, also called CPI, counts per inch. It sets how far the cursor moves for each inch of hand travel, so treat it as a sensitivity setting, not a quality grade.</p>
+<p>The figure in your driver is only a claim. Move a known distance, such as a bank card, and the tool divides your pixel path by that length to show the real value.</p>
 </div>
 <figure class="split-media-fig">
 <img src="/assets/img/dpi-explainer.jpg" alt="Diagram of a mouse DPI slider showing the same hand movement producing different cursor travel at 400, 800 and 1600 DPI" width="1920" height="1280" loading="lazy">
