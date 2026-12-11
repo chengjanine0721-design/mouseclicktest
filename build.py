@@ -1250,9 +1250,9 @@ def build_tool_page(slug):
 </div></section>'''
     crumbs = [("Home", "/"), ("Tools", "/tool/"), (name, None)]
     body = f'''<main>
-<div class="page-head wrap"><span class="kicker">Tool</span><h1>{html.escape(h1)}</h1>
+<div class="page-head wrap" style="padding-top:clamp(.5rem,2vw,1.1rem);padding-bottom:.9rem"><h1>{html.escape(h1)}</h1>
 <p class="sub">{html.escape(desc)}</p></div>
-<section class="section section-tool" style="border-top:0;padding-top:1.5rem"><div class="wrap">
+<section class="section section-tool" style="border-top:0;padding-top:.75rem"><div class="wrap">
 {TOOL_PANELS[slug]}
 <div class="note tool-privacy"><strong>Privacy.</strong> This tool runs entirely in your browser. Nothing you click or move is uploaded or stored.</div>
 </div></section>
