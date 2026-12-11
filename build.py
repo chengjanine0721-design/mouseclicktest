@@ -846,7 +846,8 @@ TOOL_PANELS = {
 TOOL_GUIDE = {
 "mouse-dpi-checker": (["A browser cannot read DPI from a mouse directly. The only honest way to find it is to move a known physical distance and count how many pixels the pointer covered.",
 "Place the mouse at one edge of a bank card or a sheet of paper, press start, then move in a straight line to the other edge. Enter the length and the tool divides your pixel path by the distance in inches."],
-[("Do I need a ruler?", "No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard."),
+[("What is DPI on a mouse, and what does DPI mean?", "DPI means dots per inch, also called CPI, counts per inch. It is how many position counts the sensor reports for each inch of travel. Think of it as a sensitivity setting rather than a quality rating: doubling the DPI moves the cursor twice as far for the same hand movement, but it does not make the sensor any more accurate. That is why the number in your driver is only a claim. A profile set to 1600 DPI can report 1520 or 1680 in practice, and firmware sometimes interpolates counts the sensor never read. Measuring a known distance is the only way to know which of those you actually have."),
+("Do I need a ruler?", "No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard."),
 ("Why do my results vary?", "Small differences in start and stop points change the path. Run several passes and use the middle value."),
 ("Does this change my pointer speed?", "No. This tool only estimates the DPI your mouse is set to.")]),
 "mouse-polling-rate-checker": (["Polling rate is how many times per second a mouse reports its position to the computer. A higher number means more frequent updates, not better accuracy on its own.",
@@ -953,24 +954,24 @@ ACCURACY_COPY = f'''<section class="section"><div class="wrap"><div class="prose
 
 DPI_GUIDE_SECTION = '''<section class="section"><div class="wrap"><div class="prose">
 <span class="kicker">How it works</span>
-<h2>What the numbers mean</h2>
-<p>A browser cannot read DPI from a mouse directly. The only honest way to find it is to move a known physical distance and count how many pixels the pointer covered.</p>
-<p>Place the mouse at one edge of a bank card or a sheet of paper, press start, then move in a straight line to the other edge. Enter the length and the tool divides your pixel path by the distance in inches.</p>
+<h2>What is mouse DPI, and what do the numbers mean?</h2>
+<p>DPI stands for dots per inch, and many sensor makers call the same thing CPI, counts per inch. It is the number of position counts a sensor reports for each inch the mouse travels. Treat it as a sensitivity setting, not a quality grade: doubling the DPI moves the cursor twice as far for the same hand movement, but it does not make the sensor more accurate.</p>
+<p>That is why the figure in your driver is only a claim. A browser cannot read DPI directly, so the honest way to find it is to move a known distance and count the pixel path. Rest the mouse at one edge of a bank card or sheet of paper, press start, and move straight to the other edge. The tool divides that path by the length.</p>
 
 <h2>How to read your DPI result</h2>
-<p>A quick DPI check with this free mouse DPI checker turns one straight move into a number you can compare. If you want to know how to check mouse DPI, skip the DPI analyzer and run a DPI test below, then match the result against each band.</p>
+<p>Your measured horizontal DPI is the number to compare. The four bands below describe what each range feels like in use and where it fits, from an office sensor up to an interpolated 3200 setting. Find the band your result falls into first. The vertical value and the deviation from your rated DPI then cover what a band alone cannot, namely whether the sensor scales both axes evenly and whether it matches the setting you chose.</p>
 <table>
 <thead><tr><th>DPI range</th><th>What it means</th><th>Best for</th></tr></thead>
 <tbody>
 <tr><td><strong>Below 400</strong></td><td>An office sensor or the lowest step. The cursor moves a short distance per inch, so it feels steady but slow.</td><td>Typing and browsing</td></tr>
 <tr><td><strong>400 to 800</strong></td><td>Controlled, predictable movement that a mouse DPI test reproduces easily.</td><td>Everyday work and casual gaming</td></tr>
 <tr><td><strong>800 to 1600</strong></td><td>The most common gaming band. Responsive without jitter, where most DPI test results for shooters land.</td><td>Competitive play</td></tr>
-<tr><td><strong>Above 1600</strong></td><td>Steps like 3200 are mostly marketing. The sensor interpolates counts, which can add jitter.</td><td>Rarely needed, watch the deviation bar</td></tr>
+<tr><td><strong>Above 1600</strong></td><td>Steps like 3200 are mostly marketing. The sensor interpolates counts, which can add jitter.</td><td>Rarely needed. Check the deviation</td></tr>
 </tbody>
 </table>
-<p>The deviation bar is the honest part. A mouse DPI tester keeps the horizontal and vertical values visible, and a wide gap means the sensor scales one axis differently. A DPI checker mouse owners can trust shows that gap instead of hiding it. Run it once more to check mouse DPI accuracy at a second length.</p>
+<p>The table gives you a range, not a verdict. Two readings refine it: vertical divided by horizontal shows whether the sensor scales both axes by the same amount, and the deviation from your rated DPI shows how far the hardware sits from the profile you selected. A gap beyond a few percent on either one usually points to the method rather than the mouse, such as an angled stroke, a mouse lifted partway, or a glossy surface losing counts, so repeat the run over the same length before treating it as a fault.</p>
 
-<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>Do I need a ruler?</summary><div class="a">No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard.</div></details><details class="faq-item"><summary>Why do my results vary?</summary><div class="a">Small differences in start and stop points change the path. Run several passes and use the middle value.</div></details><details class="faq-item"><summary>Does this change my pointer speed?</summary><div class="a">No. This tool only estimates the DPI your mouse is set to.</div></details></div>
+<div class="faq" style="margin-top:2rem"><h2>Common questions</h2><details class="faq-item"><summary>What is DPI on a mouse, and what does DPI mean?</summary><div class="a"><p>DPI means dots per inch, also called CPI, counts per inch. It is how many position counts the sensor reports for each inch of travel. Think of it as a sensitivity setting rather than a quality rating: doubling the DPI moves the cursor twice as far for the same hand movement, but it does not make the sensor any more accurate.</p><p>That is why the number in your driver is only a claim. A profile set to 1600 DPI can report 1520 or 1680 in practice, and firmware sometimes interpolates counts the sensor never read. Measuring a known distance is the only way to know which of those you actually have.</p></div></details><details class="faq-item"><summary>Do I need a ruler?</summary><div class="a">No. A bank card is 85.6 mm wide and an A4 sheet is 297 mm long, both fixed by standard.</div></details><details class="faq-item"><summary>Why do my results vary?</summary><div class="a">Small differences in start and stop points change the path. Run several passes and use the middle value.</div></details><details class="faq-item"><summary>Does this change my pointer speed?</summary><div class="a">No. This tool only estimates the DPI your mouse is set to.</div></details></div>
 </div></section>'''
 
 TOOL_COPY_BLOCKS = {
